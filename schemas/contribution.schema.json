@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dsa-visual-lab:contribution:v1",
+  "title": "DSA Visual Lab passive contribution",
+  "type": "object",
+  "required": ["kind", "schemaVersion", "documents"],
+  "properties": {
+    "kind": { "const": "dsa-visual-lab-contribution" },
+    "schemaVersion": { "const": 1 },
+    "exportedAt": { "type": "string" },
+    "documents": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "name", "problemId", "approachId", "input"],
+        "properties": {
+          "id": { "type": "string", "maxLength": 200 },
+          "type": { "const": "scenario" },
+          "schemaVersion": { "const": 1 },
+          "runnerVersion": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string", "maxLength": 160 },
+          "problemId": { "type": "string" },
+          "approachId": { "type": "string" },
+          "input": { "type": "object" },
+          "notes": { "type": "string", "maxLength": 20000 },
+          "answers": { "type": "object", "additionalProperties": { "type": "string", "maxLength": 10000 } },
+          "createdAt": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

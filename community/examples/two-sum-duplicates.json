@@ -1,0 +1,19 @@
+{
+  "kind": "dsa-visual-lab-contribution",
+  "schemaVersion": 1,
+  "documents": [
+    {
+      "id": "scenario:community-two-sum-duplicates",
+      "type": "scenario",
+      "schemaVersion": 1,
+      "runnerVersion": 1,
+      "name": "Same value, different indices",
+      "problemId": "two-sum",
+      "approachId": "one-pass-map",
+      "input": { "nums": [5, 5], "target": 10 },
+      "notes": "Watch the lookup happen before the current index is inserted.",
+      "answers": {},
+      "createdAt": "2026-12-16T00:00:00.000Z"
+    }
+  ]
+}

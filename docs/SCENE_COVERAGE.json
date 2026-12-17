@@ -1,0 +1,374 @@
+{
+  "scope": "Problem-specific semantic renderers are separate from narrative profiles and algorithm coverage.",
+  "semanticScenes": 39,
+  "totalPlayableProblems": 170,
+  "scenes": [
+    {
+      "problemId": "trapping-rain-water",
+      "kind": "rainwater",
+      "title": "The rain garden",
+      "identity": "Retaining walls and proved pools"
+    },
+    {
+      "problemId": "container-with-most-water",
+      "kind": "tank",
+      "title": "Choose a water tank",
+      "identity": "The shorter wall sets the level"
+    },
+    {
+      "problemId": "best-time-to-buy-and-sell-stock",
+      "kind": "market",
+      "title": "The trading window",
+      "identity": "Buy first, sell later"
+    },
+    {
+      "problemId": "climbing-stairs",
+      "kind": "stairs",
+      "title": "Routes up the staircase",
+      "identity": "One step or two"
+    },
+    {
+      "problemId": "min-cost-climbing-stairs",
+      "kind": "stairs",
+      "title": "The toll staircase",
+      "identity": "Compare the two landing costs"
+    },
+    {
+      "problemId": "house-robber",
+      "kind": "houses",
+      "title": "A street of choices",
+      "identity": "Neighbors cannot both be taken"
+    },
+    {
+      "problemId": "house-robber-ii",
+      "kind": "houses",
+      "title": "The circular neighborhood",
+      "identity": "The street wraps around"
+    },
+    {
+      "problemId": "gas-station",
+      "kind": "fuel",
+      "title": "The refueling circuit",
+      "identity": "Refuel, then pay for the next road"
+    },
+    {
+      "problemId": "meeting-rooms",
+      "kind": "calendar",
+      "title": "One calendar, one attendee",
+      "identity": "Find overlapping appointments"
+    },
+    {
+      "problemId": "meeting-rooms-ii",
+      "kind": "calendar",
+      "title": "The room-demand clock",
+      "identity": "Starts add demand; endings release it"
+    },
+    {
+      "problemId": "merge-intervals",
+      "kind": "calendar",
+      "title": "Join appointment blocks",
+      "identity": "Merge only observed overlaps"
+    },
+    {
+      "problemId": "insert-interval",
+      "kind": "calendar",
+      "title": "Make room for a new booking",
+      "identity": "Grow the inserted block through overlaps"
+    },
+    {
+      "problemId": "non-overlapping-intervals",
+      "kind": "calendar",
+      "title": "Keep a compatible diary",
+      "identity": "Decisions about which meeting survives"
+    },
+    {
+      "problemId": "task-scheduler",
+      "kind": "scheduler",
+      "title": "The cooldown workbench",
+      "identity": "Identical tasks need breathing room"
+    },
+    {
+      "problemId": "jump-game",
+      "kind": "jumping",
+      "title": "Stepping stones to the finish",
+      "identity": "Grow the proved reachable shore"
+    },
+    {
+      "problemId": "jump-game-ii",
+      "kind": "jumping",
+      "title": "Cross in the fewest jumps",
+      "identity": "Commit a new jump frontier"
+    },
+    {
+      "problemId": "n-queens",
+      "kind": "chess",
+      "title": "The queens’ negotiation",
+      "identity": "Current queens constrain future squares"
+    },
+    {
+      "problemId": "rotting-oranges",
+      "kind": "oranges",
+      "title": "The orange crate",
+      "identity": "Infection spreads one recorded minute at a time"
+    },
+    {
+      "problemId": "number-of-islands",
+      "kind": "islands",
+      "title": "An island expedition",
+      "identity": "Finish one landmass before the next"
+    },
+    {
+      "problemId": "max-area-of-island",
+      "kind": "islands",
+      "title": "Survey the largest island",
+      "identity": "Measure land already explored"
+    },
+    {
+      "problemId": "word-search",
+      "kind": "words",
+      "title": "A trail through letters",
+      "identity": "Reserve a cell, then release it on backtrack"
+    },
+    {
+      "problemId": "word-search-ii",
+      "kind": "words",
+      "title": "The word-hunt atlas",
+      "identity": "Explore only the current search branch"
+    },
+    {
+      "problemId": "valid-parentheses",
+      "kind": "brackets",
+      "title": "The closing-bracket gate",
+      "identity": "The latest opener gets matched first"
+    },
+    {
+      "problemId": "daily-temperatures",
+      "kind": "weather",
+      "title": "Waiting for a warmer day",
+      "identity": "A later thermometer resolves an earlier wait"
+    },
+    {
+      "problemId": "car-fleet",
+      "kind": "cars",
+      "title": "Cars on a no-passing road",
+      "identity": "Compare recorded arrivals into fleets"
+    },
+    {
+      "problemId": "koko-eating-bananas",
+      "kind": "bananas",
+      "title": "Koko’s timed tasting",
+      "identity": "Trial speed versus the deadline"
+    },
+    {
+      "problemId": "hand-of-straights",
+      "kind": "cards",
+      "title": "Deal the consecutive hands",
+      "identity": "The smallest unused card starts a straight"
+    },
+    {
+      "problemId": "partition-labels",
+      "kind": "partitions",
+      "title": "Cut the letter ribbon",
+      "identity": "Close a piece only when its letters finish"
+    },
+    {
+      "problemId": "plus-one",
+      "kind": "digits",
+      "title": "The decimal odometer",
+      "identity": "A carry rolls left through nines"
+    },
+    {
+      "problemId": "coin-change",
+      "kind": "coins",
+      "title": "The smallest coin purse",
+      "identity": "Compare recorded ways to pay each amount"
+    },
+    {
+      "problemId": "coin-change-ii",
+      "kind": "coins",
+      "title": "Count the coin purses",
+      "identity": "Add combinations one denomination at a time"
+    },
+    {
+      "problemId": "target-sum",
+      "kind": "balance",
+      "title": "The sign balance",
+      "identity": "Plus and minus create recorded sum states"
+    },
+    {
+      "problemId": "unique-paths",
+      "kind": "robot",
+      "title": "The robot’s route planner",
+      "identity": "Only right and down can enter a cell"
+    },
+    {
+      "problemId": "longest-palindromic-substring",
+      "kind": "mirror",
+      "title": "Find the longest mirror",
+      "identity": "Compare reflected character boundaries"
+    },
+    {
+      "problemId": "palindromic-substrings",
+      "kind": "mirror",
+      "title": "Count the little mirrors",
+      "identity": "Each recorded reflected span contributes"
+    },
+    {
+      "problemId": "happy-number",
+      "kind": "machine",
+      "title": "The digit-square machine",
+      "identity": "Follow recorded number transformations"
+    },
+    {
+      "problemId": "lru-cache",
+      "kind": "cache",
+      "title": "The recency bookshelf",
+      "identity": "Touched books move away from eviction"
+    },
+    {
+      "problemId": "design-twitter",
+      "kind": "social",
+      "title": "A miniature social feed",
+      "identity": "Recorded posts meet recorded follow rules"
+    },
+    {
+      "problemId": "find-median-from-data-stream",
+      "kind": "median",
+      "title": "Balance the number stream",
+      "identity": "Two recorded halves meet at the median"
+    }
+  ],
+  "traceViewProblems": [
+    "contains-duplicate",
+    "valid-anagram",
+    "two-sum",
+    "group-anagrams",
+    "top-k-frequent-elements",
+    "product-of-array-except-self",
+    "valid-sudoku",
+    "encode-and-decode-strings",
+    "longest-consecutive-sequence",
+    "valid-palindrome",
+    "two-sum-ii-input-array-is-sorted",
+    "3sum",
+    "longest-substring-without-repeating-characters",
+    "longest-repeating-character-replacement",
+    "permutation-in-string",
+    "minimum-window-substring",
+    "sliding-window-maximum",
+    "min-stack",
+    "evaluate-reverse-polish-notation",
+    "generate-parentheses",
+    "largest-rectangle-in-histogram",
+    "binary-search",
+    "search-a-2d-matrix",
+    "find-minimum-in-rotated-sorted-array",
+    "search-in-rotated-sorted-array",
+    "time-based-key-value-store",
+    "median-of-two-sorted-arrays",
+    "reverse-linked-list",
+    "merge-two-sorted-lists",
+    "reorder-list",
+    "remove-nth-node-from-end-of-list",
+    "copy-list-with-random-pointer",
+    "add-two-numbers",
+    "linked-list-cycle",
+    "find-the-duplicate-number",
+    "merge-k-sorted-lists",
+    "reverse-nodes-in-k-group",
+    "invert-binary-tree",
+    "maximum-depth-of-binary-tree",
+    "diameter-of-binary-tree",
+    "balanced-binary-tree",
+    "same-tree",
+    "subtree-of-another-tree",
+    "lowest-common-ancestor-of-a-binary-search-tree",
+    "binary-tree-level-order-traversal",
+    "binary-tree-right-side-view",
+    "count-good-nodes-in-binary-tree",
+    "validate-binary-search-tree",
+    "kth-smallest-element-in-a-bst",
+    "construct-binary-tree-from-preorder-and-inorder-traversal",
+    "binary-tree-maximum-path-sum",
+    "serialize-and-deserialize-binary-tree",
+    "subsets",
+    "subsets-ii",
+    "combination-sum",
+    "combination-sum-ii",
+    "permutations",
+    "palindrome-partitioning",
+    "letter-combinations-of-a-phone-number",
+    "implement-trie-prefix-tree",
+    "design-add-and-search-words-data-structure",
+    "kth-largest-element-in-a-stream",
+    "last-stone-weight",
+    "k-closest-points-to-origin",
+    "kth-largest-element-in-an-array",
+    "pacific-atlantic-water-flow",
+    "surrounded-regions",
+    "walls-and-gates",
+    "clone-graph",
+    "course-schedule",
+    "course-schedule-ii",
+    "redundant-connection",
+    "number-of-connected-components-in-an-undirected-graph",
+    "graph-valid-tree",
+    "word-ladder",
+    "reconstruct-itinerary",
+    "min-cost-to-connect-all-points",
+    "network-delay-time",
+    "swim-in-rising-water",
+    "alien-dictionary",
+    "cheapest-flights-within-k-stops",
+    "decode-ways",
+    "maximum-product-subarray",
+    "word-break",
+    "longest-increasing-subsequence",
+    "partition-equal-subset-sum",
+    "longest-common-subsequence",
+    "best-time-to-buy-and-sell-stock-with-cooldown",
+    "interleaving-string",
+    "longest-increasing-path-in-a-matrix",
+    "distinct-subsequences",
+    "edit-distance",
+    "burst-balloons",
+    "regular-expression-matching",
+    "maximum-subarray",
+    "merge-triplets-to-form-target-triplet",
+    "valid-parenthesis-string",
+    "minimum-interval-to-include-each-query",
+    "rotate-image",
+    "spiral-matrix",
+    "set-matrix-zeroes",
+    "powx-n",
+    "multiply-strings",
+    "detect-squares",
+    "single-number",
+    "number-of-1-bits",
+    "counting-bits",
+    "reverse-bits",
+    "missing-number",
+    "sum-of-two-integers",
+    "reverse-integer",
+    "longest-common-prefix",
+    "decode-string",
+    "subarray-sum-equals-k",
+    "string-compression",
+    "move-zeroes",
+    "sort-colors",
+    "asteroid-collision",
+    "merge-sorted-array",
+    "roman-to-integer",
+    "text-justification",
+    "first-missing-positive",
+    "find-first-and-last-position-of-element-in-sorted-array",
+    "next-permutation",
+    "palindrome-number",
+    "find-peak-element",
+    "integer-to-roman",
+    "basic-calculator-ii",
+    "best-time-to-buy-and-sell-stock-ii",
+    "insert-delete-getrandom-o1",
+    "lfu-cache"
+  ]
+}

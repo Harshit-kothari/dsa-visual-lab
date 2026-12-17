@@ -1,0 +1,1878 @@
+{
+  "source": "Public NeetCode solution pages; headings only, original content linked rather than redistributed.",
+  "checkedAt": "2026-12-16T10:18:25.223734+00:00",
+  "pages": [
+    {
+      "id": "contains-duplicate",
+      "url": "https://neetcode.io/solutions/contains-duplicate",
+      "checkedAt": "2026-12-16T10:15:29.637726+00:00",
+      "approaches": [
+        "Brute Force",
+        "Sorting",
+        "Hash Set",
+        "Hash Set Length"
+      ],
+      "status": 200,
+      "problemSlug": "duplicate-integer"
+    },
+    {
+      "id": "valid-anagram",
+      "url": "https://neetcode.io/solutions/valid-anagram",
+      "checkedAt": "2026-12-16T10:15:29.638581+00:00",
+      "approaches": [
+        "Sorting",
+        "Hash Map",
+        "Hash Table (Using Array)"
+      ],
+      "status": 200,
+      "problemSlug": "is-anagram"
+    },
+    {
+      "id": "two-sum",
+      "url": "https://neetcode.io/solutions/two-sum",
+      "checkedAt": "2026-12-16T10:15:29.639098+00:00",
+      "approaches": [
+        "Brute Force",
+        "Sorting",
+        "Hash Map (Two Pass)",
+        "Hash Map (One Pass)"
+      ],
+      "status": 200,
+      "problemSlug": "two-integer-sum"
+    },
+    {
+      "id": "group-anagrams",
+      "url": "https://neetcode.io/solutions/group-anagrams",
+      "checkedAt": "2026-12-16T10:15:33.772386+00:00",
+      "approaches": [
+        "Sorting",
+        "Hash Table"
+      ],
+      "status": 200,
+      "problemSlug": "anagram-groups"
+    },
+    {
+      "id": "top-k-frequent-elements",
+      "url": "https://neetcode.io/solutions/top-k-frequent-elements",
+      "checkedAt": "2026-12-16T10:15:34.201321+00:00",
+      "approaches": [
+        "Sorting",
+        "Min-Heap",
+        "Bucket Sort"
+      ],
+      "status": 200,
+      "problemSlug": "top-k-elements-in-list"
+    },
+    {
+      "id": "product-of-array-except-self",
+      "url": "https://neetcode.io/solutions/product-of-array-except-self",
+      "checkedAt": "2026-12-16T10:15:34.244333+00:00",
+      "approaches": [
+        "Brute Force",
+        "Division",
+        "Prefix & Suffix",
+        "Prefix & Suffix (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "products-of-array-discluding-self"
+    },
+    {
+      "id": "valid-sudoku",
+      "url": "https://neetcode.io/solutions/valid-sudoku",
+      "checkedAt": "2026-12-16T10:15:34.885387+00:00",
+      "approaches": [
+        "Brute Force",
+        "Hash Set (One Pass)",
+        "Bitmask"
+      ],
+      "status": 200,
+      "problemSlug": "valid-sudoku"
+    },
+    {
+      "id": "encode-and-decode-strings",
+      "url": "https://neetcode.io/solutions/encode-and-decode-strings",
+      "checkedAt": "2026-12-16T10:15:34.997750+00:00",
+      "approaches": [
+        "Encoding & Decoding",
+        "Encoding & Decoding (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "string-encode-and-decode"
+    },
+    {
+      "id": "longest-consecutive-sequence",
+      "url": "https://neetcode.io/solutions/longest-consecutive-sequence",
+      "checkedAt": "2026-12-16T10:15:35.021754+00:00",
+      "approaches": [
+        "Brute Force (May Exceed Time Limit)",
+        "Sorting",
+        "Hash Set",
+        "Hash Map"
+      ],
+      "status": 200,
+      "problemSlug": "longest-consecutive-sequence"
+    },
+    {
+      "id": "valid-palindrome",
+      "url": "https://neetcode.io/solutions/valid-palindrome",
+      "checkedAt": "2026-12-16T10:15:39.654692+00:00",
+      "approaches": [
+        "Reverse String",
+        "Two Pointers"
+      ],
+      "status": 200,
+      "problemSlug": "is-palindrome"
+    },
+    {
+      "id": "two-sum-ii-input-array-is-sorted",
+      "url": "https://neetcode.io/solutions/two-sum-ii-input-array-is-sorted",
+      "checkedAt": "2026-12-16T10:15:40.100367+00:00",
+      "approaches": [
+        "Brute Force",
+        "Binary Search",
+        "Hash Map",
+        "Two Pointers"
+      ],
+      "status": 200,
+      "problemSlug": "two-integer-sum-ii"
+    },
+    {
+      "id": "3sum",
+      "url": "https://neetcode.io/solutions/3sum",
+      "checkedAt": "2026-12-16T10:15:40.327221+00:00",
+      "approaches": [
+        "Brute Force",
+        "Hash Map",
+        "Two Pointers"
+      ],
+      "status": 200,
+      "problemSlug": "three-integer-sum"
+    },
+    {
+      "id": "container-with-most-water",
+      "url": "https://neetcode.io/solutions/container-with-most-water",
+      "checkedAt": "2026-12-16T10:15:40.629057+00:00",
+      "approaches": [
+        "Brute Force",
+        "Two Pointers"
+      ],
+      "status": 200,
+      "problemSlug": "max-water-container"
+    },
+    {
+      "id": "trapping-rain-water",
+      "url": "https://neetcode.io/solutions/trapping-rain-water",
+      "checkedAt": "2026-12-16T10:15:41.122558+00:00",
+      "approaches": [
+        "Brute Force",
+        "Prefix & Suffix Arrays",
+        "Stack",
+        "Two Pointers"
+      ],
+      "status": 200,
+      "problemSlug": "trapping-rain-water"
+    },
+    {
+      "id": "best-time-to-buy-and-sell-stock",
+      "url": "https://neetcode.io/solutions/best-time-to-buy-and-sell-stock",
+      "checkedAt": "2026-12-16T10:15:41.165861+00:00",
+      "approaches": [
+        "Brute Force",
+        "Two Pointers",
+        "Dynamic Programming"
+      ],
+      "status": 200,
+      "problemSlug": "buy-and-sell-crypto"
+    },
+    {
+      "id": "longest-substring-without-repeating-characters",
+      "url": "https://neetcode.io/solutions/longest-substring-without-repeating-characters",
+      "checkedAt": "2026-12-16T10:15:41.768317+00:00",
+      "approaches": [
+        "Brute Force",
+        "Sliding Window",
+        "Sliding Window (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "longest-substring-without-duplicates"
+    },
+    {
+      "id": "longest-repeating-character-replacement",
+      "url": "https://neetcode.io/solutions/longest-repeating-character-replacement",
+      "checkedAt": "2026-12-16T10:15:42.786498+00:00",
+      "approaches": [
+        "Brute Force",
+        "Sliding Window",
+        "Sliding Window (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "longest-repeating-substring-with-replacement"
+    },
+    {
+      "id": "permutation-in-string",
+      "url": "https://neetcode.io/solutions/permutation-in-string",
+      "checkedAt": "2026-12-16T10:15:43.276584+00:00",
+      "approaches": [
+        "Brute Force",
+        "Hash Table",
+        "Sliding Window"
+      ],
+      "status": 200,
+      "problemSlug": "permutation-string"
+    },
+    {
+      "id": "minimum-window-substring",
+      "url": "https://neetcode.io/solutions/minimum-window-substring",
+      "checkedAt": "2026-12-16T10:15:43.337844+00:00",
+      "approaches": [
+        "Brute Force",
+        "Sliding Window"
+      ],
+      "status": 200,
+      "problemSlug": "minimum-window-with-characters"
+    },
+    {
+      "id": "sliding-window-maximum",
+      "url": "https://neetcode.io/solutions/sliding-window-maximum",
+      "checkedAt": "2026-12-16T10:15:44.920323+00:00",
+      "approaches": [
+        "Brute Force",
+        "Segment Tree",
+        "Heap",
+        "Dynamic Programming",
+        "Deque"
+      ],
+      "status": 200,
+      "problemSlug": "sliding-window-maximum"
+    },
+    {
+      "id": "valid-parentheses",
+      "url": "https://neetcode.io/solutions/valid-parentheses",
+      "checkedAt": "2026-12-16T10:15:47.230622+00:00",
+      "approaches": [
+        "Brute Force",
+        "Stack"
+      ],
+      "status": 200,
+      "problemSlug": "validate-parentheses"
+    },
+    {
+      "id": "min-stack",
+      "url": "https://neetcode.io/solutions/min-stack",
+      "checkedAt": "2026-12-16T10:15:48.818438+00:00",
+      "approaches": [
+        "Brute Force",
+        "Two Stacks",
+        "One Stack"
+      ],
+      "status": 200,
+      "problemSlug": "minimum-stack"
+    },
+    {
+      "id": "evaluate-reverse-polish-notation",
+      "url": "https://neetcode.io/solutions/evaluate-reverse-polish-notation",
+      "checkedAt": "2026-12-16T10:15:49.141978+00:00",
+      "approaches": [
+        "Brute Force",
+        "Doubly Linked List",
+        "Recursion",
+        "Stack"
+      ],
+      "status": 200,
+      "problemSlug": "evaluate-reverse-polish-notation"
+    },
+    {
+      "id": "generate-parentheses",
+      "url": "https://neetcode.io/solutions/generate-parentheses",
+      "checkedAt": "2026-12-16T10:15:49.158646+00:00",
+      "approaches": [
+        "Brute Force",
+        "Backtracking",
+        "Dynamic Programming"
+      ],
+      "status": 200,
+      "problemSlug": "generate-parentheses"
+    },
+    {
+      "id": "daily-temperatures",
+      "url": "https://neetcode.io/solutions/daily-temperatures",
+      "checkedAt": "2026-12-16T10:15:52.115131+00:00",
+      "approaches": [
+        "Brute Force",
+        "Stack",
+        "Dynamic Programming"
+      ],
+      "status": 200,
+      "problemSlug": "daily-temperatures"
+    },
+    {
+      "id": "car-fleet",
+      "url": "https://neetcode.io/solutions/car-fleet",
+      "checkedAt": "2026-12-16T10:15:52.808442+00:00",
+      "approaches": [
+        "Stack",
+        "Iteration"
+      ],
+      "status": 200,
+      "problemSlug": "car-fleet"
+    },
+    {
+      "id": "largest-rectangle-in-histogram",
+      "url": "https://neetcode.io/solutions/largest-rectangle-in-histogram",
+      "checkedAt": "2026-12-16T10:15:52.858500+00:00",
+      "approaches": [
+        "Brute Force",
+        "Divide And Conquer (Segment Tree)",
+        "Stack",
+        "Stack (One Pass)",
+        "Stack (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "largest-rectangle-in-histogram"
+    },
+    {
+      "id": "binary-search",
+      "url": "https://neetcode.io/solutions/binary-search",
+      "checkedAt": "2026-12-16T10:15:54.087564+00:00",
+      "approaches": [
+        "Recursive Binary Search",
+        "Iterative Binary Search",
+        "Upper Bound",
+        "Lower Bound",
+        "Built-In Function"
+      ],
+      "status": 200,
+      "problemSlug": "binary-search"
+    },
+    {
+      "id": "search-a-2d-matrix",
+      "url": "https://neetcode.io/solutions/search-a-2d-matrix",
+      "checkedAt": "2026-12-16T10:15:54.654296+00:00",
+      "approaches": [
+        "Brute Force",
+        "Staircase Search",
+        "Binary Search",
+        "Binary Search (One Pass)"
+      ],
+      "status": 200,
+      "problemSlug": "search-2d-matrix"
+    },
+    {
+      "id": "koko-eating-bananas",
+      "url": "https://neetcode.io/solutions/koko-eating-bananas",
+      "checkedAt": "2026-12-16T10:15:55.451282+00:00",
+      "approaches": [
+        "Brute Force",
+        "Binary Search"
+      ],
+      "status": 200,
+      "problemSlug": "eating-bananas"
+    },
+    {
+      "id": "find-minimum-in-rotated-sorted-array",
+      "url": "https://neetcode.io/solutions/find-minimum-in-rotated-sorted-array",
+      "checkedAt": "2026-12-16T10:15:56.026589+00:00",
+      "approaches": [
+        "Brute Force",
+        "Binary Search",
+        "Binary Search (Lower Bound)"
+      ],
+      "status": 200,
+      "problemSlug": "find-minimum-in-rotated-sorted-array"
+    },
+    {
+      "id": "search-in-rotated-sorted-array",
+      "url": "https://neetcode.io/solutions/search-in-rotated-sorted-array",
+      "checkedAt": "2026-12-16T10:15:56.256809+00:00",
+      "approaches": [
+        "Brute Force",
+        "Binary Search",
+        "Binary Search (Two Pass)",
+        "Binary Search (One Pass)"
+      ],
+      "status": 200,
+      "problemSlug": "find-target-in-rotated-sorted-array"
+    },
+    {
+      "id": "time-based-key-value-store",
+      "url": "https://neetcode.io/solutions/time-based-key-value-store",
+      "checkedAt": "2026-12-16T10:15:57.423632+00:00",
+      "approaches": [
+        "Brute Force",
+        "Binary Search (Sorted Map)",
+        "Binary Search (Array)"
+      ],
+      "status": 200,
+      "problemSlug": "time-based-key-value-store"
+    },
+    {
+      "id": "median-of-two-sorted-arrays",
+      "url": "https://neetcode.io/solutions/median-of-two-sorted-arrays",
+      "checkedAt": "2026-12-16T10:15:57.666535+00:00",
+      "approaches": [
+        "Brute Force",
+        "Two Pointers",
+        "Binary Search",
+        "Binary Search (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "median-of-two-sorted-arrays"
+    },
+    {
+      "id": "reverse-linked-list",
+      "url": "https://neetcode.io/solutions/reverse-linked-list",
+      "checkedAt": "2026-12-16T10:15:57.858089+00:00",
+      "approaches": [
+        "Recursion",
+        "Iteration"
+      ],
+      "status": 200,
+      "problemSlug": "reverse-a-linked-list"
+    },
+    {
+      "id": "merge-two-sorted-lists",
+      "url": "https://neetcode.io/solutions/merge-two-sorted-lists",
+      "checkedAt": "2026-12-16T10:15:59.267645+00:00",
+      "approaches": [
+        "Recursion",
+        "Iteration"
+      ],
+      "status": 200,
+      "problemSlug": "merge-two-sorted-linked-lists"
+    },
+    {
+      "id": "reorder-list",
+      "url": "https://neetcode.io/solutions/reorder-list",
+      "checkedAt": "2026-12-16T10:15:59.776212+00:00",
+      "approaches": [
+        "Brute Force",
+        "Recursion",
+        "Reverse And Merge"
+      ],
+      "status": 200,
+      "problemSlug": "reorder-linked-list"
+    },
+    {
+      "id": "remove-nth-node-from-end-of-list",
+      "url": "https://neetcode.io/solutions/remove-nth-node-from-end-of-list",
+      "checkedAt": "2026-12-16T10:15:59.959328+00:00",
+      "approaches": [
+        "Brute Force",
+        "Iteration (Two Pass)",
+        "Recursion",
+        "Two Pointers"
+      ],
+      "status": 200,
+      "problemSlug": "remove-node-from-end-of-linked-list"
+    },
+    {
+      "id": "copy-list-with-random-pointer",
+      "url": "https://neetcode.io/solutions/copy-list-with-random-pointer",
+      "checkedAt": "2026-12-16T10:16:00.479177+00:00",
+      "approaches": [
+        "Recursion + Hash Map",
+        "Hash Map (Two Pass)",
+        "Hash Map (One Pass)",
+        "Space Optimized - I",
+        "Space Optimized - II"
+      ],
+      "status": 200,
+      "problemSlug": "copy-linked-list-with-random-pointer"
+    },
+    {
+      "id": "add-two-numbers",
+      "url": "https://neetcode.io/solutions/add-two-numbers",
+      "checkedAt": "2026-12-16T10:16:00.783190+00:00",
+      "approaches": [
+        "Recursion",
+        "Iteration"
+      ],
+      "status": 200,
+      "problemSlug": "add-two-numbers"
+    },
+    {
+      "id": "linked-list-cycle",
+      "url": "https://neetcode.io/solutions/linked-list-cycle",
+      "checkedAt": "2026-12-16T10:16:01.063352+00:00",
+      "approaches": [
+        "Hash Set",
+        "Fast And Slow Pointers"
+      ],
+      "status": 200,
+      "problemSlug": "linked-list-cycle-detection"
+    },
+    {
+      "id": "find-the-duplicate-number",
+      "url": "https://neetcode.io/solutions/find-the-duplicate-number",
+      "checkedAt": "2026-12-16T10:16:02.218754+00:00",
+      "approaches": [
+        "Sorting",
+        "Hash Set",
+        "Array",
+        "Negative Marking",
+        "Binary Search",
+        "Bit Manipulation",
+        "Fast And Slow Pointers"
+      ],
+      "status": 200,
+      "problemSlug": "find-duplicate-integer"
+    },
+    {
+      "id": "lru-cache",
+      "url": "https://neetcode.io/solutions/lru-cache",
+      "checkedAt": "2026-12-16T10:16:02.441776+00:00",
+      "approaches": [
+        "Brute Force",
+        "Doubly Linked List",
+        "Built-In Data Structure"
+      ],
+      "status": 200,
+      "problemSlug": "lru-cache"
+    },
+    {
+      "id": "merge-k-sorted-lists",
+      "url": "https://neetcode.io/solutions/merge-k-sorted-lists",
+      "checkedAt": "2026-12-16T10:16:02.517598+00:00",
+      "approaches": [
+        "Brute Force",
+        "Iteration",
+        "Merge Lists One By One",
+        "Heap",
+        "Divide And Conquer (Recursion)",
+        "Divide And Conquer (Iteration)"
+      ],
+      "status": 200,
+      "problemSlug": "merge-k-sorted-linked-lists"
+    },
+    {
+      "id": "reverse-nodes-in-k-group",
+      "url": "https://neetcode.io/solutions/reverse-nodes-in-k-group",
+      "checkedAt": "2026-12-16T10:16:03.533394+00:00",
+      "approaches": [
+        "Recursion",
+        "Iteration"
+      ],
+      "status": 200,
+      "problemSlug": "reverse-nodes-in-k-group"
+    },
+    {
+      "id": "invert-binary-tree",
+      "url": "https://neetcode.io/solutions/invert-binary-tree",
+      "checkedAt": "2026-12-16T10:16:04.322826+00:00",
+      "approaches": [
+        "Breadth First Search",
+        "Depth First Search",
+        "Iterative DFS"
+      ],
+      "status": 200,
+      "problemSlug": "invert-a-binary-tree"
+    },
+    {
+      "id": "maximum-depth-of-binary-tree",
+      "url": "https://neetcode.io/solutions/maximum-depth-of-binary-tree",
+      "checkedAt": "2026-12-16T10:16:05.000650+00:00",
+      "approaches": [
+        "Recursive DFS",
+        "Iterative DFS (Stack)",
+        "Breadth First Search"
+      ],
+      "status": 200,
+      "problemSlug": "depth-of-binary-tree"
+    },
+    {
+      "id": "diameter-of-binary-tree",
+      "url": "https://neetcode.io/solutions/diameter-of-binary-tree",
+      "checkedAt": "2026-12-16T10:16:05.127097+00:00",
+      "approaches": [
+        "Brute Force",
+        "Depth First Search",
+        "Iterative DFS"
+      ],
+      "status": 200,
+      "problemSlug": "binary-tree-diameter"
+    },
+    {
+      "id": "balanced-binary-tree",
+      "url": "https://neetcode.io/solutions/balanced-binary-tree",
+      "checkedAt": "2026-12-16T10:16:05.424975+00:00",
+      "approaches": [
+        "Brute Force",
+        "Depth First Search",
+        "Iterative DFS"
+      ],
+      "status": 200,
+      "problemSlug": "balanced-binary-tree"
+    },
+    {
+      "id": "same-tree",
+      "url": "https://neetcode.io/solutions/same-tree",
+      "checkedAt": "2026-12-16T10:16:05.936341+00:00",
+      "approaches": [
+        "Depth First Search",
+        "Iterative DFS",
+        "Breadth First Search"
+      ],
+      "status": 200,
+      "problemSlug": "same-binary-tree"
+    },
+    {
+      "id": "subtree-of-another-tree",
+      "url": "https://neetcode.io/solutions/subtree-of-another-tree",
+      "checkedAt": "2026-12-16T10:16:06.058764+00:00",
+      "approaches": [
+        "Depth First Search (DFS)",
+        "Serialization And Pattern Matching"
+      ],
+      "status": 200,
+      "problemSlug": "subtree-of-a-binary-tree"
+    },
+    {
+      "id": "lowest-common-ancestor-of-a-binary-search-tree",
+      "url": "https://neetcode.io/solutions/lowest-common-ancestor-of-a-binary-search-tree",
+      "checkedAt": "2026-12-16T10:16:06.901142+00:00",
+      "approaches": [
+        "Recursion",
+        "Iteration"
+      ],
+      "status": 200,
+      "problemSlug": "lowest-common-ancestor-in-binary-search-tree"
+    },
+    {
+      "id": "binary-tree-level-order-traversal",
+      "url": "https://neetcode.io/solutions/binary-tree-level-order-traversal",
+      "checkedAt": "2026-12-16T10:16:06.976672+00:00",
+      "approaches": [
+        "Depth First Search",
+        "Breadth First Search"
+      ],
+      "status": 200,
+      "problemSlug": "level-order-traversal-of-binary-tree"
+    },
+    {
+      "id": "binary-tree-right-side-view",
+      "url": "https://neetcode.io/solutions/binary-tree-right-side-view",
+      "checkedAt": "2026-12-16T10:16:07.098567+00:00",
+      "approaches": [
+        "Depth First Search",
+        "Breadth First Search"
+      ],
+      "status": 200,
+      "problemSlug": "binary-tree-right-side-view"
+    },
+    {
+      "id": "count-good-nodes-in-binary-tree",
+      "url": "https://neetcode.io/solutions/count-good-nodes-in-binary-tree",
+      "checkedAt": "2026-12-16T10:16:07.614753+00:00",
+      "approaches": [
+        "Depth First Search",
+        "Breadth First Search"
+      ],
+      "status": 200,
+      "problemSlug": "count-good-nodes-in-binary-tree"
+    },
+    {
+      "id": "validate-binary-search-tree",
+      "url": "https://neetcode.io/solutions/validate-binary-search-tree",
+      "checkedAt": "2026-12-16T10:16:08.172693+00:00",
+      "approaches": [
+        "Brute Force",
+        "Depth First Search",
+        "Breadth First Search"
+      ],
+      "status": 200,
+      "problemSlug": "valid-binary-search-tree"
+    },
+    {
+      "id": "kth-smallest-element-in-a-bst",
+      "url": "https://neetcode.io/solutions/kth-smallest-element-in-a-bst",
+      "checkedAt": "2026-12-16T10:16:08.371610+00:00",
+      "approaches": [
+        "Brute Force",
+        "Inorder Traversal",
+        "Recursive DFS (Optimal)",
+        "Iterative DFS (Optimal)",
+        "Morris Traversal"
+      ],
+      "status": 200,
+      "problemSlug": "kth-smallest-integer-in-bst"
+    },
+    {
+      "id": "construct-binary-tree-from-preorder-and-inorder-traversal",
+      "url": "https://neetcode.io/solutions/construct-binary-tree-from-preorder-and-inorder-traversal",
+      "checkedAt": "2026-12-16T10:16:08.885311+00:00",
+      "approaches": [
+        "Depth First Search (May Exceed Time Limit)",
+        "Hash Map + Depth First Search",
+        "Depth First Search (Optimal)",
+        "Morris Traversal"
+      ],
+      "status": 200,
+      "problemSlug": "binary-tree-from-preorder-and-inorder-traversal"
+    },
+    {
+      "id": "binary-tree-maximum-path-sum",
+      "url": "https://neetcode.io/solutions/binary-tree-maximum-path-sum",
+      "checkedAt": "2026-12-16T10:16:08.986062+00:00",
+      "approaches": [
+        "Depth First Search",
+        "Depth First Search (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "binary-tree-maximum-path-sum"
+    },
+    {
+      "id": "serialize-and-deserialize-binary-tree",
+      "url": "https://neetcode.io/solutions/serialize-and-deserialize-binary-tree",
+      "checkedAt": "2026-12-16T10:16:10.815633+00:00",
+      "approaches": [
+        "Depth First Search",
+        "Breadth First Search"
+      ],
+      "status": 200,
+      "problemSlug": "serialize-and-deserialize-binary-tree"
+    },
+    {
+      "id": "implement-trie-prefix-tree",
+      "url": "https://neetcode.io/solutions/implement-trie-prefix-tree",
+      "checkedAt": "2026-12-16T10:16:10.867683+00:00",
+      "approaches": [
+        "Prefix Tree (Array)",
+        "Prefix Tree (Hash Map)"
+      ],
+      "status": 200,
+      "problemSlug": "implement-prefix-tree"
+    },
+    {
+      "id": "design-add-and-search-words-data-structure",
+      "url": "https://neetcode.io/solutions/design-add-and-search-words-data-structure",
+      "checkedAt": "2026-12-16T10:16:10.953183+00:00",
+      "approaches": [
+        "Brute Force",
+        "Depth First Search (Trie)"
+      ],
+      "status": 200,
+      "problemSlug": "design-word-search-data-structure"
+    },
+    {
+      "id": "word-search-ii",
+      "url": "https://neetcode.io/solutions/word-search-ii",
+      "checkedAt": "2026-12-16T10:16:11.563136+00:00",
+      "approaches": [
+        "Backtracking",
+        "Backtracking (Trie + Hash Set)",
+        "Backtracking (Trie)"
+      ],
+      "status": 200,
+      "problemSlug": "search-for-word-ii"
+    },
+    {
+      "id": "kth-largest-element-in-a-stream",
+      "url": "https://neetcode.io/solutions/kth-largest-element-in-a-stream",
+      "checkedAt": "2026-12-16T10:16:12.322769+00:00",
+      "approaches": [
+        "Sorting",
+        "Min-Heap"
+      ],
+      "status": 200,
+      "problemSlug": "kth-largest-integer-in-a-stream"
+    },
+    {
+      "id": "last-stone-weight",
+      "url": "https://neetcode.io/solutions/last-stone-weight",
+      "checkedAt": "2026-12-16T10:16:12.577005+00:00",
+      "approaches": [
+        "Sorting",
+        "Binary Search",
+        "Heap",
+        "Bucket Sort"
+      ],
+      "status": 200,
+      "problemSlug": "last-stone-weight"
+    },
+    {
+      "id": "k-closest-points-to-origin",
+      "url": "https://neetcode.io/solutions/k-closest-points-to-origin",
+      "checkedAt": "2026-12-16T10:16:13.055068+00:00",
+      "approaches": [
+        "Sorting",
+        "Min-Heap",
+        "Max Heap",
+        "Quick Select"
+      ],
+      "status": 200,
+      "problemSlug": "k-closest-points-to-origin"
+    },
+    {
+      "id": "kth-largest-element-in-an-array",
+      "url": "https://neetcode.io/solutions/kth-largest-element-in-an-array",
+      "checkedAt": "2026-12-16T10:16:14.101827+00:00",
+      "approaches": [
+        "Sorting",
+        "Min-Heap",
+        "Quick Select",
+        "Quick Select (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "kth-largest-element-in-an-array"
+    },
+    {
+      "id": "task-scheduler",
+      "url": "https://neetcode.io/solutions/task-scheduler",
+      "checkedAt": "2026-12-16T10:16:14.304333+00:00",
+      "approaches": [
+        "Brute Force",
+        "Max-Heap",
+        "Greedy",
+        "Math"
+      ],
+      "status": 200,
+      "problemSlug": "task-scheduling"
+    },
+    {
+      "id": "design-twitter",
+      "url": "https://neetcode.io/solutions/design-twitter",
+      "checkedAt": "2026-12-16T10:16:16.233354+00:00",
+      "approaches": [
+        "Sorting",
+        "Heap",
+        "Heap (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "design-twitter-feed"
+    },
+    {
+      "id": "find-median-from-data-stream",
+      "url": "https://neetcode.io/solutions/find-median-from-data-stream",
+      "checkedAt": "2026-12-16T10:16:17.828302+00:00",
+      "approaches": [
+        "Sorting",
+        "Heap"
+      ],
+      "status": 200,
+      "problemSlug": "find-median-in-a-data-stream"
+    },
+    {
+      "id": "subsets",
+      "url": "https://neetcode.io/solutions/subsets",
+      "checkedAt": "2026-12-16T10:16:18.351371+00:00",
+      "approaches": [
+        "Backtracking",
+        "Iteration",
+        "Bit Manipulation"
+      ],
+      "status": 200,
+      "problemSlug": "subsets"
+    },
+    {
+      "id": "combination-sum",
+      "url": "https://neetcode.io/solutions/combination-sum",
+      "checkedAt": "2026-12-16T10:16:19.809538+00:00",
+      "approaches": [
+        "Backtracking",
+        "Backtracking (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "combination-target-sum"
+    },
+    {
+      "id": "permutations",
+      "url": "https://neetcode.io/solutions/permutations",
+      "checkedAt": "2026-12-16T10:16:20.068059+00:00",
+      "approaches": [
+        "Recursion",
+        "Iteration",
+        "Backtracking",
+        "Backtracking (Bit Mask)",
+        "Backtracking (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "permutations"
+    },
+    {
+      "id": "subsets-ii",
+      "url": "https://neetcode.io/solutions/subsets-ii",
+      "checkedAt": "2026-12-16T10:16:20.468078+00:00",
+      "approaches": [
+        "Brute Force",
+        "Backtracking - I",
+        "Backtracking - II",
+        "Iteration"
+      ],
+      "status": 200,
+      "problemSlug": "subsets-ii"
+    },
+    {
+      "id": "combination-sum-ii",
+      "url": "https://neetcode.io/solutions/combination-sum-ii",
+      "checkedAt": "2026-12-16T10:16:22.046093+00:00",
+      "approaches": [
+        "Brute Force",
+        "Backtracking",
+        "Backtracking (Hash Map)",
+        "Backtracking (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "combination-target-sum-ii"
+    },
+    {
+      "id": "word-search",
+      "url": "https://neetcode.io/solutions/word-search",
+      "checkedAt": "2026-12-16T10:16:22.456583+00:00",
+      "approaches": [
+        "Backtracking (Hash Set)",
+        "Backtracking (Visited Array)",
+        "Backtracking (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "search-for-word"
+    },
+    {
+      "id": "palindrome-partitioning",
+      "url": "https://neetcode.io/solutions/palindrome-partitioning",
+      "checkedAt": "2026-12-16T10:16:25.764960+00:00",
+      "approaches": [
+        "Backtracking - I",
+        "Backtracking - II",
+        "Backtracking (DP)",
+        "Recursion"
+      ],
+      "status": 200,
+      "problemSlug": "palindrome-partitioning"
+    },
+    {
+      "id": "letter-combinations-of-a-phone-number",
+      "url": "https://neetcode.io/solutions/letter-combinations-of-a-phone-number",
+      "checkedAt": "2026-12-16T10:16:25.996637+00:00",
+      "approaches": [
+        "Backtracking",
+        "Iteration"
+      ],
+      "status": 200,
+      "problemSlug": "combinations-of-a-phone-number"
+    },
+    {
+      "id": "n-queens",
+      "url": "https://neetcode.io/solutions/n-queens",
+      "checkedAt": "2026-12-16T10:16:26.797555+00:00",
+      "approaches": [
+        "Backtracking",
+        "Backtracking (Hash Set)",
+        "Backtracking (Visited Array)",
+        "Backtracking (Bit Mask)"
+      ],
+      "status": 200,
+      "problemSlug": "n-queens"
+    },
+    {
+      "id": "number-of-islands",
+      "url": "https://neetcode.io/solutions/number-of-islands",
+      "checkedAt": "2026-12-16T10:16:28.317401+00:00",
+      "approaches": [
+        "Depth First Search",
+        "Breadth First Search",
+        "Disjoint Set Union"
+      ],
+      "status": 200,
+      "problemSlug": "count-number-of-islands"
+    },
+    {
+      "id": "clone-graph",
+      "url": "https://neetcode.io/solutions/clone-graph",
+      "checkedAt": "2026-12-16T10:16:28.543870+00:00",
+      "approaches": [
+        "Depth First Search",
+        "Breadth First Search"
+      ],
+      "status": 200,
+      "problemSlug": "clone-graph"
+    },
+    {
+      "id": "max-area-of-island",
+      "url": "https://neetcode.io/solutions/max-area-of-island",
+      "checkedAt": "2026-12-16T10:16:32.612238+00:00",
+      "approaches": [
+        "Depth First Search",
+        "Breadth First Search",
+        "Disjoint Set Union"
+      ],
+      "status": 200,
+      "problemSlug": "max-area-of-island"
+    },
+    {
+      "id": "pacific-atlantic-water-flow",
+      "url": "https://neetcode.io/solutions/pacific-atlantic-water-flow",
+      "checkedAt": "2026-12-16T10:16:32.815888+00:00",
+      "approaches": [
+        "Brute Force (Backtracking) (Time Limit Exceeded)",
+        "Depth First Search",
+        "Breadth First Search"
+      ],
+      "status": 200,
+      "problemSlug": "pacific-atlantic-water-flow"
+    },
+    {
+      "id": "surrounded-regions",
+      "url": "https://neetcode.io/solutions/surrounded-regions",
+      "checkedAt": "2026-12-16T10:16:33.883925+00:00",
+      "approaches": [
+        "Depth First Search",
+        "Breadth First Search",
+        "Disjoint Set Union"
+      ],
+      "status": 200,
+      "problemSlug": "surrounded-regions"
+    },
+    {
+      "id": "rotting-oranges",
+      "url": "https://neetcode.io/solutions/rotting-oranges",
+      "checkedAt": "2026-12-16T10:16:37.651894+00:00",
+      "approaches": [
+        "Breadth First Search",
+        "Breadth First Search (No Queue)"
+      ],
+      "status": 200,
+      "problemSlug": "rotting-fruit"
+    },
+    {
+      "id": "walls-and-gates",
+      "url": "https://neetcode.io/solutions/walls-and-gates",
+      "checkedAt": "2026-12-16T10:16:39.842125+00:00",
+      "approaches": [
+        "Brute Force (Backtracking) (May Exceed Time Limit)",
+        "Breadth First Search",
+        "Multi Source BFS"
+      ],
+      "status": 200,
+      "problemSlug": "islands-and-treasure"
+    },
+    {
+      "id": "course-schedule",
+      "url": "https://neetcode.io/solutions/course-schedule",
+      "checkedAt": "2026-12-16T10:16:40.145611+00:00",
+      "approaches": [
+        "Cycle Detection (DFS)",
+        "Topological Sort (Kahn's Algorithm)"
+      ],
+      "status": 200,
+      "problemSlug": "course-schedule"
+    },
+    {
+      "id": "course-schedule-ii",
+      "url": "https://neetcode.io/solutions/course-schedule-ii",
+      "checkedAt": "2026-12-16T10:16:40.963976+00:00",
+      "approaches": [
+        "Cycle Detection (DFS)",
+        "Topological Sort (Kahn's Algorithm)",
+        "Topological Sort (DFS)"
+      ],
+      "status": 200,
+      "problemSlug": "course-schedule-ii"
+    },
+    {
+      "id": "redundant-connection",
+      "url": "https://neetcode.io/solutions/redundant-connection",
+      "checkedAt": "2026-12-16T10:16:41.735768+00:00",
+      "approaches": [
+        "Cycle Detection (DFS)",
+        "Depth First Search (Optimal)",
+        "Topological Sort (Kahn's Algorithm)",
+        "Disjoint Set Union"
+      ],
+      "status": 200,
+      "problemSlug": "redundant-connection"
+    },
+    {
+      "id": "number-of-connected-components-in-an-undirected-graph",
+      "url": "https://neetcode.io/solutions/number-of-connected-components-in-an-undirected-graph",
+      "checkedAt": "2026-12-16T10:16:42.549047+00:00",
+      "approaches": [
+        "Depth First Search",
+        "Breadth First Search",
+        "Disjoint Set Union (Rank | Size)"
+      ],
+      "status": 200,
+      "problemSlug": "count-connected-components"
+    },
+    {
+      "id": "graph-valid-tree",
+      "url": "https://neetcode.io/solutions/graph-valid-tree",
+      "checkedAt": "2026-12-16T10:16:43.366412+00:00",
+      "approaches": [
+        "Cycle Detection (DFS)",
+        "Breadth First Search",
+        "Disjoint Set Union"
+      ],
+      "status": 200,
+      "problemSlug": "valid-tree"
+    },
+    {
+      "id": "word-ladder",
+      "url": "https://neetcode.io/solutions/word-ladder",
+      "checkedAt": "2026-12-16T10:16:46.976150+00:00",
+      "approaches": [
+        "Breadth First Search - I",
+        "Breadth First Search - II",
+        "Breadth First Search - III",
+        "Meet In The Middle (BFS)"
+      ],
+      "status": 200,
+      "problemSlug": "word-ladder"
+    },
+    {
+      "id": "reconstruct-itinerary",
+      "url": "https://neetcode.io/solutions/reconstruct-itinerary",
+      "checkedAt": "2026-12-16T10:16:47.623201+00:00",
+      "approaches": [
+        "Depth First Search",
+        "Hierholzer's Algorithm (Recursion)",
+        "Hierholzer's Algorithm (Iteration)"
+      ],
+      "status": 200,
+      "problemSlug": "reconstruct-flight-path"
+    },
+    {
+      "id": "min-cost-to-connect-all-points",
+      "url": "https://neetcode.io/solutions/min-cost-to-connect-all-points",
+      "checkedAt": "2026-12-16T10:16:49.474013+00:00",
+      "approaches": [
+        "Kruskal's Algorithm",
+        "Prim's Algorithm",
+        "Prim's Algorithm (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "min-cost-to-connect-points"
+    },
+    {
+      "id": "network-delay-time",
+      "url": "https://neetcode.io/solutions/network-delay-time",
+      "checkedAt": "2026-12-16T10:16:52.833770+00:00",
+      "approaches": [
+        "Depth First Search",
+        "Floyd Warshall Algorithm",
+        "Bellman Ford Algorithm",
+        "Shortest Path Faster Algorithm",
+        "Dijkstra's Algorithm"
+      ],
+      "status": 200,
+      "problemSlug": "network-delay-time"
+    },
+    {
+      "id": "swim-in-rising-water",
+      "url": "https://neetcode.io/solutions/swim-in-rising-water",
+      "checkedAt": "2026-12-16T10:16:52.956363+00:00",
+      "approaches": [
+        "Brute Force",
+        "Depth First Search",
+        "Binary Search + DFS",
+        "Dijkstra's Algorithm",
+        "Kruskal's Algorithm"
+      ],
+      "status": 200,
+      "problemSlug": "swim-in-rising-water"
+    },
+    {
+      "id": "alien-dictionary",
+      "url": "https://neetcode.io/solutions/alien-dictionary",
+      "checkedAt": "2026-12-16T10:16:55.741092+00:00",
+      "approaches": [
+        "Depth First Search",
+        "Topological Sort (Kahn's Algorithm)"
+      ],
+      "status": 200,
+      "problemSlug": "foreign-dictionary"
+    },
+    {
+      "id": "cheapest-flights-within-k-stops",
+      "url": "https://neetcode.io/solutions/cheapest-flights-within-k-stops",
+      "checkedAt": "2026-12-16T10:17:00.357827+00:00",
+      "approaches": [
+        "Dijkstra's Algorithm",
+        "Bellman Ford Algorithm",
+        "Shortest Path Faster Algorithm"
+      ],
+      "status": 200,
+      "problemSlug": "cheapest-flight-path"
+    },
+    {
+      "id": "climbing-stairs",
+      "url": "https://neetcode.io/solutions/climbing-stairs",
+      "checkedAt": "2026-12-16T10:17:01.487045+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)",
+        "Matrix Exponentiation",
+        "Math"
+      ],
+      "status": 200,
+      "problemSlug": "climbing-stairs"
+    },
+    {
+      "id": "min-cost-climbing-stairs",
+      "url": "https://neetcode.io/solutions/min-cost-climbing-stairs",
+      "checkedAt": "2026-12-16T10:17:01.946397+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)"
+      ],
+      "status": 200,
+      "problemSlug": "min-cost-climbing-stairs"
+    },
+    {
+      "id": "house-robber",
+      "url": "https://neetcode.io/solutions/house-robber",
+      "checkedAt": "2026-12-16T10:17:04.365537+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)"
+      ],
+      "status": 200,
+      "problemSlug": "house-robber"
+    },
+    {
+      "id": "house-robber-ii",
+      "url": "https://neetcode.io/solutions/house-robber-ii",
+      "checkedAt": "2026-12-16T10:17:04.417086+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)"
+      ],
+      "status": 200,
+      "problemSlug": "house-robber-ii"
+    },
+    {
+      "id": "longest-palindromic-substring",
+      "url": "https://neetcode.io/solutions/longest-palindromic-substring",
+      "checkedAt": "2026-12-16T10:17:05.783852+00:00",
+      "approaches": [
+        "Brute Force",
+        "Dynamic Programming",
+        "Two Pointers",
+        "Manacher's Algorithm"
+      ],
+      "status": 200,
+      "problemSlug": "longest-palindromic-substring"
+    },
+    {
+      "id": "palindromic-substrings",
+      "url": "https://neetcode.io/solutions/palindromic-substrings",
+      "checkedAt": "2026-12-16T10:17:07.091592+00:00",
+      "approaches": [
+        "Brute Force",
+        "Dynamic Programming",
+        "Two Pointers",
+        "Two Pointers (Optimal)",
+        "Manacher's Algorithm"
+      ],
+      "status": 200,
+      "problemSlug": "palindromic-substrings"
+    },
+    {
+      "id": "decode-ways",
+      "url": "https://neetcode.io/solutions/decode-ways",
+      "checkedAt": "2026-12-16T10:17:07.977601+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)"
+      ],
+      "status": 200,
+      "problemSlug": "decode-ways"
+    },
+    {
+      "id": "coin-change",
+      "url": "https://neetcode.io/solutions/coin-change",
+      "checkedAt": "2026-12-16T10:17:09.514954+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Breadth First Search"
+      ],
+      "status": 200,
+      "problemSlug": "coin-change"
+    },
+    {
+      "id": "maximum-product-subarray",
+      "url": "https://neetcode.io/solutions/maximum-product-subarray",
+      "checkedAt": "2026-12-16T10:17:11.453523+00:00",
+      "approaches": [
+        "Brute Force",
+        "Sliding Window",
+        "Kadane's Algorithm",
+        "Prefix & Suffix"
+      ],
+      "status": 200,
+      "problemSlug": "maximum-product-subarray"
+    },
+    {
+      "id": "word-break",
+      "url": "https://neetcode.io/solutions/word-break",
+      "checkedAt": "2026-12-16T10:17:12.517174+00:00",
+      "approaches": [
+        "Recursion",
+        "Recursion (Hash Set)",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Hash Set)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Trie)"
+      ],
+      "status": 200,
+      "problemSlug": "word-break"
+    },
+    {
+      "id": "longest-increasing-subsequence",
+      "url": "https://neetcode.io/solutions/longest-increasing-subsequence",
+      "checkedAt": "2026-12-16T10:17:14.687853+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down) - I",
+        "Dynamic Programming (Top-Down) - II",
+        "Dynamic Programming (Bottom-Up) - I",
+        "Dynamic Programming (Bottom-Up) - II",
+        "Segment Tree",
+        "Dynamic Programming + Binary Search"
+      ],
+      "status": 200,
+      "problemSlug": "longest-increasing-subsequence"
+    },
+    {
+      "id": "partition-equal-subset-sum",
+      "url": "https://neetcode.io/solutions/partition-equal-subset-sum",
+      "checkedAt": "2026-12-16T10:17:15.350044+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)",
+        "Dynamic Programming (Hash Set)",
+        "Dynamic Programming (Optimal)",
+        "Dynamic Programming (Bitset)"
+      ],
+      "status": 200,
+      "problemSlug": "partition-equal-subset-sum"
+    },
+    {
+      "id": "unique-paths",
+      "url": "https://neetcode.io/solutions/unique-paths",
+      "checkedAt": "2026-12-16T10:17:22.173280+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)",
+        "Dynamic Programming (Optimal)",
+        "Math"
+      ],
+      "status": 200,
+      "problemSlug": "count-paths"
+    },
+    {
+      "id": "longest-common-subsequence",
+      "url": "https://neetcode.io/solutions/longest-common-subsequence",
+      "checkedAt": "2026-12-16T10:17:22.317316+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)",
+        "Dynamic Programming (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "longest-common-subsequence"
+    },
+    {
+      "id": "best-time-to-buy-and-sell-stock-with-cooldown",
+      "url": "https://neetcode.io/solutions/best-time-to-buy-and-sell-stock-with-cooldown",
+      "checkedAt": "2026-12-16T10:17:24.037933+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)"
+      ],
+      "status": 200,
+      "problemSlug": "buy-and-sell-crypto-with-cooldown"
+    },
+    {
+      "id": "coin-change-ii",
+      "url": "https://neetcode.io/solutions/coin-change-ii",
+      "checkedAt": "2026-12-16T10:17:26.099846+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)",
+        "Dynamic Programming (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "coin-change-ii"
+    },
+    {
+      "id": "target-sum",
+      "url": "https://neetcode.io/solutions/target-sum",
+      "checkedAt": "2026-12-16T10:17:26.901317+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)"
+      ],
+      "status": 200,
+      "problemSlug": "target-sum"
+    },
+    {
+      "id": "interleaving-string",
+      "url": "https://neetcode.io/solutions/interleaving-string",
+      "checkedAt": "2026-12-16T10:17:28.390469+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)",
+        "Dynamic Programming (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "interleaving-string"
+    },
+    {
+      "id": "longest-increasing-path-in-a-matrix",
+      "url": "https://neetcode.io/solutions/longest-increasing-path-in-a-matrix",
+      "checkedAt": "2026-12-16T10:17:29.055898+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Topological Sort (Kahn's Algorithm)"
+      ],
+      "status": 200,
+      "problemSlug": "longest-increasing-path-in-matrix"
+    },
+    {
+      "id": "distinct-subsequences",
+      "url": "https://neetcode.io/solutions/distinct-subsequences",
+      "checkedAt": "2026-12-16T10:17:33.037504+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)",
+        "Dynamic Programming (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "count-subsequences"
+    },
+    {
+      "id": "edit-distance",
+      "url": "https://neetcode.io/solutions/edit-distance",
+      "checkedAt": "2026-12-16T10:17:33.353164+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)",
+        "Dynamic Programming (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "edit-distance"
+    },
+    {
+      "id": "burst-balloons",
+      "url": "https://neetcode.io/solutions/burst-balloons",
+      "checkedAt": "2026-12-16T10:17:35.218088+00:00",
+      "approaches": [
+        "Brute Force (Recursion)",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)"
+      ],
+      "status": 200,
+      "problemSlug": "burst-balloons"
+    },
+    {
+      "id": "regular-expression-matching",
+      "url": "https://neetcode.io/solutions/regular-expression-matching",
+      "checkedAt": "2026-12-16T10:17:37.579430+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)",
+        "Dynamic Programming (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "regular-expression-matching"
+    },
+    {
+      "id": "maximum-subarray",
+      "url": "https://neetcode.io/solutions/maximum-subarray",
+      "checkedAt": "2026-12-16T10:17:40.045551+00:00",
+      "approaches": [
+        "Brute Force",
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)",
+        "Kadane's Algorithm",
+        "Divide & Conquer"
+      ],
+      "status": 200,
+      "problemSlug": "maximum-subarray"
+    },
+    {
+      "id": "jump-game",
+      "url": "https://neetcode.io/solutions/jump-game",
+      "checkedAt": "2026-12-16T10:17:42.111112+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Greedy"
+      ],
+      "status": 200,
+      "problemSlug": "jump-game"
+    },
+    {
+      "id": "jump-game-ii",
+      "url": "https://neetcode.io/solutions/jump-game-ii",
+      "checkedAt": "2026-12-16T10:17:42.803134+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Breadth First Search (Greedy)"
+      ],
+      "status": 200,
+      "problemSlug": "jump-game-ii"
+    },
+    {
+      "id": "gas-station",
+      "url": "https://neetcode.io/solutions/gas-station",
+      "checkedAt": "2026-12-16T10:17:44.344876+00:00",
+      "approaches": [
+        "Brute Force",
+        "Two Pointers",
+        "Greedy"
+      ],
+      "status": 200,
+      "problemSlug": "gas-station"
+    },
+    {
+      "id": "hand-of-straights",
+      "url": "https://neetcode.io/solutions/hand-of-straights",
+      "checkedAt": "2026-12-16T10:17:45.901316+00:00",
+      "approaches": [
+        "Sorting",
+        "Heap",
+        "Ordered Map",
+        "Hash Map"
+      ],
+      "status": 200,
+      "problemSlug": "hand-of-straights"
+    },
+    {
+      "id": "merge-triplets-to-form-target-triplet",
+      "url": "https://neetcode.io/solutions/merge-triplets-to-form-target-triplet",
+      "checkedAt": "2026-12-16T10:17:47.508056+00:00",
+      "approaches": [
+        "Greedy",
+        "Greedy (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "merge-triplets-to-form-target"
+    },
+    {
+      "id": "partition-labels",
+      "url": "https://neetcode.io/solutions/partition-labels",
+      "checkedAt": "2026-12-16T10:17:49.004412+00:00",
+      "approaches": [
+        "Two Pointers (Greedy)"
+      ],
+      "status": 200,
+      "problemSlug": "partition-labels"
+    },
+    {
+      "id": "valid-parenthesis-string",
+      "url": "https://neetcode.io/solutions/valid-parenthesis-string",
+      "checkedAt": "2026-12-16T10:17:49.626101+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Space Optimized)",
+        "Stack",
+        "Greedy"
+      ],
+      "status": 200,
+      "problemSlug": "valid-parenthesis-string"
+    },
+    {
+      "id": "insert-interval",
+      "url": "https://neetcode.io/solutions/insert-interval",
+      "checkedAt": "2026-12-16T10:17:51.122088+00:00",
+      "approaches": [
+        "Linear Search",
+        "Binary Search",
+        "Greedy"
+      ],
+      "status": 200,
+      "problemSlug": "insert-new-interval"
+    },
+    {
+      "id": "merge-intervals",
+      "url": "https://neetcode.io/solutions/merge-intervals",
+      "checkedAt": "2026-12-16T10:17:51.305929+00:00",
+      "approaches": [
+        "Sorting",
+        "Sweep Line Algorithm",
+        "Greedy"
+      ],
+      "status": 200,
+      "problemSlug": "merge-intervals"
+    },
+    {
+      "id": "non-overlapping-intervals",
+      "url": "https://neetcode.io/solutions/non-overlapping-intervals",
+      "checkedAt": "2026-12-16T10:17:52.568334+00:00",
+      "approaches": [
+        "Recursion",
+        "Dynamic Programming (Top-Down)",
+        "Dynamic Programming (Bottom-Up)",
+        "Dynamic Programming (Binary Search)",
+        "Greedy (Sort By Start)",
+        "Greedy (Sort By End)"
+      ],
+      "status": 200,
+      "problemSlug": "non-overlapping-intervals"
+    },
+    {
+      "id": "meeting-rooms",
+      "url": "https://neetcode.io/solutions/meeting-rooms",
+      "checkedAt": "2026-12-16T10:17:53.178570+00:00",
+      "approaches": [
+        "Brute Force",
+        "Sorting"
+      ],
+      "status": 200,
+      "problemSlug": "meeting-schedule"
+    },
+    {
+      "id": "meeting-rooms-ii",
+      "url": "https://neetcode.io/solutions/meeting-rooms-ii",
+      "checkedAt": "2026-12-16T10:17:56.480735+00:00",
+      "approaches": [
+        "Min Heap",
+        "Sweep Line Algorithm",
+        "Two Pointers",
+        "Greedy"
+      ],
+      "status": 200,
+      "problemSlug": "meeting-schedule-ii"
+    },
+    {
+      "id": "minimum-interval-to-include-each-query",
+      "url": "https://neetcode.io/solutions/minimum-interval-to-include-each-query",
+      "checkedAt": "2026-12-16T10:17:57.264835+00:00",
+      "approaches": [
+        "Brute Force",
+        "Sweep Line Algorithm",
+        "Min Heap",
+        "Min Segment Tree (Lazy Propagation)"
+      ],
+      "status": 200,
+      "problemSlug": "minimum-interval-including-query"
+    },
+    {
+      "id": "rotate-image",
+      "url": "https://neetcode.io/solutions/rotate-image",
+      "checkedAt": "2026-12-16T10:17:57.403386+00:00",
+      "approaches": [
+        "Brute Force",
+        "Rotate By Four Cells",
+        "Reverse And Transpose"
+      ],
+      "status": 200,
+      "problemSlug": "rotate-matrix"
+    },
+    {
+      "id": "spiral-matrix",
+      "url": "https://neetcode.io/solutions/spiral-matrix",
+      "checkedAt": "2026-12-16T10:18:00.505712+00:00",
+      "approaches": [
+        "Recursion",
+        "Iteration",
+        "Iteration (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "spiral-matrix"
+    },
+    {
+      "id": "set-matrix-zeroes",
+      "url": "https://neetcode.io/solutions/set-matrix-zeroes",
+      "checkedAt": "2026-12-16T10:18:00.607455+00:00",
+      "approaches": [
+        "Brute Force",
+        "Iteration",
+        "Iteration (Space Optimized)"
+      ],
+      "status": 200,
+      "problemSlug": "set-zeroes-in-matrix"
+    },
+    {
+      "id": "happy-number",
+      "url": "https://neetcode.io/solutions/happy-number",
+      "checkedAt": "2026-12-16T10:18:01.802008+00:00",
+      "approaches": [
+        "Hash Set",
+        "Fast And Slow Pointers - I",
+        "Fast And Slow Pointers - II"
+      ],
+      "status": 200,
+      "problemSlug": "non-cyclical-number"
+    },
+    {
+      "id": "plus-one",
+      "url": "https://neetcode.io/solutions/plus-one",
+      "checkedAt": "2026-12-16T10:18:03.223963+00:00",
+      "approaches": [
+        "Recursion",
+        "Iteration - I",
+        "Iteration - II"
+      ],
+      "status": 200,
+      "problemSlug": "plus-one"
+    },
+    {
+      "id": "powx-n",
+      "url": "https://neetcode.io/solutions/powx-n",
+      "checkedAt": "2026-12-16T10:18:05.804859+00:00",
+      "approaches": [
+        "Brute Force",
+        "Binary Exponentiation (Recursive)",
+        "Binary Exponentiation (Iterative)"
+      ],
+      "status": 200,
+      "problemSlug": "pow-x-n"
+    },
+    {
+      "id": "multiply-strings",
+      "url": "https://neetcode.io/solutions/multiply-strings",
+      "checkedAt": "2026-12-16T10:18:06.030708+00:00",
+      "approaches": [
+        "Multiplication & Addition",
+        "Multiplication"
+      ],
+      "status": 200,
+      "problemSlug": "multiply-strings"
+    },
+    {
+      "id": "detect-squares",
+      "url": "https://neetcode.io/solutions/detect-squares",
+      "checkedAt": "2026-12-16T10:18:07.924278+00:00",
+      "approaches": [
+        "Hash Map - I",
+        "Hash Map - II"
+      ],
+      "status": 200,
+      "problemSlug": "count-squares"
+    },
+    {
+      "id": "single-number",
+      "url": "https://neetcode.io/solutions/single-number",
+      "checkedAt": "2026-12-16T10:18:08.317373+00:00",
+      "approaches": [
+        "Brute Force",
+        "Hash Set",
+        "Sorting",
+        "Bit Manipulation"
+      ],
+      "status": 200,
+      "problemSlug": "single-number"
+    },
+    {
+      "id": "number-of-1-bits",
+      "url": "https://neetcode.io/solutions/number-of-1-bits",
+      "checkedAt": "2026-12-16T10:18:09.259488+00:00",
+      "approaches": [
+        "Bit Mask - I",
+        "Bit Mask - II",
+        "Bit Mask (Optimal)",
+        "Built-In Function"
+      ],
+      "status": 200,
+      "problemSlug": "number-of-one-bits"
+    },
+    {
+      "id": "counting-bits",
+      "url": "https://neetcode.io/solutions/counting-bits",
+      "checkedAt": "2026-12-16T10:18:14.120005+00:00",
+      "approaches": [
+        "Bit Manipulation - I",
+        "Bit Manipulation - II",
+        "In-Built Function",
+        "Bit Manipulation (DP)",
+        "Bit Manipulation (Optimal)"
+      ],
+      "status": 200,
+      "error": "[WinError 10054] An existing connection was forcibly closed by the remote host",
+      "problemSlug": "counting-bits"
+    },
+    {
+      "id": "reverse-bits",
+      "url": "https://neetcode.io/solutions/reverse-bits",
+      "checkedAt": "2026-12-16T10:18:14.249417+00:00",
+      "approaches": [
+        "Brute Force",
+        "Bit Manipulation",
+        "Bit Manipulation (Optimal)"
+      ],
+      "status": 200,
+      "error": "[WinError 10054] An existing connection was forcibly closed by the remote host",
+      "problemSlug": "reverse-bits"
+    },
+    {
+      "id": "missing-number",
+      "url": "https://neetcode.io/solutions/missing-number",
+      "checkedAt": "2026-12-16T10:18:14.747798+00:00",
+      "approaches": [
+        "Sorting",
+        "Hash Set",
+        "Bitwise XOR",
+        "Math"
+      ],
+      "status": 200,
+      "error": "[WinError 10054] An existing connection was forcibly closed by the remote host",
+      "problemSlug": "missing-number"
+    },
+    {
+      "id": "sum-of-two-integers",
+      "url": "https://neetcode.io/solutions/sum-of-two-integers",
+      "checkedAt": "2026-12-16T10:18:21.616631+00:00",
+      "approaches": [
+        "Brute Force",
+        "Bit Manipulation",
+        "Bit Manipulation (Optimal)"
+      ],
+      "status": 200,
+      "problemSlug": "sum-of-two-integers"
+    },
+    {
+      "id": "reverse-integer",
+      "url": "https://neetcode.io/solutions/reverse-integer",
+      "checkedAt": "2026-12-16T10:18:21.834496+00:00",
+      "approaches": [
+        "Brute Force",
+        "Recursion",
+        "Iteration"
+      ],
+      "status": 200,
+      "problemSlug": "reverse-integer"
+    }
+  ]
+}

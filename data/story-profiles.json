@@ -1,0 +1,1661 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original problem-specific narrative profiles for the 150 bundled problems. A profile is not a claim that a bespoke renderer is implemented.",
+  "profiles": {
+    "contains-duplicate": {
+      "identity": "The entry gate",
+      "focus": "Each number receives a pass; a repeated value meets its earlier pass.",
+      "prediction": "Will this visitor already have a pass?",
+      "actors": [
+        "visitor",
+        "pass",
+        "gate"
+      ],
+      "status": "authored-profile"
+    },
+    "valid-anagram": {
+      "identity": "Letter scales",
+      "focus": "Each letter adds or removes a weight on its own scale.",
+      "prediction": "Which letter still leaves the scales unbalanced?",
+      "actors": [
+        "letter",
+        "scale",
+        "weight"
+      ],
+      "status": "authored-profile"
+    },
+    "two-sum": {
+      "identity": "The missing partner",
+      "focus": "Each number searches for the one value that completes the target.",
+      "prediction": "Which value would complete this pair?",
+      "actors": [
+        "number",
+        "partner",
+        "target"
+      ],
+      "status": "authored-profile"
+    },
+    "group-anagrams": {
+      "identity": "The sorting room",
+      "focus": "Words sharing a letter fingerprint travel to the same tray.",
+      "prediction": "Which tray should receive this word?",
+      "actors": [
+        "word",
+        "fingerprint",
+        "tray"
+      ],
+      "status": "authored-profile"
+    },
+    "top-k-frequent-elements": {
+      "identity": "The frequency podium",
+      "focus": "Repeated values build taller vote towers before the winners are chosen.",
+      "prediction": "Which tower belongs on the final podium?",
+      "actors": [
+        "value",
+        "vote",
+        "podium"
+      ],
+      "status": "authored-profile"
+    },
+    "product-of-array-except-self": {
+      "identity": "Two conveyor belts",
+      "focus": "Products arriving from the left and right meet at each position.",
+      "prediction": "Which factors reach this position without using its own value?",
+      "actors": [
+        "left belt",
+        "right belt",
+        "product"
+      ],
+      "status": "authored-profile"
+    },
+    "valid-sudoku": {
+      "identity": "The inspection window",
+      "focus": "A digit is checked against its row, column and local box.",
+      "prediction": "Which rule would this digit break first?",
+      "actors": [
+        "digit",
+        "row",
+        "column",
+        "box"
+      ],
+      "status": "authored-profile"
+    },
+    "encode-and-decode-strings": {
+      "identity": "Labelled parcels",
+      "focus": "A length label tells the reader exactly where each string ends.",
+      "prediction": "How many characters belong to this parcel?",
+      "actors": [
+        "parcel",
+        "length label",
+        "cursor"
+      ],
+      "status": "authored-profile"
+    },
+    "longest-consecutive-sequence": {
+      "identity": "The number chain",
+      "focus": "Consecutive values connect into chains beginning where no predecessor exists.",
+      "prediction": "Is this value a chain entrance or an interior link?",
+      "actors": [
+        "value",
+        "link",
+        "chain entrance"
+      ],
+      "status": "authored-profile"
+    },
+    "valid-palindrome": {
+      "identity": "The mirror strip",
+      "focus": "Two readers walk inward while ignoring characters outside the rule.",
+      "prediction": "Which characters will the readers compare next?",
+      "actors": [
+        "left reader",
+        "right reader",
+        "mirror"
+      ],
+      "status": "authored-profile"
+    },
+    "two-sum-ii-input-array-is-sorted": {
+      "identity": "The sorted bookends",
+      "focus": "Ordered numbers let two bookends narrow toward a target pair.",
+      "prediction": "Which bookend can move without losing a valid answer?",
+      "actors": [
+        "left bookend",
+        "right bookend",
+        "target"
+      ],
+      "status": "authored-profile"
+    },
+    "3sum": {
+      "identity": "The balancing trio",
+      "focus": "One anchor and two searching partners balance a three-number scale.",
+      "prediction": "Should the next pair become larger or smaller?",
+      "actors": [
+        "anchor",
+        "partner",
+        "scale"
+      ],
+      "status": "authored-profile"
+    },
+    "container-with-most-water": {
+      "identity": "The adjustable tank",
+      "focus": "Two walls form a tank whose shorter wall limits its fill.",
+      "prediction": "Which wall limits this tank and can it safely move?",
+      "actors": [
+        "left wall",
+        "right wall",
+        "tank"
+      ],
+      "status": "authored-profile"
+    },
+    "trapping-rain-water": {
+      "identity": "The stepped rain pool",
+      "focus": "Survey the walls, then fill only water the current method has proved can stay.",
+      "prediction": "Which column or basin can hold confirmed water now?",
+      "actors": [
+        "terrain",
+        "water",
+        "left wall",
+        "right wall"
+      ],
+      "status": "authored-profile"
+    },
+    "best-time-to-buy-and-sell-stock": {
+      "identity": "The trading daybook",
+      "focus": "A buyer keeps the cheapest earlier day and compares each possible sale.",
+      "prediction": "Does this day improve the buying price or the profit?",
+      "actors": [
+        "buying day",
+        "selling day",
+        "profit"
+      ],
+      "status": "authored-profile"
+    },
+    "longest-substring-without-repeating-characters": {
+      "identity": "The unique-letter viewfinder",
+      "focus": "A moving frame keeps only letters that are unique inside it.",
+      "prediction": "How far must the frame move to remove this repeated letter?",
+      "actors": [
+        "viewfinder",
+        "letter",
+        "left boundary"
+      ],
+      "status": "authored-profile"
+    },
+    "longest-repeating-character-replacement": {
+      "identity": "The repaint budget",
+      "focus": "A window spends repaint tokens to make all of its letters agree.",
+      "prediction": "Can this window fit inside the repaint budget?",
+      "actors": [
+        "window",
+        "dominant letter",
+        "repaint token"
+      ],
+      "status": "authored-profile"
+    },
+    "permutation-in-string": {
+      "identity": "The letter stencil",
+      "focus": "A fixed-width window tries to match a target inventory of letters.",
+      "prediction": "Which inventory count stops this window from matching?",
+      "actors": [
+        "stencil",
+        "window",
+        "letter count"
+      ],
+      "status": "authored-profile"
+    },
+    "minimum-window-substring": {
+      "identity": "The supply window",
+      "focus": "A window collects required letters, then trims spare supplies from its left.",
+      "prediction": "Can the leftmost letter leave without losing coverage?",
+      "actors": [
+        "required supply",
+        "window",
+        "spare letter"
+      ],
+      "status": "authored-profile"
+    },
+    "sliding-window-maximum": {
+      "identity": "The moving lookout",
+      "focus": "Candidates remain in sight until a newer taller value hides them or they expire.",
+      "prediction": "Which candidate can still become a future window maximum?",
+      "actors": [
+        "lookout",
+        "candidate",
+        "window edge"
+      ],
+      "status": "authored-profile"
+    },
+    "valid-parentheses": {
+      "identity": "The nested doors",
+      "focus": "Every closing door must match the most recently opened door.",
+      "prediction": "Which opening door must this closing symbol match?",
+      "actors": [
+        "opening door",
+        "closing door",
+        "stack"
+      ],
+      "status": "authored-profile"
+    },
+    "min-stack": {
+      "identity": "The lift with a low-water mark",
+      "focus": "Each stack level remembers the smallest value seen at that height.",
+      "prediction": "What minimum should reappear when the top level leaves?",
+      "actors": [
+        "level",
+        "minimum marker",
+        "lift"
+      ],
+      "status": "authored-profile"
+    },
+    "evaluate-reverse-polish-notation": {
+      "identity": "The operand workbench",
+      "focus": "Values wait on a bench until an operator combines the latest two.",
+      "prediction": "Which two values are consumed and in what order?",
+      "actors": [
+        "operand",
+        "operator",
+        "workbench"
+      ],
+      "status": "authored-profile"
+    },
+    "generate-parentheses": {
+      "identity": "The doorway garden",
+      "focus": "Branches grow only while openings remain available and closings remain valid.",
+      "prediction": "Which branch can grow without creating an invalid prefix?",
+      "actors": [
+        "opening branch",
+        "closing branch",
+        "path"
+      ],
+      "status": "authored-profile"
+    },
+    "daily-temperatures": {
+      "identity": "The waiting line",
+      "focus": "Cooler days wait until a later warmer day can release them.",
+      "prediction": "Which waiting days does this temperature resolve?",
+      "actors": [
+        "day",
+        "temperature",
+        "waiting line"
+      ],
+      "status": "authored-profile"
+    },
+    "car-fleet": {
+      "identity": "The road to the finish",
+      "focus": "Cars approach the finish; arrival times reveal which ones merge into a fleet.",
+      "prediction": "Will this car arrive independently or catch the fleet ahead?",
+      "actors": [
+        "car",
+        "finish",
+        "fleet"
+      ],
+      "status": "authored-profile"
+    },
+    "largest-rectangle-in-histogram": {
+      "identity": "The skyline survey",
+      "focus": "A falling wall lets earlier bars finish their widest valid rectangles.",
+      "prediction": "Which stored bar has just found its right boundary?",
+      "actors": [
+        "bar",
+        "rectangle",
+        "left boundary",
+        "right boundary"
+      ],
+      "status": "authored-profile"
+    },
+    "binary-search": {
+      "identity": "The shrinking bookshelf",
+      "focus": "A middle inspection discards the half that cannot hold the target.",
+      "prediction": "Which half can be closed after this comparison?",
+      "actors": [
+        "shelf",
+        "middle",
+        "target"
+      ],
+      "status": "authored-profile"
+    },
+    "search-a-2d-matrix": {
+      "identity": "The ordered archive",
+      "focus": "Sorted rows behave as one ordered archive with mapped row and column positions.",
+      "prediction": "Where does the middle archive position lie on the grid?",
+      "actors": [
+        "archive",
+        "row",
+        "column",
+        "middle"
+      ],
+      "status": "authored-profile"
+    },
+    "koko-eating-bananas": {
+      "identity": "The speed dial",
+      "focus": "A trial eating speed is tested against the available hours.",
+      "prediction": "Does this trial speed leave enough time?",
+      "actors": [
+        "speed dial",
+        "pile",
+        "hour budget"
+      ],
+      "status": "authored-profile"
+    },
+    "find-minimum-in-rotated-sorted-array": {
+      "identity": "The shifted carousel",
+      "focus": "A rotated ordering hides its smallest value at the turn in the ring.",
+      "prediction": "Which side must contain the ordering break?",
+      "actors": [
+        "carousel",
+        "middle",
+        "smallest value"
+      ],
+      "status": "authored-profile"
+    },
+    "search-in-rotated-sorted-array": {
+      "identity": "The split bookshelf",
+      "focus": "One sorted side is identified before deciding where the target can remain.",
+      "prediction": "Which side is ordered and does its range contain the target?",
+      "actors": [
+        "sorted side",
+        "target",
+        "boundary"
+      ],
+      "status": "authored-profile"
+    },
+    "time-based-key-value-store": {
+      "identity": "The timestamp drawer",
+      "focus": "A key opens its own history; the latest entry no later than the query wins.",
+      "prediction": "Which timestamp is the last one the query can use?",
+      "actors": [
+        "key drawer",
+        "entry",
+        "query time"
+      ],
+      "status": "authored-profile"
+    },
+    "median-of-two-sorted-arrays": {
+      "identity": "The balanced partition",
+      "focus": "Two cuts divide the combined ordering into balanced left and right groups.",
+      "prediction": "Which cut must move to restore the boundary order?",
+      "actors": [
+        "left group",
+        "right group",
+        "cut"
+      ],
+      "status": "authored-profile"
+    },
+    "reverse-linked-list": {
+      "identity": "The reversing chain",
+      "focus": "One link is redirected at a time while the remaining chain stays reachable.",
+      "prediction": "Which next link must be saved before the arrow turns?",
+      "actors": [
+        "previous node",
+        "current node",
+        "next link"
+      ],
+      "status": "authored-profile"
+    },
+    "merge-two-sorted-lists": {
+      "identity": "The zipper merge",
+      "focus": "The smaller front node joins a new chain while the other stream waits.",
+      "prediction": "Which front node should attach next?",
+      "actors": [
+        "left stream",
+        "right stream",
+        "merged chain"
+      ],
+      "status": "authored-profile"
+    },
+    "reorder-list": {
+      "identity": "The folded chain",
+      "focus": "The second half folds back and alternates with the first half.",
+      "prediction": "Which two nodes become neighbors after the next weave?",
+      "actors": [
+        "first half",
+        "second half",
+        "weave"
+      ],
+      "status": "authored-profile"
+    },
+    "remove-nth-node-from-end-of-list": {
+      "identity": "The spaced walkers",
+      "focus": "Two walkers hold a fixed gap so the rear walker finds the removal link.",
+      "prediction": "When the front walker reaches the end where will the rear one be?",
+      "actors": [
+        "front walker",
+        "rear walker",
+        "gap"
+      ],
+      "status": "authored-profile"
+    },
+    "copy-list-with-random-pointer": {
+      "identity": "The paired blueprint",
+      "focus": "Every original node receives a distinct partner before cross-links are copied.",
+      "prediction": "Which copied node should this random arrow reach?",
+      "actors": [
+        "original node",
+        "copy partner",
+        "random arrow"
+      ],
+      "status": "authored-profile"
+    },
+    "add-two-numbers": {
+      "identity": "The carry train",
+      "focus": "Digit carriages combine from low places upward while carry moves to the next stop.",
+      "prediction": "What digit stays here and what carry travels onward?",
+      "actors": [
+        "digit carriage",
+        "carry",
+        "next stop"
+      ],
+      "status": "authored-profile"
+    },
+    "linked-list-cycle": {
+      "identity": "The looping track",
+      "focus": "A fast and a slow walker expose whether the chain returns to an earlier node.",
+      "prediction": "Can the faster walker meet the slower one again?",
+      "actors": [
+        "slow walker",
+        "fast walker",
+        "track"
+      ],
+      "status": "authored-profile"
+    },
+    "find-the-duplicate-number": {
+      "identity": "The repeated address",
+      "focus": "Values act as next addresses, forming a route whose repeated entrance reveals the duplicate.",
+      "prediction": "Which address is the shared entrance to the loop?",
+      "actors": [
+        "address",
+        "walker",
+        "loop entrance"
+      ],
+      "status": "authored-profile"
+    },
+    "lru-cache": {
+      "identity": "The recent-use shelf",
+      "focus": "Each access moves an item to the front while capacity evicts the oldest item.",
+      "prediction": "Which item will leave if a new one arrives now?",
+      "actors": [
+        "recent end",
+        "old end",
+        "item"
+      ],
+      "status": "authored-profile"
+    },
+    "merge-k-sorted-lists": {
+      "identity": "The stream junction",
+      "focus": "The smallest visible head is released from several ordered streams.",
+      "prediction": "Which stream supplies the next output node?",
+      "actors": [
+        "stream head",
+        "selection gate",
+        "output"
+      ],
+      "status": "authored-profile"
+    },
+    "reverse-nodes-in-k-group": {
+      "identity": "The turning bays",
+      "focus": "Complete groups enter a turning bay and reverse while an incomplete tail stays in order.",
+      "prediction": "Is there a complete group available to turn?",
+      "actors": [
+        "group",
+        "bay",
+        "remaining tail"
+      ],
+      "status": "authored-profile"
+    },
+    "invert-binary-tree": {
+      "identity": "The branching mirror",
+      "focus": "Each visited node exchanges its left and right branches.",
+      "prediction": "Which two branches exchange places at this node?",
+      "actors": [
+        "node",
+        "left branch",
+        "right branch"
+      ],
+      "status": "authored-profile"
+    },
+    "maximum-depth-of-binary-tree": {
+      "identity": "The deepest trail",
+      "focus": "A traversal measures how many levels each root-to-leaf trail reaches.",
+      "prediction": "Which return value should this parent receive?",
+      "actors": [
+        "trail",
+        "node",
+        "depth"
+      ],
+      "status": "authored-profile"
+    },
+    "diameter-of-binary-tree": {
+      "identity": "The longest bridge",
+      "focus": "Two downward trails can join through a node to form a longer bridge.",
+      "prediction": "Does the best bridge pass through this node?",
+      "actors": [
+        "left trail",
+        "right trail",
+        "bridge"
+      ],
+      "status": "authored-profile"
+    },
+    "balanced-binary-tree": {
+      "identity": "The level balance",
+      "focus": "Every node compares the heights of its two branches before passing its own height upward.",
+      "prediction": "Is this branch height difference still allowed?",
+      "actors": [
+        "left height",
+        "right height",
+        "balance"
+      ],
+      "status": "authored-profile"
+    },
+    "same-tree": {
+      "identity": "The paired walk",
+      "focus": "Two traversals compare corresponding shapes and values together.",
+      "prediction": "Do these positions agree in both presence and value?",
+      "actors": [
+        "first node",
+        "second node",
+        "comparison"
+      ],
+      "status": "authored-profile"
+    },
+    "subtree-of-another-tree": {
+      "identity": "The matching branch print",
+      "focus": "Candidate roots are checked against the complete smaller tree pattern.",
+      "prediction": "Does this candidate match beyond its root value?",
+      "actors": [
+        "candidate",
+        "pattern",
+        "branch"
+      ],
+      "status": "authored-profile"
+    },
+    "lowest-common-ancestor-of-a-binary-search-tree": {
+      "identity": "The shared junction",
+      "focus": "Ordered values guide both searches until their routes split or reach a target.",
+      "prediction": "Do both targets still lie on the same side?",
+      "actors": [
+        "first route",
+        "second route",
+        "junction"
+      ],
+      "status": "authored-profile"
+    },
+    "binary-tree-level-order-traversal": {
+      "identity": "The level ferry",
+      "focus": "A queue carries one whole depth level before the next level boards.",
+      "prediction": "Which nodes belong to this crossing?",
+      "actors": [
+        "current level",
+        "next level",
+        "queue"
+      ],
+      "status": "authored-profile"
+    },
+    "binary-tree-right-side-view": {
+      "identity": "The far-side silhouette",
+      "focus": "Each depth contributes the node visible furthest to the right.",
+      "prediction": "Which visited node should represent this depth?",
+      "actors": [
+        "depth",
+        "visible node",
+        "branch"
+      ],
+      "status": "authored-profile"
+    },
+    "count-good-nodes-in-binary-tree": {
+      "identity": "The record-height trail",
+      "focus": "A node qualifies only if it meets the highest value on its root path.",
+      "prediction": "Does this value meet the path record so far?",
+      "actors": [
+        "path record",
+        "node",
+        "qualified node"
+      ],
+      "status": "authored-profile"
+    },
+    "validate-binary-search-tree": {
+      "identity": "The inherited borders",
+      "focus": "Every branch inherits strict value borders from all of its ancestors.",
+      "prediction": "Which ancestor boundary rules out this node?",
+      "actors": [
+        "lower border",
+        "upper border",
+        "node"
+      ],
+      "status": "authored-profile"
+    },
+    "kth-smallest-element-in-a-bst": {
+      "identity": "The ordered visitor",
+      "focus": "An inorder walk visits values in increasing order while counting arrivals.",
+      "prediction": "Which arrival number belongs to this node?",
+      "actors": [
+        "left branch",
+        "visitor",
+        "rank"
+      ],
+      "status": "authored-profile"
+    },
+    "construct-binary-tree-from-preorder-and-inorder-traversal": {
+      "identity": "The assembly blueprint",
+      "focus": "Preorder chooses a root while inorder splits the remaining parts into two subtrees.",
+      "prediction": "Where does this root divide the inorder blueprint?",
+      "actors": [
+        "root",
+        "preorder",
+        "inorder split"
+      ],
+      "status": "authored-profile"
+    },
+    "binary-tree-maximum-path-sum": {
+      "identity": "The best connected route",
+      "focus": "A node may join two useful branches for a full route but pass only one branch upward.",
+      "prediction": "Which branch can continue through the parent?",
+      "actors": [
+        "left gain",
+        "right gain",
+        "complete route"
+      ],
+      "status": "authored-profile"
+    },
+    "serialize-and-deserialize-binary-tree": {
+      "identity": "The tree shipping crate",
+      "focus": "Values and missing-child markers preserve structure through a linear shipment.",
+      "prediction": "Which marker is needed to preserve this empty branch?",
+      "actors": [
+        "value",
+        "empty marker",
+        "reader"
+      ],
+      "status": "authored-profile"
+    },
+    "implement-trie-prefix-tree": {
+      "identity": "The prefix station",
+      "focus": "Shared letter corridors hold words and an end marker separates a word from a prefix.",
+      "prediction": "Has this walk reached a complete word or only a corridor?",
+      "actors": [
+        "letter corridor",
+        "end marker",
+        "word"
+      ],
+      "status": "authored-profile"
+    },
+    "design-add-and-search-words-data-structure": {
+      "identity": "The wildcard corridor",
+      "focus": "A wildcard opens every valid next corridor while ordinary letters choose one.",
+      "prediction": "Which branches must this wildcard explore?",
+      "actors": [
+        "wildcard",
+        "corridor",
+        "word ending"
+      ],
+      "status": "authored-profile"
+    },
+    "word-search-ii": {
+      "identity": "The word expedition",
+      "focus": "A board path and a dictionary prefix advance together without revisiting a cell.",
+      "prediction": "Does this next cell extend a live dictionary prefix?",
+      "actors": [
+        "board cell",
+        "prefix trail",
+        "found word"
+      ],
+      "status": "authored-profile"
+    },
+    "kth-largest-element-in-a-stream": {
+      "identity": "The winners lounge",
+      "focus": "A size-k candidate group keeps its smallest member at the entrance as the cutoff.",
+      "prediction": "Does this arrival change the lounge cutoff?",
+      "actors": [
+        "arrival",
+        "candidate group",
+        "cutoff"
+      ],
+      "status": "authored-profile"
+    },
+    "last-stone-weight": {
+      "identity": "The stone arena",
+      "focus": "The two heaviest stones collide and any difference returns to the arena.",
+      "prediction": "What weight survives this collision?",
+      "actors": [
+        "heaviest stone",
+        "second stone",
+        "remainder"
+      ],
+      "status": "authored-profile"
+    },
+    "k-closest-points-to-origin": {
+      "identity": "The distance radar",
+      "focus": "Points compete by squared distance while the retained group keeps the nearest k.",
+      "prediction": "Does this point cross the current distance cutoff?",
+      "actors": [
+        "origin",
+        "point",
+        "distance cutoff"
+      ],
+      "status": "authored-profile"
+    },
+    "kth-largest-element-in-an-array": {
+      "identity": "The rank sieve",
+      "focus": "A partition or selection structure narrows attention to the target rank.",
+      "prediction": "Which side still contains the requested rank?",
+      "actors": [
+        "pivot",
+        "candidate range",
+        "rank"
+      ],
+      "status": "authored-profile"
+    },
+    "task-scheduler": {
+      "identity": "The cooldown runway",
+      "focus": "Ready tasks use the runway while recently run tasks wait for their cooldown.",
+      "prediction": "Which task is ready and which must still wait?",
+      "actors": [
+        "ready task",
+        "runway",
+        "cooldown"
+      ],
+      "status": "authored-profile"
+    },
+    "design-twitter": {
+      "identity": "The feed desk",
+      "focus": "Each followed author contributes recent posts to a time-ordered feed merge.",
+      "prediction": "Which author's next post is newest now?",
+      "actors": [
+        "author",
+        "post",
+        "timestamp"
+      ],
+      "status": "authored-profile"
+    },
+    "find-median-from-data-stream": {
+      "identity": "The two balanced crowds",
+      "focus": "Values split into lower and upper groups whose sizes stay nearly equal.",
+      "prediction": "Which group receives the value and do the groups need rebalancing?",
+      "actors": [
+        "lower crowd",
+        "upper crowd",
+        "middle"
+      ],
+      "status": "authored-profile"
+    },
+    "subsets": {
+      "identity": "The take-or-leave tree",
+      "focus": "Every item creates a choice to join the current selection or stay outside.",
+      "prediction": "Which selection appears if this item is included?",
+      "actors": [
+        "item",
+        "take branch",
+        "leave branch"
+      ],
+      "status": "authored-profile"
+    },
+    "combination-sum": {
+      "identity": "The refillable basket",
+      "focus": "Candidates may be reused while a growing basket spends the target remainder.",
+      "prediction": "Can this candidate fit and still leave a reachable remainder?",
+      "actors": [
+        "candidate",
+        "basket",
+        "remainder"
+      ],
+      "status": "authored-profile"
+    },
+    "permutations": {
+      "identity": "The seating plan",
+      "focus": "Each unused value chooses the next seat before the search tries alternatives.",
+      "prediction": "Which values are still available for this seat?",
+      "actors": [
+        "seat",
+        "unused value",
+        "arrangement"
+      ],
+      "status": "authored-profile"
+    },
+    "subsets-ii": {
+      "identity": "The duplicate-aware basket",
+      "focus": "Equal values are handled at one choice level without repeating the same subset.",
+      "prediction": "Which equal-value branch would duplicate a previous selection?",
+      "actors": [
+        "equal group",
+        "basket",
+        "choice level"
+      ],
+      "status": "authored-profile"
+    },
+    "combination-sum-ii": {
+      "identity": "The single-use basket",
+      "focus": "Each item can be selected once while equal sibling choices are skipped.",
+      "prediction": "Can this item join without reusing an index or a sibling choice?",
+      "actors": [
+        "item",
+        "index",
+        "remainder"
+      ],
+      "status": "authored-profile"
+    },
+    "word-search": {
+      "identity": "The letter trail",
+      "focus": "A path follows the target word one adjacent unused board cell at a time.",
+      "prediction": "Which neighboring cell matches the next letter?",
+      "actors": [
+        "board cell",
+        "trail",
+        "next letter"
+      ],
+      "status": "authored-profile"
+    },
+    "palindrome-partitioning": {
+      "identity": "The mirror cuts",
+      "focus": "A cut is accepted only when its new piece reads the same in both directions.",
+      "prediction": "Which next cut creates a palindrome piece?",
+      "actors": [
+        "cut",
+        "piece",
+        "remaining suffix"
+      ],
+      "status": "authored-profile"
+    },
+    "letter-combinations-of-a-phone-number": {
+      "identity": "The keypad tree",
+      "focus": "Each digit offers a small letter branch at the next position.",
+      "prediction": "Which letters can occupy the next position?",
+      "actors": [
+        "digit",
+        "letter branch",
+        "combination"
+      ],
+      "status": "authored-profile"
+    },
+    "n-queens": {
+      "identity": "The queen patrol",
+      "focus": "Queens claim a row while columns and diagonals mark forbidden landing squares.",
+      "prediction": "Which square is safe from all earlier queens?",
+      "actors": [
+        "queen",
+        "column",
+        "diagonal"
+      ],
+      "status": "authored-profile"
+    },
+    "number-of-islands": {
+      "identity": "The island survey",
+      "focus": "A new land entrance starts a survey that marks its entire connected island.",
+      "prediction": "Does this land cell start a new island or belong to one already surveyed?",
+      "actors": [
+        "land",
+        "water",
+        "survey frontier"
+      ],
+      "status": "authored-profile"
+    },
+    "clone-graph": {
+      "identity": "The twin city map",
+      "focus": "A copied junction is registered before its neighbors are copied and connected.",
+      "prediction": "Has this neighbor already received a copied junction?",
+      "actors": [
+        "original junction",
+        "copied junction",
+        "road"
+      ],
+      "status": "authored-profile"
+    },
+    "max-area-of-island": {
+      "identity": "The land surveyor",
+      "focus": "A flood traversal counts connected land cells in the current island.",
+      "prediction": "Does this island exceed the largest surveyed area?",
+      "actors": [
+        "land cell",
+        "current island",
+        "area"
+      ],
+      "status": "authored-profile"
+    },
+    "pacific-atlantic-water-flow": {
+      "identity": "The two ocean tides",
+      "focus": "Reverse searches climb inland from each coast and meet at cells that reach both seas.",
+      "prediction": "Can this height join the coast's reverse-flow frontier?",
+      "actors": [
+        "Pacific tide",
+        "Atlantic tide",
+        "height"
+      ],
+      "status": "authored-profile"
+    },
+    "surrounded-regions": {
+      "identity": "The safe border coast",
+      "focus": "Border-connected open cells receive protection before enclosed cells are converted.",
+      "prediction": "Can this open cell reach a protected border path?",
+      "actors": [
+        "border",
+        "safe cell",
+        "enclosed cell"
+      ],
+      "status": "authored-profile"
+    },
+    "rotting-oranges": {
+      "identity": "The spreading orchard",
+      "focus": "A minute advances only after every currently rotten orange spreads to fresh neighbors.",
+      "prediction": "Which fresh oranges join the next minute's wave?",
+      "actors": [
+        "rotten orange",
+        "fresh orange",
+        "minute wave"
+      ],
+      "status": "authored-profile"
+    },
+    "walls-and-gates": {
+      "identity": "The nearest-exit wave",
+      "focus": "All gates send distance waves together so the earliest arrival gives the shortest route.",
+      "prediction": "Which gate wave reaches this room first?",
+      "actors": [
+        "gate",
+        "room",
+        "distance wave"
+      ],
+      "status": "authored-profile"
+    },
+    "course-schedule": {
+      "identity": "The prerequisite gates",
+      "focus": "A course opens when its prerequisites are cleared; a remaining cycle keeps gates closed.",
+      "prediction": "Which course becomes available after this completion?",
+      "actors": [
+        "course",
+        "prerequisite",
+        "gate"
+      ],
+      "status": "authored-profile"
+    },
+    "course-schedule-ii": {
+      "identity": "The course calendar",
+      "focus": "Available courses enter an order while completing one releases dependent courses.",
+      "prediction": "Which courses can be placed next on the calendar?",
+      "actors": [
+        "available course",
+        "dependency",
+        "calendar"
+      ],
+      "status": "authored-profile"
+    },
+    "redundant-connection": {
+      "identity": "The extra road",
+      "focus": "A new road is redundant when its endpoints are already in the same connected district.",
+      "prediction": "Are these two endpoints already connected?",
+      "actors": [
+        "road",
+        "district",
+        "endpoint"
+      ],
+      "status": "authored-profile"
+    },
+    "number-of-connected-components-in-an-undirected-graph": {
+      "identity": "The district map",
+      "focus": "Traversal or union operations group every mutually reachable set of nodes.",
+      "prediction": "Does this edge join two districts or stay within one?",
+      "actors": [
+        "node",
+        "road",
+        "district"
+      ],
+      "status": "authored-profile"
+    },
+    "graph-valid-tree": {
+      "identity": "The one-piece network",
+      "focus": "A tree must connect every node while each added edge avoids a cycle.",
+      "prediction": "Does the next edge join separate parts without making a loop?",
+      "actors": [
+        "component",
+        "edge",
+        "loop"
+      ],
+      "status": "authored-profile"
+    },
+    "word-ladder": {
+      "identity": "The one-letter relay",
+      "focus": "Each breadth-first relay changes one letter and advances the shortest transformation depth.",
+      "prediction": "Which unseen word can join the next relay wave?",
+      "actors": [
+        "word",
+        "one-letter change",
+        "relay depth"
+      ],
+      "status": "authored-profile"
+    },
+    "reconstruct-itinerary": {
+      "identity": "The boarding trail",
+      "focus": "Tickets are consumed exactly once while route construction resolves branching airports.",
+      "prediction": "Which ticket can join the completed route at this stage?",
+      "actors": [
+        "airport",
+        "ticket",
+        "route"
+      ],
+      "status": "authored-profile"
+    },
+    "min-cost-to-connect-all-points": {
+      "identity": "The cable crew",
+      "focus": "The cheapest safe cable joins the connected network to another point.",
+      "prediction": "Which cable expands the network at the lowest cost?",
+      "actors": [
+        "connected point",
+        "new point",
+        "cable"
+      ],
+      "status": "authored-profile"
+    },
+    "network-delay-time": {
+      "identity": "The signal broadcast",
+      "focus": "Shortest arrival times settle as the signal explores weighted outgoing routes.",
+      "prediction": "Which node has the next provably earliest signal arrival?",
+      "actors": [
+        "signal",
+        "node",
+        "travel time"
+      ],
+      "status": "authored-profile"
+    },
+    "swim-in-rising-water": {
+      "identity": "The rising crossing",
+      "focus": "A route's required water level is the highest elevation along that route.",
+      "prediction": "Which frontier cell offers the lowest possible crossing level?",
+      "actors": [
+        "water level",
+        "elevation",
+        "frontier"
+      ],
+      "status": "authored-profile"
+    },
+    "alien-dictionary": {
+      "identity": "The unknown alphabet",
+      "focus": "The first differing letters in adjacent words reveal ordering constraints.",
+      "prediction": "Which letter order is actually proved by this word pair?",
+      "actors": [
+        "word pair",
+        "letter constraint",
+        "alphabet"
+      ],
+      "status": "authored-profile"
+    },
+    "cheapest-flights-within-k-stops": {
+      "identity": "The flight budget board",
+      "focus": "Routes compete by price while the allowed edge count limits each itinerary.",
+      "prediction": "Does this cheaper route still fit the stop budget?",
+      "actors": [
+        "airport",
+        "fare",
+        "stop budget"
+      ],
+      "status": "authored-profile"
+    },
+    "climbing-stairs": {
+      "identity": "The staircase journey",
+      "focus": "Each step gathers routes arriving from one or two steps below.",
+      "prediction": "How many routes can enter this step?",
+      "actors": [
+        "step",
+        "one-step route",
+        "two-step route"
+      ],
+      "status": "authored-profile"
+    },
+    "min-cost-climbing-stairs": {
+      "identity": "The toll staircase",
+      "focus": "Each landing compares the cheapest costs of its two possible predecessors.",
+      "prediction": "Which earlier landing offers the cheaper arrival?",
+      "actors": [
+        "landing",
+        "toll",
+        "accumulated cost"
+      ],
+      "status": "authored-profile"
+    },
+    "house-robber": {
+      "identity": "The quiet street",
+      "focus": "Each house offers a choice to take its value and skip its neighbor or pass onward.",
+      "prediction": "Does taking this house beat skipping it?",
+      "actors": [
+        "house",
+        "take total",
+        "skip total"
+      ],
+      "status": "authored-profile"
+    },
+    "house-robber-ii": {
+      "identity": "The circular street",
+      "focus": "The first and last houses are neighbors so two boundary cases are compared.",
+      "prediction": "Which endpoint must be excluded in this case?",
+      "actors": [
+        "first house",
+        "last house",
+        "case"
+      ],
+      "status": "authored-profile"
+    },
+    "longest-palindromic-substring": {
+      "identity": "The expanding mirror",
+      "focus": "A center grows outward only while its two reflected characters agree.",
+      "prediction": "Can this center expand by one more matching pair?",
+      "actors": [
+        "center",
+        "left reflection",
+        "right reflection"
+      ],
+      "status": "authored-profile"
+    },
+    "palindromic-substrings": {
+      "identity": "The mirror collection",
+      "focus": "Every successful center expansion contributes one distinct interval occurrence.",
+      "prediction": "Which new palindrome interval did this expansion reveal?",
+      "actors": [
+        "center",
+        "matching pair",
+        "interval"
+      ],
+      "status": "authored-profile"
+    },
+    "decode-ways": {
+      "identity": "The numbered message",
+      "focus": "One-digit and two-digit readings contribute valid decoding routes to a prefix.",
+      "prediction": "Which readings are legal at this position?",
+      "actors": [
+        "digit",
+        "pair",
+        "decoding count"
+      ],
+      "status": "authored-profile"
+    },
+    "coin-change": {
+      "identity": "The change counter",
+      "focus": "A reachable amount extends with one coin while keeping the fewest coins used.",
+      "prediction": "Which coin produces the cheapest route to this amount?",
+      "actors": [
+        "amount",
+        "coin",
+        "minimum count"
+      ],
+      "status": "authored-profile"
+    },
+    "maximum-product-subarray": {
+      "identity": "The sign switchboard",
+      "focus": "A negative number can exchange the roles of the largest and smallest running products.",
+      "prediction": "Will this negative value turn the previous minimum into a maximum?",
+      "actors": [
+        "maximum product",
+        "minimum product",
+        "sign"
+      ],
+      "status": "authored-profile"
+    },
+    "word-break": {
+      "identity": "The word stepping stones",
+      "focus": "A prefix becomes reachable when a dictionary word connects it to an earlier reachable cut.",
+      "prediction": "Which earlier cut and word can reach this position?",
+      "actors": [
+        "dictionary word",
+        "cut",
+        "reachable prefix"
+      ],
+      "status": "authored-profile"
+    },
+    "longest-increasing-subsequence": {
+      "identity": "The rising route",
+      "focus": "Increasing choices extend earlier routes while preserving room for future values.",
+      "prediction": "Which earlier value can precede this one in a rising route?",
+      "actors": [
+        "value",
+        "predecessor",
+        "route length"
+      ],
+      "status": "authored-profile"
+    },
+    "partition-equal-subset-sum": {
+      "identity": "The two balanced baskets",
+      "focus": "Reachable sums show whether one basket can receive exactly half the total.",
+      "prediction": "Does this item create a previously unreachable half-sum path?",
+      "actors": [
+        "item",
+        "basket",
+        "reachable sum"
+      ],
+      "status": "authored-profile"
+    },
+    "unique-paths": {
+      "identity": "The grid traveler",
+      "focus": "Each grid cell gathers route counts from the allowed neighboring directions.",
+      "prediction": "Which two earlier cells supply this route count?",
+      "actors": [
+        "cell",
+        "upper route",
+        "left route"
+      ],
+      "status": "authored-profile"
+    },
+    "longest-common-subsequence": {
+      "identity": "The shared thread",
+      "focus": "Matching letters extend a shared thread while mismatches compare two skipped positions.",
+      "prediction": "Should these letters join the thread or should one position be skipped?",
+      "actors": [
+        "first string",
+        "second string",
+        "thread"
+      ],
+      "status": "authored-profile"
+    },
+    "best-time-to-buy-and-sell-stock-with-cooldown": {
+      "identity": "The trading rest day",
+      "focus": "Holding, selling and resting states respect the forced pause after a sale.",
+      "prediction": "Which trading actions are allowed from today's state?",
+      "actors": [
+        "holding",
+        "sold",
+        "resting"
+      ],
+      "status": "authored-profile"
+    },
+    "coin-change-ii": {
+      "identity": "The denomination shelves",
+      "focus": "Processing one coin type at a time counts combinations without reordering the same basket.",
+      "prediction": "Does this update create a new combination or repeat an ordering?",
+      "actors": [
+        "coin shelf",
+        "amount",
+        "combination count"
+      ],
+      "status": "authored-profile"
+    },
+    "target-sum": {
+      "identity": "The signed balance",
+      "focus": "Each number contributes a positive or negative choice to a running total.",
+      "prediction": "Which totals can follow the current balance?",
+      "actors": [
+        "number",
+        "plus choice",
+        "minus choice"
+      ],
+      "status": "authored-profile"
+    },
+    "interleaving-string": {
+      "identity": "The two-ribbon merge",
+      "focus": "The next target letter must come from the exposed end of one source ribbon.",
+      "prediction": "Which ribbon can supply the next target letter?",
+      "actors": [
+        "first ribbon",
+        "second ribbon",
+        "target"
+      ],
+      "status": "authored-profile"
+    },
+    "longest-increasing-path-in-a-matrix": {
+      "identity": "The uphill expedition",
+      "focus": "A cell may continue only to a strictly higher neighboring cell.",
+      "prediction": "Which neighbor extends the longest uphill route?",
+      "actors": [
+        "cell",
+        "higher neighbor",
+        "path length"
+      ],
+      "status": "authored-profile"
+    },
+    "distinct-subsequences": {
+      "identity": "The selective copy desk",
+      "focus": "A source letter may be skipped or used to extend a matching target prefix.",
+      "prediction": "How many target prefixes gain a route from this source letter?",
+      "actors": [
+        "source letter",
+        "target prefix",
+        "count"
+      ],
+      "status": "authored-profile"
+    },
+    "edit-distance": {
+      "identity": "The repair bench",
+      "focus": "Insert, delete and replace operations compete to repair mismatched prefixes.",
+      "prediction": "Which repair reaches this prefix pair at the lowest cost?",
+      "actors": [
+        "source prefix",
+        "target prefix",
+        "repair"
+      ],
+      "status": "authored-profile"
+    },
+    "burst-balloons": {
+      "identity": "The last balloon",
+      "focus": "An interval chooses its last balloon so its outside neighbors are known.",
+      "prediction": "Which balloon should remain last inside this interval?",
+      "actors": [
+        "interval",
+        "last balloon",
+        "outside neighbor"
+      ],
+      "status": "authored-profile"
+    },
+    "regular-expression-matching": {
+      "identity": "The pattern gates",
+      "focus": "Ordinary symbols match one letter while a starred symbol can use zero or repeated matches.",
+      "prediction": "Should this starred gate be skipped or consume another letter?",
+      "actors": [
+        "text position",
+        "pattern gate",
+        "star"
+      ],
+      "status": "authored-profile"
+    },
+    "maximum-subarray": {
+      "identity": "The profitable stretch",
+      "focus": "A running segment either extends its history or starts again at the current value.",
+      "prediction": "Is the previous segment helping this value or holding it back?",
+      "actors": [
+        "current segment",
+        "restart",
+        "best total"
+      ],
+      "status": "authored-profile"
+    },
+    "jump-game": {
+      "identity": "The reachable shore",
+      "focus": "A reachable position can extend the furthest known landing point.",
+      "prediction": "Can the next position be reached before it extends the frontier?",
+      "actors": [
+        "position",
+        "jump reach",
+        "frontier"
+      ],
+      "status": "authored-profile"
+    },
+    "jump-game-ii": {
+      "identity": "The jump layers",
+      "focus": "One jump covers a whole reachable layer before the next jump opens a farther layer.",
+      "prediction": "Which landing in this layer reaches furthest for the next jump?",
+      "actors": [
+        "current layer",
+        "next layer",
+        "jump count"
+      ],
+      "status": "authored-profile"
+    },
+    "gas-station": {
+      "identity": "The circular fuel trip",
+      "focus": "Fuel gains and travel costs determine where a failed starting stretch can be discarded.",
+      "prediction": "Can any station in this failed stretch be a valid start?",
+      "actors": [
+        "station",
+        "fuel tank",
+        "travel cost"
+      ],
+      "status": "authored-profile"
+    },
+    "hand-of-straights": {
+      "identity": "The card dealing table",
+      "focus": "The smallest remaining card must begin a group of consecutive cards.",
+      "prediction": "Are all cards needed for this next group still available?",
+      "actors": [
+        "card",
+        "group",
+        "remaining count"
+      ],
+      "status": "authored-profile"
+    },
+    "merge-triplets-to-form-target-triplet": {
+      "identity": "The coordinate mixer",
+      "focus": "Only triplets within all target bounds may contribute matching coordinates.",
+      "prediction": "Can this triplet contribute a target coordinate without exceeding another?",
+      "actors": [
+        "triplet",
+        "target coordinate",
+        "merged value"
+      ],
+      "status": "authored-profile"
+    },
+    "partition-labels": {
+      "identity": "The letter districts",
+      "focus": "A district stays open until every letter inside it has made its last appearance.",
+      "prediction": "Has every letter in this district finished appearing?",
+      "actors": [
+        "letter",
+        "last occurrence",
+        "district end"
+      ],
+      "status": "authored-profile"
+    },
+    "valid-parenthesis-string": {
+      "identity": "The flexible doorway",
+      "focus": "A star widens the possible balance range while each symbol updates valid bounds.",
+      "prediction": "Does at least one valid opening balance survive this symbol?",
+      "actors": [
+        "symbol",
+        "minimum balance",
+        "maximum balance"
+      ],
+      "status": "authored-profile"
+    },
+    "insert-interval": {
+      "identity": "The calendar insertion",
+      "focus": "Existing bookings before, overlapping and after a new booking determine one merged insertion.",
+      "prediction": "Does this booking overlap the growing inserted interval?",
+      "actors": [
+        "existing booking",
+        "new booking",
+        "merged span"
+      ],
+      "status": "authored-profile"
+    },
+    "merge-intervals": {
+      "identity": "The joined booking strip",
+      "focus": "Sorted overlapping bookings stretch a shared interval until a gap starts the next one.",
+      "prediction": "Does this booking extend the active span or start a separate one?",
+      "actors": [
+        "booking",
+        "active span",
+        "gap"
+      ],
+      "status": "authored-profile"
+    },
+    "non-overlapping-intervals": {
+      "identity": "The booking selection",
+      "focus": "When bookings conflict, keeping the earlier finish preserves more room for later bookings.",
+      "prediction": "Which conflicting booking leaves more room afterward?",
+      "actors": [
+        "booking",
+        "finish time",
+        "removed booking"
+      ],
+      "status": "authored-profile"
+    },
+    "meeting-rooms": {
+      "identity": "The single-room calendar",
+      "focus": "Sorted meetings fit one room only when each starts after the previous one ends.",
+      "prediction": "Do these two neighboring bookings overlap?",
+      "actors": [
+        "meeting",
+        "start",
+        "end"
+      ],
+      "status": "authored-profile"
+    },
+    "meeting-rooms-ii": {
+      "identity": "The room assignment board",
+      "focus": "Meeting starts occupy rooms and completed meetings release rooms for reuse.",
+      "prediction": "Can this meeting reuse a room or must another room open?",
+      "actors": [
+        "meeting",
+        "occupied room",
+        "release time"
+      ],
+      "status": "authored-profile"
+    },
+    "minimum-interval-to-include-each-query": {
+      "identity": "The interval umbrella",
+      "focus": "Intervals covering a query compete by length while expired ones leave consideration.",
+      "prediction": "Which live interval is the smallest umbrella for this query?",
+      "actors": [
+        "query",
+        "interval",
+        "length"
+      ],
+      "status": "authored-profile"
+    },
+    "rotate-image": {
+      "identity": "The turning mosaic",
+      "focus": "Transpose and reflection or ring cycles move tiles to their quarter-turn destinations.",
+      "prediction": "Where should this tile land after one clockwise turn?",
+      "actors": [
+        "tile",
+        "source position",
+        "destination"
+      ],
+      "status": "authored-profile"
+    },
+    "spiral-matrix": {
+      "identity": "The shrinking spiral frame",
+      "focus": "A reader follows the outer edge before moving each boundary inward.",
+      "prediction": "Which edge is next and is there an inner region left?",
+      "actors": [
+        "top edge",
+        "right edge",
+        "bottom edge",
+        "left edge"
+      ],
+      "status": "authored-profile"
+    },
+    "set-matrix-zeroes": {
+      "identity": "The zero paint lines",
+      "focus": "Original zero locations mark whole rows and columns before the final paint pass.",
+      "prediction": "Which lines are marked by original zeroes rather than newly painted cells?",
+      "actors": [
+        "original zero",
+        "row marker",
+        "column marker"
+      ],
+      "status": "authored-profile"
+    },
+    "happy-number": {
+      "identity": "The digit-square orbit",
+      "focus": "Repeated digit-square sums either reach one or return to an earlier orbit point.",
+      "prediction": "Does this next sum reach one or repeat an earlier state?",
+      "actors": [
+        "digits",
+        "square sum",
+        "orbit"
+      ],
+      "status": "authored-profile"
+    },
+    "plus-one": {
+      "identity": "The decimal carry ripple",
+      "focus": "A carry moves left through nines until a digit absorbs it or a new place opens.",
+      "prediction": "Will this digit absorb the carry or pass it left?",
+      "actors": [
+        "digit",
+        "carry",
+        "new place"
+      ],
+      "status": "authored-profile"
+    },
+    "powx-n": {
+      "identity": "The doubling engine",
+      "focus": "Repeated squaring reuses powers while exponent bits choose which ones multiply the result.",
+      "prediction": "Which power contributes for the current exponent bit?",
+      "actors": [
+        "base power",
+        "exponent",
+        "result"
+      ],
+      "status": "authored-profile"
+    },
+    "multiply-strings": {
+      "identity": "The long multiplication desk",
+      "focus": "Each digit pair contributes to a place-value column whose carry moves left.",
+      "prediction": "Which output column receives this digit product and its carry?",
+      "actors": [
+        "digit pair",
+        "output column",
+        "carry"
+      ],
+      "status": "authored-profile"
+    },
+    "detect-squares": {
+      "identity": "The square corner finder",
+      "focus": "A query corner combines with stored corners at equal horizontal and vertical offsets.",
+      "prediction": "Which stored points complete an axis-aligned square here?",
+      "actors": [
+        "query corner",
+        "diagonal corner",
+        "matching corners"
+      ],
+      "status": "authored-profile"
+    },
+    "single-number": {
+      "identity": "The cancelling badges",
+      "focus": "Equal values cancel under XOR so one unmatched badge remains.",
+      "prediction": "What remains after this value cancels its partner?",
+      "actors": [
+        "value",
+        "bit badge",
+        "XOR total"
+      ],
+      "status": "authored-profile"
+    },
+    "number-of-1-bits": {
+      "identity": "The lit switches",
+      "focus": "Each inspected or removed set bit contributes one lit switch to the count.",
+      "prediction": "Which lit switch disappears in the next bit operation?",
+      "actors": [
+        "bit",
+        "switch",
+        "count"
+      ],
+      "status": "authored-profile"
+    },
+    "counting-bits": {
+      "identity": "The reused switch counts",
+      "focus": "Each number reuses a smaller number's known bit count and one local bit decision.",
+      "prediction": "Which earlier count can be reused for this number?",
+      "actors": [
+        "number",
+        "known count",
+        "extra bit"
+      ],
+      "status": "authored-profile"
+    },
+    "reverse-bits": {
+      "identity": "The mirrored switchboard",
+      "focus": "Bits leave one end of the input and enter the opposite order in the result.",
+      "prediction": "Where does the next input bit appear in the mirrored output?",
+      "actors": [
+        "input bit",
+        "output bit",
+        "cursor"
+      ],
+      "status": "authored-profile"
+    },
+    "missing-number": {
+      "identity": "The absent badge",
+      "focus": "Expected labels cancel against observed labels until only the absent badge remains.",
+      "prediction": "Which label has no observed partner?",
+      "actors": [
+        "expected label",
+        "observed label",
+        "missing badge"
+      ],
+      "status": "authored-profile"
+    },
+    "sum-of-two-integers": {
+      "identity": "The carry circuit",
+      "focus": "XOR adds without carries while overlapping set bits produce shifted carries.",
+      "prediction": "Which bits produce the next carry wave?",
+      "actors": [
+        "partial sum",
+        "carry wave",
+        "bit"
+      ],
+      "status": "authored-profile"
+    },
+    "reverse-integer": {
+      "identity": "The digit unstacking",
+      "focus": "Digits are popped from one number and pushed into the reversed result with bounds checked.",
+      "prediction": "Will appending this digit stay inside the allowed integer range?",
+      "actors": [
+        "remaining number",
+        "digit",
+        "reversed result"
+      ],
+      "status": "authored-profile"
+    }
+  }
+}

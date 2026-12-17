@@ -1,0 +1,26 @@
+name: Visualization or example contribution
+description: Propose a tested approach, report a teaching issue, or attach a passive example file.
+title: '[Visualization] '
+body:
+  - type: input
+    id: problem
+    attributes:
+      label: Problem and approach
+      placeholder: two-sum / one-pass-map
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Custom input and expected behavior
+      description: Attach an exported contribution JSON here if useful. Review notes before sharing.
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: What should learners see or understand?
+  - type: textarea
+    id: validation
+    attributes:
+      label: Tests, reference links and licensing/provenance

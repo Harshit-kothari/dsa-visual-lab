@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "DSA Visual Lab",
+  "version": "0.4.0",
+  "description": "Learn algorithms step by step with custom inputs, offline visualizations and saved lessons.",
+  "permissions": ["activeTab"],
+  "action": { "default_title": "Visualize this DSA problem" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; worker-src 'self'" }
+}

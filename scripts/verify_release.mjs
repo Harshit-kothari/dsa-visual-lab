@@ -1,0 +1,25 @@
+import { readFile, access } from 'node:fs/promises';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+import { root } from './assets.mjs';
+for (const target of ['web', 'extension']) {
+  const directory = path.join(root, 'dist', target);
+  const manifest = JSON.parse(await readFile(path.join(directory, 'integrity.json'), 'utf8'));
+  for (const [file, expected] of Object.entries(manifest.files)) {
+    const absolute = path.resolve(directory, file);
+    assert.ok(absolute.startsWith(directory + path.sep), 'Release asset escaped its directory.');
+    const bytes = await readFile(absolute);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), expected, `${target}/${file}: integrity mismatch`);
+    if (file.endsWith('.js')) for (const match of bytes.toString('utf8').matchAll(/(?:from\s+|import\s*)['"]([^'"]+)['"]/g)) {
+      assert.ok(match[1].startsWith('.'), `${file}: unexpected external script import`);
+      await access(path.resolve(path.dirname(absolute), match[1]));
+    }
+  }
+  const offline = JSON.parse(await readFile(path.join(directory, 'offline-files.json'), 'utf8'));
+  assert.equal(offline.version, manifest.release);
+  for (const file of offline.files) assert.ok(offline.integrity[file === '.' ? 'index.html' : file], file);
+  const extension = JSON.parse(await readFile(path.join(directory, 'manifest.json'), 'utf8'));
+  assert.deepEqual(extension.permissions, ['activeTab']); assert.equal(extension.host_permissions, undefined);
+  console.log(`Verified ${target}: ${Object.keys(manifest.files).length} asset hashes and all module imports; release ${manifest.release}`);
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "https://github.com/liquidslr/leetcode-company-wise-problems",
+    "commit": "2b71796266751b4736a7ef180efb6847879166ee",
+    "commitDate": "2026-10-21T01:30:33Z",
+    "fetchedAt": "2026-12-16T18:13:39.394267+00:00",
+    "archiveSha256": "29ad4273ebf48def4bd0c0fbd172f88d8ecfac151af46272a962d6760b9ed6ca",
+    "readmeClaimedUpdated": "2025-06-01",
+    "repositoryDescriptionClaimedUpdated": "2025-10-20",
+    "licenseFiles": [],
+    "historical": true,
+    "notice": "Historical third-party company tags and source-labelled windows; not current interview probabilities. Frequency and acceptance fields are preserved verbatim and their scale has not been independently validated."
+  },
+  "counts": {
+    "companies": 470,
+    "problems": 3396,
+    "files": 2350,
+    "rows": 36347,
+    "emptyFiles": 1227,
+    "windows": 5
+  },
+  "allCsvFilesImported": true,
+  "allOriginalFieldsRoundtrip": true,
+  "rowRoundtripSha256": "5297c38e426e3d820bc4762967ffde8a6ff51d770bab12080a6ed7173333cdb7",
+  "archiveBytes": 2662827,
+  "internedStrings": 16757,
+  "headerSchemas": {
+    "Difficulty | Title | Frequency | Acceptance Rate | Link": 1227,
+    "Difficulty | Title | Frequency | Acceptance Rate | Link | Topics": 1123
+  },
+  "rowsByWindow": {
+    "more-than-6-months": 13278,
+    "all": 16898,
+    "30-days": 469,
+    "3-months": 1952,
+    "6-months": 3750
+  },
+  "unlabeledOrMissingFields": [],
+  "normalizedFieldVariants": [],
+  "sourceQuality": {
+    "acceptanceValuesBelowOnePercent": 36347,
+    "frequencyOutsideZeroToOneHundred": 0,
+    "note": "These are source-value observations, not corrections. All raw values remain available through the string dictionary."
+  },
+  "catalogBytes": 3050797,
+  "catalogSha256": "31a8a671c1821657faebf1f21a4fdd53cddeb36c598354cb0d01977435a3632e"
+}

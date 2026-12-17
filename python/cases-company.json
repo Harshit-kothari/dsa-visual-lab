@@ -1,0 +1,2906 @@
+[
+  {
+    "id": "longest-common-prefix",
+    "approaches": [
+      {
+        "id": "horizontal",
+        "name": "Trim a candidate prefix",
+        "time": "O(n × m + m²), n strings of length at most m",
+        "space": "O(total characters) lab character copies",
+        "cases": [
+          {
+            "input": {
+              "strs": [
+                "flower",
+                "flow",
+                "flight"
+              ]
+            },
+            "output": "fl"
+          },
+          {
+            "input": {
+              "strs": [
+                "flower",
+                "flow",
+                "flight"
+              ]
+            },
+            "output": "fl"
+          },
+          {
+            "input": {
+              "strs": [
+                "dog",
+                "racecar",
+                "car"
+              ]
+            },
+            "output": ""
+          },
+          {
+            "input": {
+              "strs": []
+            },
+            "output": ""
+          },
+          {
+            "input": {
+              "strs": [
+                "😀a",
+                "😀b"
+              ]
+            },
+            "output": "😀"
+          }
+        ]
+      },
+      {
+        "id": "vertical",
+        "name": "Compare one character column at a time",
+        "time": "O(total characters)",
+        "space": "O(total characters) lab character copies",
+        "cases": [
+          {
+            "input": {
+              "strs": [
+                "flower",
+                "flow",
+                "flight"
+              ]
+            },
+            "output": "fl"
+          },
+          {
+            "input": {
+              "strs": [
+                "flower",
+                "flow",
+                "flight"
+              ]
+            },
+            "output": "fl"
+          },
+          {
+            "input": {
+              "strs": [
+                "dog",
+                "racecar",
+                "car"
+              ]
+            },
+            "output": ""
+          },
+          {
+            "input": {
+              "strs": []
+            },
+            "output": ""
+          },
+          {
+            "input": {
+              "strs": [
+                "😀a",
+                "😀b"
+              ]
+            },
+            "output": "😀"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "decode-string",
+    "approaches": [
+      {
+        "id": "stack",
+        "name": "Stacks of saved prefixes and counts",
+        "time": "O(encoded length + output length)",
+        "space": "O(output length + nesting depth)",
+        "cases": [
+          {
+            "input": {
+              "s": "3[a2[c]]"
+            },
+            "output": "accaccacc"
+          },
+          {
+            "input": {
+              "s": "3[a2[c]]"
+            },
+            "output": "accaccacc"
+          },
+          {
+            "input": {
+              "s": "2[abc]3[cd]ef"
+            },
+            "output": "abcabccdcdcdef"
+          },
+          {
+            "input": {
+              "s": ""
+            },
+            "output": ""
+          },
+          {
+            "input": {
+              "s": "10[a]"
+            },
+            "output": "aaaaaaaaaa"
+          }
+        ]
+      },
+      {
+        "id": "recursive",
+        "name": "Recursive bracket parser",
+        "time": "O(encoded length + output length)",
+        "space": "O(output length + nesting depth)",
+        "cases": [
+          {
+            "input": {
+              "s": "3[a2[c]]"
+            },
+            "output": "accaccacc"
+          },
+          {
+            "input": {
+              "s": "3[a2[c]]"
+            },
+            "output": "accaccacc"
+          },
+          {
+            "input": {
+              "s": "2[abc]3[cd]ef"
+            },
+            "output": "abcabccdcdcdef"
+          },
+          {
+            "input": {
+              "s": ""
+            },
+            "output": ""
+          },
+          {
+            "input": {
+              "s": "10[a]"
+            },
+            "output": "aaaaaaaaaa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "subarray-sum-equals-k",
+    "approaches": [
+      {
+        "id": "prefix-counts",
+        "name": "Count earlier prefix sums",
+        "time": "O(n)",
+        "space": "O(n)",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                1,
+                1,
+                1
+              ],
+              "k": 2
+            },
+            "output": 2
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                1,
+                1
+              ],
+              "k": 2
+            },
+            "output": 2
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                -1,
+                0
+              ],
+              "k": 0
+            },
+            "output": 3
+          },
+          {
+            "input": {
+              "nums": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "k": 0
+            },
+            "output": 10
+          },
+          {
+            "input": {
+              "nums": [],
+              "k": 0
+            },
+            "output": 0
+          }
+        ]
+      },
+      {
+        "id": "enumerate",
+        "name": "Extend every starting position",
+        "time": "O(n²)",
+        "space": "O(1)",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                1,
+                1,
+                1
+              ],
+              "k": 2
+            },
+            "output": 2
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                1,
+                1
+              ],
+              "k": 2
+            },
+            "output": 2
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                -1,
+                0
+              ],
+              "k": 0
+            },
+            "output": 3
+          },
+          {
+            "input": {
+              "nums": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "k": 0
+            },
+            "output": 10
+          },
+          {
+            "input": {
+              "nums": [],
+              "k": 0
+            },
+            "output": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "string-compression",
+    "approaches": [
+      {
+        "id": "read-write",
+        "name": "Read runs and write their encoding",
+        "time": "O(n)",
+        "space": "O(1) algorithm workspace; O(n) lab input copy",
+        "cases": [
+          {
+            "input": {
+              "chars": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "c",
+                "c",
+                "c"
+              ]
+            },
+            "output": {
+              "length": 6,
+              "chars": [
+                "a",
+                "2",
+                "b",
+                "2",
+                "c",
+                "3"
+              ]
+            }
+          },
+          {
+            "input": {
+              "chars": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "c",
+                "c",
+                "c"
+              ]
+            },
+            "output": {
+              "length": 6,
+              "chars": [
+                "a",
+                "2",
+                "b",
+                "2",
+                "c",
+                "3"
+              ]
+            }
+          },
+          {
+            "input": {
+              "chars": [
+                "a"
+              ]
+            },
+            "output": {
+              "length": 1,
+              "chars": [
+                "a"
+              ]
+            }
+          },
+          {
+            "input": {
+              "chars": []
+            },
+            "output": {
+              "length": 0,
+              "chars": []
+            }
+          },
+          {
+            "input": {
+              "chars": [
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x"
+              ]
+            },
+            "output": {
+              "length": 3,
+              "chars": [
+                "x",
+                "1",
+                "2"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "groups",
+        "name": "Build a separate compressed result",
+        "time": "O(n)",
+        "space": "O(n)",
+        "cases": [
+          {
+            "input": {
+              "chars": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "c",
+                "c",
+                "c"
+              ]
+            },
+            "output": {
+              "length": 6,
+              "chars": [
+                "a",
+                "2",
+                "b",
+                "2",
+                "c",
+                "3"
+              ]
+            }
+          },
+          {
+            "input": {
+              "chars": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "c",
+                "c",
+                "c"
+              ]
+            },
+            "output": {
+              "length": 6,
+              "chars": [
+                "a",
+                "2",
+                "b",
+                "2",
+                "c",
+                "3"
+              ]
+            }
+          },
+          {
+            "input": {
+              "chars": [
+                "a"
+              ]
+            },
+            "output": {
+              "length": 1,
+              "chars": [
+                "a"
+              ]
+            }
+          },
+          {
+            "input": {
+              "chars": []
+            },
+            "output": {
+              "length": 0,
+              "chars": []
+            }
+          },
+          {
+            "input": {
+              "chars": [
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x"
+              ]
+            },
+            "output": {
+              "length": 3,
+              "chars": [
+                "x",
+                "1",
+                "2"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "move-zeroes",
+    "approaches": [
+      {
+        "id": "write-pointer",
+        "name": "Compact nonzero values then fill zeros",
+        "time": "O(n)",
+        "space": "O(1) algorithm workspace; O(n) lab copy",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                0,
+                1,
+                0,
+                3,
+                12
+              ]
+            },
+            "output": [
+              1,
+              3,
+              12,
+              0,
+              0
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                0,
+                1,
+                0,
+                3,
+                12
+              ]
+            },
+            "output": [
+              1,
+              3,
+              12,
+              0,
+              0
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                0,
+                0
+              ]
+            },
+            "output": [
+              0,
+              0
+            ]
+          },
+          {
+            "input": {
+              "nums": []
+            },
+            "output": []
+          },
+          {
+            "input": {
+              "nums": [
+                2,
+                -1,
+                3
+              ]
+            },
+            "output": [
+              2,
+              -1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "id": "buffer",
+        "name": "Collect nonzeros in a new array",
+        "time": "O(n)",
+        "space": "O(n)",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                0,
+                1,
+                0,
+                3,
+                12
+              ]
+            },
+            "output": [
+              1,
+              3,
+              12,
+              0,
+              0
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                0,
+                1,
+                0,
+                3,
+                12
+              ]
+            },
+            "output": [
+              1,
+              3,
+              12,
+              0,
+              0
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                0,
+                0
+              ]
+            },
+            "output": [
+              0,
+              0
+            ]
+          },
+          {
+            "input": {
+              "nums": []
+            },
+            "output": []
+          },
+          {
+            "input": {
+              "nums": [
+                2,
+                -1,
+                3
+              ]
+            },
+            "output": [
+              2,
+              -1,
+              3
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sort-colors",
+    "approaches": [
+      {
+        "id": "dutch-flag",
+        "name": "Dutch national flag partition",
+        "time": "O(n)",
+        "space": "O(1) algorithm workspace; O(n) lab copy",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                2,
+                0,
+                2,
+                1,
+                1,
+                0
+              ]
+            },
+            "output": [
+              0,
+              0,
+              1,
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                2,
+                0,
+                2,
+                1,
+                1,
+                0
+              ]
+            },
+            "output": [
+              0,
+              0,
+              1,
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "input": {
+              "nums": []
+            },
+            "output": []
+          },
+          {
+            "input": {
+              "nums": [
+                2,
+                2
+              ]
+            },
+            "output": [
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "counting",
+        "name": "Count three categories and rewrite",
+        "time": "O(n)",
+        "space": "O(1) category counts; O(n) lab copy",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                2,
+                0,
+                2,
+                1,
+                1,
+                0
+              ]
+            },
+            "output": [
+              0,
+              0,
+              1,
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                2,
+                0,
+                2,
+                1,
+                1,
+                0
+              ]
+            },
+            "output": [
+              0,
+              0,
+              1,
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "input": {
+              "nums": []
+            },
+            "output": []
+          },
+          {
+            "input": {
+              "nums": [
+                2,
+                2
+              ]
+            },
+            "output": [
+              2,
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "asteroid-collision",
+    "approaches": [
+      {
+        "id": "stack",
+        "name": "Stack of surviving asteroids",
+        "time": "O(n)",
+        "space": "O(n)",
+        "cases": [
+          {
+            "input": {
+              "asteroids": [
+                5,
+                10,
+                -5
+              ]
+            },
+            "output": [
+              5,
+              10
+            ]
+          },
+          {
+            "input": {
+              "asteroids": [
+                5,
+                10,
+                -5
+              ]
+            },
+            "output": [
+              5,
+              10
+            ]
+          },
+          {
+            "input": {
+              "asteroids": [
+                8,
+                -8
+              ]
+            },
+            "output": []
+          },
+          {
+            "input": {
+              "asteroids": [
+                10,
+                2,
+                -5
+              ]
+            },
+            "output": [
+              10
+            ]
+          },
+          {
+            "input": {
+              "asteroids": [
+                -2,
+                -1,
+                1,
+                2
+              ]
+            },
+            "output": [
+              -2,
+              -1,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "repeat-pairs",
+        "name": "Repeated adjacent collision passes",
+        "time": "O(n²)",
+        "space": "O(n)",
+        "cases": [
+          {
+            "input": {
+              "asteroids": [
+                5,
+                10,
+                -5
+              ]
+            },
+            "output": [
+              5,
+              10
+            ]
+          },
+          {
+            "input": {
+              "asteroids": [
+                5,
+                10,
+                -5
+              ]
+            },
+            "output": [
+              5,
+              10
+            ]
+          },
+          {
+            "input": {
+              "asteroids": [
+                8,
+                -8
+              ]
+            },
+            "output": []
+          },
+          {
+            "input": {
+              "asteroids": [
+                10,
+                2,
+                -5
+              ]
+            },
+            "output": [
+              10
+            ]
+          },
+          {
+            "input": {
+              "asteroids": [
+                -2,
+                -1,
+                1,
+                2
+              ]
+            },
+            "output": [
+              -2,
+              -1,
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "merge-sorted-array",
+    "approaches": [
+      {
+        "id": "backward",
+        "name": "Fill spare slots from the back",
+        "time": "O(m + n)",
+        "space": "O(1) algorithm workspace; O(m + n) lab copies",
+        "cases": [
+          {
+            "input": {
+              "nums1": [
+                1,
+                2,
+                3,
+                0,
+                0,
+                0
+              ],
+              "m": 3,
+              "nums2": [
+                2,
+                5,
+                6
+              ],
+              "n": 3
+            },
+            "output": [
+              1,
+              2,
+              2,
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "input": {
+              "nums1": [
+                1,
+                2,
+                3,
+                0,
+                0,
+                0
+              ],
+              "m": 3,
+              "nums2": [
+                2,
+                5,
+                6
+              ],
+              "n": 3
+            },
+            "output": [
+              1,
+              2,
+              2,
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "input": {
+              "nums1": [
+                0
+              ],
+              "m": 0,
+              "nums2": [
+                1
+              ],
+              "n": 1
+            },
+            "output": [
+              1
+            ]
+          },
+          {
+            "input": {
+              "nums1": [
+                1
+              ],
+              "m": 1,
+              "nums2": [],
+              "n": 0
+            },
+            "output": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "buffer",
+        "name": "Forward merge into a new result",
+        "time": "O(m + n)",
+        "space": "O(m + n)",
+        "cases": [
+          {
+            "input": {
+              "nums1": [
+                1,
+                2,
+                3,
+                0,
+                0,
+                0
+              ],
+              "m": 3,
+              "nums2": [
+                2,
+                5,
+                6
+              ],
+              "n": 3
+            },
+            "output": [
+              1,
+              2,
+              2,
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "input": {
+              "nums1": [
+                1,
+                2,
+                3,
+                0,
+                0,
+                0
+              ],
+              "m": 3,
+              "nums2": [
+                2,
+                5,
+                6
+              ],
+              "n": 3
+            },
+            "output": [
+              1,
+              2,
+              2,
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "input": {
+              "nums1": [
+                0
+              ],
+              "m": 0,
+              "nums2": [
+                1
+              ],
+              "n": 1
+            },
+            "output": [
+              1
+            ]
+          },
+          {
+            "input": {
+              "nums1": [
+                1
+              ],
+              "m": 1,
+              "nums2": [],
+              "n": 0
+            },
+            "output": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roman-to-integer",
+    "approaches": [
+      {
+        "id": "look-ahead",
+        "name": "Compare each symbol with its successor",
+        "time": "O(n)",
+        "space": "O(1)",
+        "cases": [
+          {
+            "input": {
+              "s": "MCMXCIV"
+            },
+            "output": 1994
+          },
+          {
+            "input": {
+              "s": "MCMXCIV"
+            },
+            "output": 1994
+          },
+          {
+            "input": {
+              "s": "III"
+            },
+            "output": 3
+          },
+          {
+            "input": {
+              "s": "LVIII"
+            },
+            "output": 58
+          },
+          {
+            "input": {
+              "s": "MMMCMXCIX"
+            },
+            "output": 3999
+          }
+        ]
+      },
+      {
+        "id": "right-to-left",
+        "name": "Compare against the greatest symbol to the right",
+        "time": "O(n)",
+        "space": "O(1)",
+        "cases": [
+          {
+            "input": {
+              "s": "MCMXCIV"
+            },
+            "output": 1994
+          },
+          {
+            "input": {
+              "s": "MCMXCIV"
+            },
+            "output": 1994
+          },
+          {
+            "input": {
+              "s": "III"
+            },
+            "output": 3
+          },
+          {
+            "input": {
+              "s": "LVIII"
+            },
+            "output": 58
+          },
+          {
+            "input": {
+              "s": "MMMCMXCIX"
+            },
+            "output": 3999
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "text-justification",
+    "approaches": [
+      {
+        "id": "greedy-spacing",
+        "name": "Greedy line packing and even space distribution",
+        "time": "O(total output characters)",
+        "space": "O(total output characters)",
+        "cases": [
+          {
+            "input": {
+              "words": [
+                "This",
+                "is",
+                "an",
+                "example",
+                "of",
+                "text",
+                "justification."
+              ],
+              "maxWidth": 16
+            },
+            "output": [
+              "This    is    an",
+              "example  of text",
+              "justification.  "
+            ]
+          },
+          {
+            "input": {
+              "words": [
+                "This",
+                "is",
+                "an",
+                "example",
+                "of",
+                "text",
+                "justification."
+              ],
+              "maxWidth": 16
+            },
+            "output": [
+              "This    is    an",
+              "example  of text",
+              "justification.  "
+            ]
+          },
+          {
+            "input": {
+              "words": [
+                "What",
+                "must",
+                "be",
+                "acknowledgment",
+                "shall",
+                "be"
+              ],
+              "maxWidth": 16
+            },
+            "output": [
+              "What   must   be",
+              "acknowledgment  ",
+              "shall be        "
+            ]
+          },
+          {
+            "input": {
+              "words": [],
+              "maxWidth": 5
+            },
+            "output": []
+          },
+          {
+            "input": {
+              "words": [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              "maxWidth": 3
+            },
+            "output": [
+              "a b",
+              "c d"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "first-missing-positive",
+    "approaches": [
+      {
+        "id": "cyclic-placement",
+        "name": "Place value v at index v minus one",
+        "time": "O(n)",
+        "space": "O(1) algorithm workspace; O(n) lab copy",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                3,
+                4,
+                -1,
+                1
+              ]
+            },
+            "output": 2
+          },
+          {
+            "input": {
+              "nums": [
+                3,
+                4,
+                -1,
+                1
+              ]
+            },
+            "output": 2
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                0
+              ]
+            },
+            "output": 3
+          },
+          {
+            "input": {
+              "nums": [
+                7,
+                8,
+                9,
+                11,
+                12
+              ]
+            },
+            "output": 1
+          },
+          {
+            "input": {
+              "nums": []
+            },
+            "output": 1
+          }
+        ]
+      },
+      {
+        "id": "set",
+        "name": "Remember present positive values",
+        "time": "O(n)",
+        "space": "O(n)",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                3,
+                4,
+                -1,
+                1
+              ]
+            },
+            "output": 2
+          },
+          {
+            "input": {
+              "nums": [
+                3,
+                4,
+                -1,
+                1
+              ]
+            },
+            "output": 2
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                0
+              ]
+            },
+            "output": 3
+          },
+          {
+            "input": {
+              "nums": [
+                7,
+                8,
+                9,
+                11,
+                12
+              ]
+            },
+            "output": 1
+          },
+          {
+            "input": {
+              "nums": []
+            },
+            "output": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "find-first-and-last-position-of-element-in-sorted-array",
+    "approaches": [
+      {
+        "id": "bounds",
+        "name": "Two binary searches for half-open bounds",
+        "time": "O(log n)",
+        "space": "O(1)",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                5,
+                7,
+                7,
+                8,
+                8,
+                10
+              ],
+              "target": 8
+            },
+            "output": [
+              3,
+              4
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                5,
+                7,
+                7,
+                8,
+                8,
+                10
+              ],
+              "target": 8
+            },
+            "output": [
+              3,
+              4
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                5,
+                7,
+                7,
+                8,
+                8,
+                10
+              ],
+              "target": 6
+            },
+            "output": [
+              -1,
+              -1
+            ]
+          },
+          {
+            "input": {
+              "nums": [],
+              "target": 0
+            },
+            "output": [
+              -1,
+              -1
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                2,
+                2,
+                2
+              ],
+              "target": 2
+            },
+            "output": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "scan",
+        "name": "Scan and remember matching positions",
+        "time": "O(n)",
+        "space": "O(1)",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                5,
+                7,
+                7,
+                8,
+                8,
+                10
+              ],
+              "target": 8
+            },
+            "output": [
+              3,
+              4
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                5,
+                7,
+                7,
+                8,
+                8,
+                10
+              ],
+              "target": 8
+            },
+            "output": [
+              3,
+              4
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                5,
+                7,
+                7,
+                8,
+                8,
+                10
+              ],
+              "target": 6
+            },
+            "output": [
+              -1,
+              -1
+            ]
+          },
+          {
+            "input": {
+              "nums": [],
+              "target": 0
+            },
+            "output": [
+              -1,
+              -1
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                2,
+                2,
+                2
+              ],
+              "target": 2
+            },
+            "output": [
+              0,
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "next-permutation",
+    "approaches": [
+      {
+        "id": "pivot-reverse",
+        "name": "Find pivot, swap successor and reverse suffix",
+        "time": "O(n)",
+        "space": "O(1) algorithm workspace; O(n) lab copy",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                3
+              ]
+            },
+            "output": [
+              1,
+              3,
+              2
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                3
+              ]
+            },
+            "output": [
+              1,
+              3,
+              2
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                3,
+                2,
+                1
+              ]
+            },
+            "output": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                1,
+                5
+              ]
+            },
+            "output": [
+              1,
+              5,
+              1
+            ]
+          },
+          {
+            "input": {
+              "nums": []
+            },
+            "output": []
+          }
+        ]
+      },
+      {
+        "id": "enumerate-small",
+        "name": "Enumerate distinct permutations for comparison",
+        "time": "O(n! × n)",
+        "space": "O(n)",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                3
+              ]
+            },
+            "output": [
+              1,
+              3,
+              2
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                3
+              ]
+            },
+            "output": [
+              1,
+              3,
+              2
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                3,
+                2,
+                1
+              ]
+            },
+            "output": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                1,
+                5
+              ]
+            },
+            "output": [
+              1,
+              5,
+              1
+            ]
+          },
+          {
+            "input": {
+              "nums": []
+            },
+            "output": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "palindrome-number",
+    "approaches": [
+      {
+        "id": "reverse-half",
+        "name": "Reverse only the lower half of the digits",
+        "time": "O(log₁₀ x)",
+        "space": "O(1)",
+        "cases": [
+          {
+            "input": {
+              "x": 121
+            },
+            "output": true
+          },
+          {
+            "input": {
+              "x": 121
+            },
+            "output": true
+          },
+          {
+            "input": {
+              "x": -121
+            },
+            "output": false
+          },
+          {
+            "input": {
+              "x": 10
+            },
+            "output": false
+          },
+          {
+            "input": {
+              "x": 0
+            },
+            "output": true
+          },
+          {
+            "input": {
+              "x": 1221
+            },
+            "output": true
+          }
+        ]
+      },
+      {
+        "id": "string-ends",
+        "name": "Compare decimal characters from both ends",
+        "time": "O(log₁₀ |x|)",
+        "space": "O(log₁₀ |x|)",
+        "cases": [
+          {
+            "input": {
+              "x": 121
+            },
+            "output": true
+          },
+          {
+            "input": {
+              "x": 121
+            },
+            "output": true
+          },
+          {
+            "input": {
+              "x": -121
+            },
+            "output": false
+          },
+          {
+            "input": {
+              "x": 10
+            },
+            "output": false
+          },
+          {
+            "input": {
+              "x": 0
+            },
+            "output": true
+          },
+          {
+            "input": {
+              "x": 1221
+            },
+            "output": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "find-peak-element",
+    "approaches": [
+      {
+        "id": "slope-binary",
+        "name": "Binary search toward an uphill slope",
+        "time": "O(log n)",
+        "space": "O(1)",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                3,
+                1
+              ]
+            },
+            "output": 2
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                3,
+                1
+              ]
+            },
+            "output": 2
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                1,
+                3,
+                5,
+                6,
+                4
+              ]
+            },
+            "output": 5
+          },
+          {
+            "input": {
+              "nums": [
+                1
+              ]
+            },
+            "output": 0
+          },
+          {
+            "input": {
+              "nums": []
+            },
+            "output": -1
+          }
+        ]
+      },
+      {
+        "id": "scan",
+        "name": "Check each position directly",
+        "time": "O(n)",
+        "space": "O(1)",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                3,
+                1
+              ]
+            },
+            "output": 2
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                3,
+                1
+              ]
+            },
+            "output": 2
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                1,
+                3,
+                5,
+                6,
+                4
+              ]
+            },
+            "output": 1
+          },
+          {
+            "input": {
+              "nums": [
+                1
+              ]
+            },
+            "output": 0
+          },
+          {
+            "input": {
+              "nums": []
+            },
+            "output": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "integer-to-roman",
+    "approaches": [
+      {
+        "id": "greedy-symbols",
+        "name": "Greedily take the largest available symbol",
+        "time": "O(number of output symbols)",
+        "space": "O(output length)",
+        "cases": [
+          {
+            "input": {
+              "num": 1994
+            },
+            "output": "MCMXCIV"
+          },
+          {
+            "input": {
+              "num": 1994
+            },
+            "output": "MCMXCIV"
+          },
+          {
+            "input": {
+              "num": 3
+            },
+            "output": "III"
+          },
+          {
+            "input": {
+              "num": 58
+            },
+            "output": "LVIII"
+          },
+          {
+            "input": {
+              "num": 3999
+            },
+            "output": "MMMCMXCIX"
+          }
+        ]
+      },
+      {
+        "id": "place-tables",
+        "name": "Encode thousands, hundreds, tens and ones",
+        "time": "O(1) for the fixed input domain",
+        "space": "O(output length)",
+        "cases": [
+          {
+            "input": {
+              "num": 1994
+            },
+            "output": "MCMXCIV"
+          },
+          {
+            "input": {
+              "num": 1994
+            },
+            "output": "MCMXCIV"
+          },
+          {
+            "input": {
+              "num": 3
+            },
+            "output": "III"
+          },
+          {
+            "input": {
+              "num": 58
+            },
+            "output": "LVIII"
+          },
+          {
+            "input": {
+              "num": 3999
+            },
+            "output": "MMMCMXCIX"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "basic-calculator-ii",
+    "approaches": [
+      {
+        "id": "term-stack",
+        "name": "Stack of additive terms",
+        "time": "O(n)",
+        "space": "O(n)",
+        "cases": [
+          {
+            "input": {
+              "s": "3+2*2"
+            },
+            "output": 7
+          },
+          {
+            "input": {
+              "s": "3+2*2"
+            },
+            "output": 7
+          },
+          {
+            "input": {
+              "s": " 3+5 / 2 "
+            },
+            "output": 5
+          },
+          {
+            "input": {
+              "s": "0-3/2"
+            },
+            "output": -1
+          },
+          {
+            "input": {
+              "s": "100/3*3"
+            },
+            "output": 99
+          },
+          {
+            "input": {
+              "s": "14-3/2"
+            },
+            "output": 13
+          }
+        ]
+      },
+      {
+        "id": "last-term",
+        "name": "Commit the total and keep one pending term",
+        "time": "O(n)",
+        "space": "O(1) algorithm workspace; O(n) tokenized lab input",
+        "cases": [
+          {
+            "input": {
+              "s": "3+2*2"
+            },
+            "output": 7
+          },
+          {
+            "input": {
+              "s": "3+2*2"
+            },
+            "output": 7
+          },
+          {
+            "input": {
+              "s": " 3+5 / 2 "
+            },
+            "output": 5
+          },
+          {
+            "input": {
+              "s": "0-3/2"
+            },
+            "output": -1
+          },
+          {
+            "input": {
+              "s": "100/3*3"
+            },
+            "output": 99
+          },
+          {
+            "input": {
+              "s": "14-3/2"
+            },
+            "output": 13
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "best-time-to-buy-and-sell-stock-ii",
+    "approaches": [
+      {
+        "id": "positive-differences",
+        "name": "Collect every upward day-to-day change",
+        "time": "O(n)",
+        "space": "O(1)",
+        "cases": [
+          {
+            "input": {
+              "prices": [
+                7,
+                1,
+                5,
+                3,
+                6,
+                4
+              ]
+            },
+            "output": 7
+          },
+          {
+            "input": {
+              "prices": [
+                7,
+                1,
+                5,
+                3,
+                6,
+                4
+              ]
+            },
+            "output": 7
+          },
+          {
+            "input": {
+              "prices": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "output": 4
+          },
+          {
+            "input": {
+              "prices": [
+                7,
+                6,
+                4,
+                3,
+                1
+              ]
+            },
+            "output": 0
+          },
+          {
+            "input": {
+              "prices": []
+            },
+            "output": 0
+          }
+        ]
+      },
+      {
+        "id": "holding-dp",
+        "name": "Track best cash and best holding states",
+        "time": "O(n)",
+        "space": "O(1)",
+        "cases": [
+          {
+            "input": {
+              "prices": [
+                7,
+                1,
+                5,
+                3,
+                6,
+                4
+              ]
+            },
+            "output": 7
+          },
+          {
+            "input": {
+              "prices": [
+                7,
+                1,
+                5,
+                3,
+                6,
+                4
+              ]
+            },
+            "output": 7
+          },
+          {
+            "input": {
+              "prices": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "output": 4
+          },
+          {
+            "input": {
+              "prices": [
+                7,
+                6,
+                4,
+                3,
+                1
+              ]
+            },
+            "output": 0
+          },
+          {
+            "input": {
+              "prices": []
+            },
+            "output": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "insert-delete-getrandom-o1",
+    "approaches": [
+      {
+        "id": "array-map",
+        "name": "Dense array with a value-to-position map",
+        "time": "O(1) average per operation",
+        "space": "O(n)",
+        "cases": [
+          {
+            "input": {
+              "ops": [
+                [
+                  "insert",
+                  1
+                ],
+                [
+                  "insert",
+                  2
+                ],
+                [
+                  "getRandom"
+                ],
+                [
+                  "remove",
+                  1
+                ],
+                [
+                  "getRandom"
+                ]
+              ],
+              "seed": 7
+            },
+            "output": [
+              true,
+              true,
+              1,
+              true,
+              2
+            ]
+          },
+          {
+            "input": {
+              "ops": [
+                [
+                  "insert",
+                  1
+                ],
+                [
+                  "insert",
+                  2
+                ],
+                [
+                  "getRandom"
+                ],
+                [
+                  "remove",
+                  1
+                ],
+                [
+                  "getRandom"
+                ]
+              ],
+              "seed": 7
+            },
+            "output": [
+              true,
+              true,
+              1,
+              true,
+              2
+            ]
+          },
+          {
+            "input": {
+              "ops": [
+                [
+                  "insert",
+                  2
+                ],
+                [
+                  "insert",
+                  2
+                ],
+                [
+                  "remove",
+                  3
+                ],
+                [
+                  "remove",
+                  2
+                ]
+              ],
+              "seed": 0
+            },
+            "output": [
+              true,
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "input": {
+              "ops": [],
+              "seed": 1
+            },
+            "output": []
+          }
+        ]
+      },
+      {
+        "id": "set-scan",
+        "name": "Set storage with linear-time random indexing",
+        "time": "O(1) average insert/remove; O(n) getRandom",
+        "space": "O(n)",
+        "cases": [
+          {
+            "input": {
+              "ops": [
+                [
+                  "insert",
+                  1
+                ],
+                [
+                  "insert",
+                  2
+                ],
+                [
+                  "getRandom"
+                ],
+                [
+                  "remove",
+                  1
+                ],
+                [
+                  "getRandom"
+                ]
+              ],
+              "seed": 7
+            },
+            "output": [
+              true,
+              true,
+              1,
+              true,
+              2
+            ]
+          },
+          {
+            "input": {
+              "ops": [
+                [
+                  "insert",
+                  1
+                ],
+                [
+                  "insert",
+                  2
+                ],
+                [
+                  "getRandom"
+                ],
+                [
+                  "remove",
+                  1
+                ],
+                [
+                  "getRandom"
+                ]
+              ],
+              "seed": 7
+            },
+            "output": [
+              true,
+              true,
+              1,
+              true,
+              2
+            ]
+          },
+          {
+            "input": {
+              "ops": [
+                [
+                  "insert",
+                  2
+                ],
+                [
+                  "insert",
+                  2
+                ],
+                [
+                  "remove",
+                  3
+                ],
+                [
+                  "remove",
+                  2
+                ]
+              ],
+              "seed": 0
+            },
+            "output": [
+              true,
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "input": {
+              "ops": [],
+              "seed": 1
+            },
+            "output": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lfu-cache",
+    "approaches": [
+      {
+        "id": "frequency-buckets",
+        "name": "Frequency buckets with ordered key maps",
+        "time": "O(1) average per operation",
+        "space": "O(capacity)",
+        "cases": [
+          {
+            "input": {
+              "capacity": 2,
+              "ops": [
+                [
+                  "put",
+                  1,
+                  1
+                ],
+                [
+                  "put",
+                  2,
+                  2
+                ],
+                [
+                  "get",
+                  1
+                ],
+                [
+                  "put",
+                  3,
+                  3
+                ],
+                [
+                  "get",
+                  2
+                ],
+                [
+                  "get",
+                  3
+                ]
+              ]
+            },
+            "output": [
+              null,
+              null,
+              1,
+              null,
+              -1,
+              3
+            ]
+          },
+          {
+            "input": {
+              "capacity": 2,
+              "ops": [
+                [
+                  "put",
+                  1,
+                  1
+                ],
+                [
+                  "put",
+                  2,
+                  2
+                ],
+                [
+                  "get",
+                  1
+                ],
+                [
+                  "put",
+                  3,
+                  3
+                ],
+                [
+                  "get",
+                  2
+                ],
+                [
+                  "get",
+                  3
+                ]
+              ]
+            },
+            "output": [
+              null,
+              null,
+              1,
+              null,
+              -1,
+              3
+            ]
+          },
+          {
+            "input": {
+              "capacity": 2,
+              "ops": [
+                [
+                  "put",
+                  1,
+                  10
+                ],
+                [
+                  "put",
+                  2,
+                  20
+                ],
+                [
+                  "put",
+                  3,
+                  30
+                ],
+                [
+                  "get",
+                  1
+                ],
+                [
+                  "get",
+                  2
+                ],
+                [
+                  "get",
+                  3
+                ]
+              ]
+            },
+            "output": [
+              null,
+              null,
+              null,
+              -1,
+              20,
+              30
+            ]
+          },
+          {
+            "input": {
+              "capacity": 0,
+              "ops": [
+                [
+                  "put",
+                  1,
+                  1
+                ],
+                [
+                  "get",
+                  1
+                ]
+              ]
+            },
+            "output": [
+              null,
+              -1
+            ]
+          },
+          {
+            "input": {
+              "capacity": 1,
+              "ops": [
+                [
+                  "put",
+                  1,
+                  1
+                ],
+                [
+                  "put",
+                  1,
+                  2
+                ],
+                [
+                  "get",
+                  1
+                ],
+                [
+                  "put",
+                  2,
+                  4
+                ],
+                [
+                  "get",
+                  1
+                ],
+                [
+                  "get",
+                  2
+                ]
+              ]
+            },
+            "output": [
+              null,
+              null,
+              2,
+              null,
+              -1,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "scan-victim",
+        "name": "Scan frequency and timestamp metadata on eviction",
+        "time": "O(capacity) worst-case put; O(1) get",
+        "space": "O(capacity)",
+        "cases": [
+          {
+            "input": {
+              "capacity": 2,
+              "ops": [
+                [
+                  "put",
+                  1,
+                  1
+                ],
+                [
+                  "put",
+                  2,
+                  2
+                ],
+                [
+                  "get",
+                  1
+                ],
+                [
+                  "put",
+                  3,
+                  3
+                ],
+                [
+                  "get",
+                  2
+                ],
+                [
+                  "get",
+                  3
+                ]
+              ]
+            },
+            "output": [
+              null,
+              null,
+              1,
+              null,
+              -1,
+              3
+            ]
+          },
+          {
+            "input": {
+              "capacity": 2,
+              "ops": [
+                [
+                  "put",
+                  1,
+                  1
+                ],
+                [
+                  "put",
+                  2,
+                  2
+                ],
+                [
+                  "get",
+                  1
+                ],
+                [
+                  "put",
+                  3,
+                  3
+                ],
+                [
+                  "get",
+                  2
+                ],
+                [
+                  "get",
+                  3
+                ]
+              ]
+            },
+            "output": [
+              null,
+              null,
+              1,
+              null,
+              -1,
+              3
+            ]
+          },
+          {
+            "input": {
+              "capacity": 2,
+              "ops": [
+                [
+                  "put",
+                  1,
+                  10
+                ],
+                [
+                  "put",
+                  2,
+                  20
+                ],
+                [
+                  "put",
+                  3,
+                  30
+                ],
+                [
+                  "get",
+                  1
+                ],
+                [
+                  "get",
+                  2
+                ],
+                [
+                  "get",
+                  3
+                ]
+              ]
+            },
+            "output": [
+              null,
+              null,
+              null,
+              -1,
+              20,
+              30
+            ]
+          },
+          {
+            "input": {
+              "capacity": 0,
+              "ops": [
+                [
+                  "put",
+                  1,
+                  1
+                ],
+                [
+                  "get",
+                  1
+                ]
+              ]
+            },
+            "output": [
+              null,
+              -1
+            ]
+          },
+          {
+            "input": {
+              "capacity": 1,
+              "ops": [
+                [
+                  "put",
+                  1,
+                  1
+                ],
+                [
+                  "put",
+                  1,
+                  2
+                ],
+                [
+                  "get",
+                  1
+                ],
+                [
+                  "put",
+                  2,
+                  4
+                ],
+                [
+                  "get",
+                  1
+                ],
+                [
+                  "get",
+                  2
+                ]
+              ]
+            },
+            "output": [
+              null,
+              null,
+              2,
+              null,
+              -1,
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

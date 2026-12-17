@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original narrative profiles for the 20 bundled company-priority lessons. A profile is not a claim that a bespoke renderer is implemented.",
+  "profiles": {
+    "longest-common-prefix": {
+      "identity": "The alignment ruler",
+      "focus": "Words line up at their beginnings; a ruler keeps only the characters every word shares in the same position.",
+      "prediction": "Can the ruler extend through this character in every word?",
+      "actors": ["word", "character column", "shared ruler"],
+      "status": "authored-profile"
+    },
+    "decode-string": {
+      "identity": "The nested repeat boxes",
+      "focus": "Each bracket opens a repeat box whose completed contents return to the surrounding box before its repetition is applied.",
+      "prediction": "Which saved outer text and repetition count receive this completed box?",
+      "actors": ["repeat box", "saved prefix", "repetition count", "expanded text"],
+      "status": "authored-profile"
+    },
+    "subarray-sum-equals-k": {
+      "identity": "The running-total ledger",
+      "focus": "Earlier prefix totals are ledger entries; a matching difference identifies a contiguous stretch with the target sum.",
+      "prediction": "How many earlier totals differ from the current total by exactly the target?",
+      "actors": ["prefix total", "ledger count", "target difference", "subarray"],
+      "status": "authored-profile"
+    },
+    "string-compression": {
+      "identity": "The run-length press",
+      "focus": "A reading head gathers one run of repeated characters while a writing head presses its letter and optional count into the output.",
+      "prediction": "What will the writing head emit when this character run ends?",
+      "actors": ["reading head", "writing head", "character run", "count digits"],
+      "status": "authored-profile"
+    },
+    "move-zeroes": {
+      "identity": "The zero parking lane",
+      "focus": "Nonzero values advance in their original order while zero spaces gather at the back of the lane.",
+      "prediction": "Which next nonzero value belongs in the earliest open slot?",
+      "actors": ["reading cursor", "open slot", "nonzero value", "zero space"],
+      "status": "authored-profile"
+    },
+    "sort-colors": {
+      "identity": "The three paint zones",
+      "focus": "A row separates into finished color zones and an unresolved middle; each inspection moves a color toward its own zone.",
+      "prediction": "After this swap is the arriving middle value already classified?",
+      "actors": ["zero zone", "one zone", "unknown zone", "two zone"],
+      "status": "authored-profile"
+    },
+    "asteroid-collision": {
+      "identity": "The collision corridor",
+      "focus": "Signed asteroids share a corridor; only a right-moving survivor followed by a left-moving arrival can collide.",
+      "prediction": "Will these two asteroids meet and which mass survives the collision?",
+      "actors": ["right-moving asteroid", "left-moving asteroid", "collision", "survivor stack"],
+      "status": "authored-profile"
+    },
+    "merge-sorted-array": {
+      "identity": "The rear loading dock",
+      "focus": "Two sorted cargo lines load the largest remaining item into the rear free slot, preserving unread cargo at the front.",
+      "prediction": "Which cargo item belongs in the rightmost open destination slot?",
+      "actors": ["first cargo line", "second cargo line", "rear slot", "loading cursor"],
+      "status": "authored-profile"
+    },
+    "roman-to-integer": {
+      "identity": "The numeral inscription",
+      "focus": "Roman symbols contribute their value, except a smaller symbol before a larger one supplies a subtractive contribution.",
+      "prediction": "Does the next symbol make this value an addition or a subtraction?",
+      "actors": ["current symbol", "next symbol", "symbol value", "running value"],
+      "status": "authored-profile"
+    },
+    "text-justification": {
+      "identity": "The typesetting rack",
+      "focus": "Words fill a fixed-width rack before spaces are distributed across its gaps; a final line follows its own alignment rule.",
+      "prediction": "How many spaces belong in each gap and which gaps receive the extras?",
+      "actors": ["word", "line rack", "gap", "extra space"],
+      "status": "authored-profile"
+    },
+    "first-missing-positive": {
+      "identity": "The numbered parking bays",
+      "focus": "Useful positive values have a designated bay indexed one below their label; the first mismatched bay exposes the missing label.",
+      "prediction": "Which bay should receive this value and does that bay already contain its label?",
+      "actors": ["value label", "designated bay", "swap", "first mismatch"],
+      "status": "authored-profile"
+    },
+    "find-first-and-last-position-of-element-in-sorted-array": {
+      "identity": "The pair of search bookmarks",
+      "focus": "Two boundary searches place bookmarks around the full block of target values in a sorted row.",
+      "prediction": "Should this comparison move the search toward the block's first edge or its last edge?",
+      "actors": ["target block", "first bookmark", "last bookmark", "search range"],
+      "status": "authored-profile"
+    },
+    "next-permutation": {
+      "identity": "The arrangement odometer",
+      "focus": "The rightmost possible increase advances an arrangement minimally, then its suffix returns to the smallest order.",
+      "prediction": "Which successor makes the smallest increase at the pivot?",
+      "actors": ["pivot", "successor", "descending suffix", "reset suffix"],
+      "status": "authored-profile"
+    },
+    "palindrome-number": {
+      "identity": "The decimal folding mirror",
+      "focus": "Digits from opposite ends are compared directly or folded into a reversed half until the number's symmetry can be decided.",
+      "prediction": "Do the remaining front digits agree with the reflected back digits?",
+      "actors": ["front digits", "back digits", "middle digit", "reflection"],
+      "status": "authored-profile"
+    },
+    "find-peak-element": {
+      "identity": "The ridgeline ascent",
+      "focus": "A comparison with the next elevation identifies a side that must contain a local peak, narrowing the ridge under inspection.",
+      "prediction": "Which side still guarantees a peak after this slope comparison?",
+      "actors": ["middle elevation", "neighbor elevation", "slope", "search ridge"],
+      "status": "authored-profile"
+    },
+    "integer-to-roman": {
+      "identity": "The Roman token mint",
+      "focus": "The largest usable numeral tokens are issued in order, including subtractive tokens, until no value remains.",
+      "prediction": "Which largest numeral token fits the remaining value now?",
+      "actors": ["remaining value", "numeral token", "issued inscription"],
+      "status": "authored-profile"
+    },
+    "basic-calculator-ii": {
+      "identity": "The precedence counter",
+      "focus": "Multiplication and division finish the current term before addition or subtraction joins terms into the final total.",
+      "prediction": "Must this operation finish the current term or begin a new signed term?",
+      "actors": ["number", "operator", "current term", "term total"],
+      "status": "authored-profile"
+    },
+    "best-time-to-buy-and-sell-stock-ii": {
+      "identity": "The uphill profit harvest",
+      "focus": "With repeated transactions allowed, each upward price segment can contribute profit while falling segments add none.",
+      "prediction": "Does the next price movement contribute an upward gain or leave profit unchanged?",
+      "actors": ["price day", "upward segment", "transaction", "total profit"],
+      "status": "authored-profile"
+    },
+    "insert-delete-getrandom-o1": {
+      "identity": "The dense draw bag",
+      "focus": "A value-to-slot directory keeps a draw bag dense; deletion replaces a removed slot with the final value before a seeded index draw.",
+      "prediction": "Which directory entry must move when the last value fills this removed slot?",
+      "actors": ["value", "dense slot", "directory", "seeded draw"],
+      "status": "authored-profile"
+    },
+    "lfu-cache": {
+      "identity": "The frequency apartments",
+      "focus": "Cached keys climb to higher-use floors when accessed; eviction chooses the oldest resident on the lowest occupied frequency floor.",
+      "prediction": "Which resident has both the lowest use count and the oldest access within that floor?",
+      "actors": ["cached key", "frequency floor", "recency order", "evicted resident"],
+      "status": "authored-profile"
+    }
+  }
+}

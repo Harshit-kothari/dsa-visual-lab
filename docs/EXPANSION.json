@@ -4,39 +4,14 @@
   "coverage": {
     "companies": 470,
     "indexedProblems": 3396,
-    "animatedProblems": 170,
-    "pendingProblems": 3226,
+    "animatedProblems": 175,
+    "pendingProblems": 3221,
     "rows": 36347,
     "files": 2350
   },
-  "totalPlayableProblems": 170,
-  "totalAlgorithms": 581,
+  "totalPlayableProblems": 175,
+  "totalAlgorithms": 592,
   "pending": [
-    {
-      "id": "longest-valid-parentheses",
-      "title": "Longest Valid Parentheses",
-      "companyCount": 25
-    },
-    {
-      "id": "maximal-square",
-      "title": "Maximal Square",
-      "companyCount": 25
-    },
-    {
-      "id": "reverse-words-in-a-string",
-      "title": "Reverse Words in a String",
-      "companyCount": 25
-    },
-    {
-      "id": "rotate-array",
-      "title": "Rotate Array",
-      "companyCount": 25
-    },
-    {
-      "id": "maximum-profit-in-job-scheduling",
-      "title": "Maximum Profit in Job Scheduling",
-      "companyCount": 23
-    },
     {
       "id": "remove-duplicates-from-sorted-array",
       "title": "Remove Duplicates from Sorted Array",

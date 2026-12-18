@@ -110,7 +110,7 @@ export const helperDefinitions = {
     "module": "src/packs/foundations-stack-search.js",
     "source": "function frame(emit, line, message, arrays = {}, vars = {}, pointers = {}) { emit({ line, message, arrays, vars, pointers }); }"
   },
-  "src/packs/foundations-stack-search.js:minStackInput:4606": {
+  "src/packs/foundations-stack-search.js:minStackInput:4551": {
     "name": "minStackInput",
     "module": "src/packs/foundations-stack-search.js",
     "source": "function minStackInput(ops) { need(Array.isArray(ops) && ops.length <= 50, 'ops must contain at most 50 operation arrays.'); let depth = 0; for (const op of ops) { need(Array.isArray(op) && ['push', 'pop', 'top', 'getMin'].includes(op[0]), 'Use [push,value], [pop], [top], or [getMin].'); if (op[0] === 'push') { need(op.length === 2, 'push needs one value.'); num(op[1], 'push value'); depth++; } else { need(op.length === 1 && depth > 0, `${op[0]} requires a nonempty stack.`); if (op[0] === 'pop') depth--; } } return ops; }"
@@ -120,12 +120,12 @@ export const helperDefinitions = {
     "module": "src/packs/foundations-stack-search.js",
     "source": "function num(v, name, min = -1e6, max = 1e6) { need(Number.isSafeInteger(v) && v >= min && v <= max, `${name} must be an integer in [${min}, ${max}].`); return v; }"
   },
-  "src/packs/foundations-stack-search.js:rpnInput:7838": {
+  "src/packs/foundations-stack-search.js:rpnInput:7783": {
     "name": "rpnInput",
     "module": "src/packs/foundations-stack-search.js",
     "source": "function rpnInput(tokens) { need(Array.isArray(tokens) && tokens.length <= 70 && tokens.every(x => typeof x === 'string' && (/^-?\\d+$/.test(x) || ['+', '-', '*', '/'].includes(x))), 'tokens must contain at most 70 integer strings or + - * / operators.'); tokens.filter(x => /^-?\\d+$/.test(x)).forEach(x => num(Number(x), 'operand', -10000, 10000)); return tokens; }"
   },
-  "src/packs/foundations-stack-search.js:calc:8204": {
+  "src/packs/foundations-stack-search.js:calc:8149": {
     "name": "calc",
     "module": "src/packs/foundations-stack-search.js",
     "source": "function calc(a, b, op) { need(op !== '/' || b !== 0, 'Division by zero is undefined.'); const value = op === '+' ? a + b : op === '-' ? a - b : op === '*' ? a * b : Math.trunc(a / b); need(Number.isSafeInteger(value), 'An intermediate result exceeds the safe integer range.'); return value === 0 ? 0 : value; }"
@@ -135,7 +135,7 @@ export const helperDefinitions = {
     "module": "src/packs/foundations-stack-search.js",
     "source": "function list(v, name = 'nums', min = -1e6, max = 1e6, limit = 40) { need(Array.isArray(v) && v.length <= limit, `${name} must be an array with at most ${limit} items.`); v.forEach(x => num(x, name, min, max)); return [...v]; }"
   },
-  "src/packs/foundations-stack-search.js:fleetInput:15937": {
+  "src/packs/foundations-stack-search.js:fleetInput:15882": {
     "name": "fleetInput",
     "module": "src/packs/foundations-stack-search.js",
     "source": "function fleetInput(input) { const target = num(input.target, 'target', 1, 100000), positions = list(input.position, 'position', 0, target - 1), speeds = list(input.speed, 'speed', 1, 10000); need(positions.length === speeds.length, 'position and speed must have equal lengths.'); need(new Set(positions).size === positions.length, 'Car positions must be distinct.'); return { target, cars: positions.map((p, i) => [p, speeds[i]]).sort((a, b) => b[0] - a[0]) }; }"
@@ -145,22 +145,22 @@ export const helperDefinitions = {
     "module": "src/packs/foundations-stack-search.js",
     "source": "function sorted(v, name = 'nums') { const a = list(v, name); need(a.every((x, i) => !i || a[i - 1] <= x), `${name} must be sorted in ascending order.`); return a; }"
   },
-  "src/packs/foundations-stack-search.js:libraryLowerBound:1837": {
+  "src/packs/foundations-stack-search.js:libraryLowerBound:1782": {
     "name": "libraryLowerBound",
     "module": "src/packs/foundations-stack-search.js",
     "source": "function libraryLowerBound(array, value, observe = () => {}, compare = (a, b) => a - b) { let low = 0, high = array.length; while (low < high) { const middle = low + Math.floor((high - low) / 2); observe({ low, middle, high }); if (compare(array[middle], value) < 0) low = middle + 1; else high = middle; } return low; }"
   },
-  "src/packs/foundations-stack-search.js:matrixInput:23968": {
+  "src/packs/foundations-stack-search.js:matrixInput:23913": {
     "name": "matrixInput",
     "module": "src/packs/foundations-stack-search.js",
     "source": "function matrixInput(matrix, target) { need(Array.isArray(matrix) && matrix.length <= 12 && matrix.every(r => Array.isArray(r) && r.length <= 12), 'matrix must have at most 12 rows and 12 columns.'); const cols = matrix[0]?.length ?? 0; need(matrix.every(r => r.length === cols), 'matrix must be rectangular.'); const flat = matrix.flat(); flat.forEach(x => num(x, 'matrix value')); need(flat.every((x, i) => !i || x >= flat[i - 1]), 'Rows must be ascending and each row must follow the preceding row in sorted order.'); num(target, 'target'); return { flat, cols }; }"
   },
-  "src/packs/foundations-stack-search.js:kokoInput:26937": {
+  "src/packs/foundations-stack-search.js:kokoInput:26882": {
     "name": "kokoInput",
     "module": "src/packs/foundations-stack-search.js",
     "source": "function kokoInput(piles, h) { const a = list(piles, 'piles', 1, 100, 25); need(a.length > 0, 'piles must not be empty.'); num(h, 'h', a.length, 100000); return a; }"
   },
-  "src/packs/foundations-stack-search.js:eatingHours:27103": {
+  "src/packs/foundations-stack-search.js:eatingHours:27048": {
     "name": "eatingHours",
     "module": "src/packs/foundations-stack-search.js",
     "source": "function eatingHours(a, speed, emit, line) { let hours = 0; const perPile = []; for (let i = 0; i < a.length; i++) { perPile.push(Math.ceil(a[i] / speed)); hours += perPile.at(-1); frame(emit, line, `At speed ${speed}, pile ${i} needs ${perPile.at(-1)} hour(s).`, { piles: a, perPile }, { speed, hours }, { piles: { i } }); } return hours; }"
@@ -170,12 +170,12 @@ export const helperDefinitions = {
     "module": "src/packs/foundations-stack-search.js",
     "source": "function rotated(v, nonempty = false) { const a = list(v); need(!nonempty || a.length > 0, 'nums must not be empty.'); need(new Set(a).size === a.length, 'nums must contain distinct values.'); let drops = 0; for (let i = 0; i < a.length; i++) if (a[i] > a[(i + 1) % a.length]) drops++; need(drops <= 1, 'nums must be a rotation of a strictly increasing array.'); return a; }"
   },
-  "src/packs/foundations-stack-search.js:runTimeMap:34761": {
+  "src/packs/foundations-stack-search.js:runTimeMap:34706": {
     "name": "runTimeMap",
     "module": "src/packs/foundations-stack-search.js",
     "source": "function runTimeMap(ops, emit, binary) { timeInput(ops); const store = new Map(), output = []; for (const op of ops) { if (op[0] === 'set') { if (!store.has(op[1])) store.set(op[1], []); store.get(op[1]).push([op[3], op[2]]); output.push(null); frame(emit, 1, `Append a version for ${op[1]}.`, { timestamps: store.get(op[1]).map(x => x[0]), values: store.get(op[1]).map(x => x[1]), output }, { key: op[1] }); } else { const versions = store.get(op[1]) ?? [], times = versions.map(x => x[0]); let index = -1; if (binary) { let left = 0, right = versions.length - 1; while (left <= right) { const mid = Math.floor((left + right) / 2); frame(emit, 2, 'Find the latest version no later than the query.', { timestamps: times, values: versions.map(x => x[1]) }, { key: op[1], queryTime: op[2], candidate: index }, { timestamps: { left, mid, right } }); if (times[mid] <= op[2]) { index = mid; left = mid + 1; } else right = mid - 1; } } else for (let i = 0; i < versions.length; i++) { frame(emit, 2, 'Inspect the next stored timestamp.', { timestamps: times }, { key: op[1], queryTime: op[2], candidate: index }, { timestamps: { i } }); if (times[i] <= op[2]) index = i; else break; } const value = index < 0 ? '' : versions[index][1]; output.push(value); frame(emit, 3, index < 0 ? 'No eligible version exists.' : 'Return the latest eligible value.', { timestamps: times, output }, { value, index }); } } return output; }"
   },
-  "src/packs/foundations-stack-search.js:timeInput:34018": {
+  "src/packs/foundations-stack-search.js:timeInput:33963": {
     "name": "timeInput",
     "module": "src/packs/foundations-stack-search.js",
     "source": "function timeInput(ops) { need(Array.isArray(ops) && ops.length <= 50, 'ops must contain at most 50 operations.'); const last = new Map(); for (const op of ops) { need(Array.isArray(op) && ['set', 'get'].includes(op[0]), 'Use [set,key,value,timestamp] or [get,key,timestamp].'); text(op[1], 'key', 30); need(op[1].length > 0, 'Keys must not be empty.'); if (op[0] === 'set') { need(op.length === 4, 'set requires key, value and timestamp.'); text(op[2], 'value', 40); num(op[3], 'timestamp', 0, 100000); need(op[3] > (last.get(op[1]) ?? -1), 'set timestamps for each key must strictly increase.'); last.set(op[1], op[3]); } else { need(op.length === 3, 'get requires key and timestamp.'); num(op[2], 'timestamp', 0, 100000); } } return ops; }"
@@ -995,42 +995,42 @@ export const helperDefinitions = {
     "module": "src/packs/optimization-greedy.js",
     "source": "class MinHeap{constructor(compare){this.a=[];this.compare=compare;}push(v){const a=this.a;a.push(v);let i=a.length-1;while(i){const p=(i-1)>>1;if(this.compare(a[p],a[i])<=0)break;[a[p],a[i]]=[a[i],a[p]];i=p;}}pop(){const a=this.a,v=a[0],last=a.pop();if(a.length){a[0]=last;let i=0;for(;;){let j=2*i+1;if(j>=a.length)break;if(j+1<a.length&&this.compare(a[j+1],a[j])<0)j++;if(this.compare(a[i],a[j])<=0)break;[a[i],a[j]]=[a[j],a[i]];i=j;}}return v;}get top(){return this.a[0];}}"
   },
-  "src/packs/optimization-extras.js:digitSquares:7260": {
+  "src/packs/optimization-extras.js:digitSquares:7277": {
     "name": "digitSquares",
     "module": "src/packs/optimization-extras.js",
     "source": "function digitSquares(n){let sum=0;while(n){const d=n%10;sum+=d*d;n=Math.floor(n/10);}return sum;}"
   },
-  "src/packs/optimization-extras.js:decimalDigits:9004": {
+  "src/packs/optimization-extras.js:decimalDigits:9027": {
     "name": "decimalDigits",
     "module": "src/packs/optimization-extras.js",
     "source": "function decimalDigits(digits){digits=list(digits,'digits',{min:1,max:60,low:0,high:9});requireValue(digits.length===1||digits[0]!==0,'Use no leading zeroes except the single digit zero.');return digits;}"
   },
-  "src/packs/optimization-extras.js:powerInput:11004": {
+  "src/packs/optimization-extras.js:powerInput:11033": {
     "name": "powerInput",
     "module": "src/packs/optimization-extras.js",
     "source": "function powerInput(x,n){number(x,'x',-1000,1000);integer(n,'n',-2147483648,2147483647);requireValue(x!==0||n>=0,'Zero cannot be raised to a negative exponent.');return [n<0?1/x:x,Math.abs(n)];}"
   },
-  "src/packs/optimization-extras.js:decimalString:13018": {
+  "src/packs/optimization-extras.js:decimalString:13053": {
     "name": "decimalString",
     "module": "src/packs/optimization-extras.js",
     "source": "function decimalString(s,name){s=text(s,name,24);requireValue(/^\\d+$/.test(s),`${name} must contain one or more decimal digits.`);return s.replace(/^0+(?=\\d)/,'');}"
   },
-  "src/packs/optimization-extras.js:addStrings:13183": {
+  "src/packs/optimization-extras.js:addStrings:13219": {
     "name": "addStrings",
     "module": "src/packs/optimization-extras.js",
     "source": "function addStrings(a,b){let i=a.length-1,j=b.length-1,carry=0,out='';while(i>=0||j>=0||carry){const sum=(i>=0?Number(a[i--]):0)+(j>=0?Number(b[j--]):0)+carry;out=String(sum%10)+out;carry=Math.floor(sum/10);}return out||'0';}"
   },
-  "src/packs/optimization-extras.js:squareRun:16156": {
+  "src/packs/optimization-extras.js:squareRun:16199": {
     "name": "squareRun",
     "module": "src/packs/optimization-extras.js",
-    "source": "function squareRun({operations},e,method){operations=squareOps(operations);const counts=new Map(),out=[];const key=(x,y)=>`${x},${y}`,count=(x,y)=>counts.get(key(x,y))||0;for(const [op,[x,y]]of operations){if(op==='add'){counts.set(key(x,y),count(x,y)+1);out.push(null);F(e,'Store one more copy of this point.',{point:[x,y],multiplicity:count(x,y)},{operationResults:out});continue;}let total=0;for(const [point,multiplicity]of counts){const [a,b]=point.split(',').map(Number);if(method==='diagonal'){if(a===x||b===y||Math.abs(a-x)!==Math.abs(b-y))continue;total+=multiplicity*count(a,y)*count(x,b);F(e,'Use this opposite corner and multiply the available copies of both other corners.',{query:[x,y],diagonal:[a,b],total},{operationResults:out});}else{if(a!==x||b===y)continue;const side=b-y;total+=multiplicity*(count(x+side,y)*count(x+side,b)+count(x-side,y)*count(x-side,b));F(e,'Use a vertical side and test square corners on its left and right.',{query:[x,y],sameColumn:[a,b],total},{operationResults:out});}}out.push(total);}return out;}"
+    "source": "function squareRun({operations}, e, method) {\r\n  operations = squareOps(operations);\r\n  const counts = new Map(), out = [];\r\n  const key = (x,y) => `${x},${y}`, count = (x,y) => counts.get(key(x,y)) || 0;\r\n  const points = () => [...counts].map(([point, copies]) => [...point.split(',').map(Number), copies]);\r\n  function show(message, vars) {\r\n    const arrays = { operationResults: out };\r\n    e({line: 1, message, vars, arrays, story: {type:'squares',points:points(),query:vars.query || null,diagonal:vars.diagonal || null,sameColumn:vars.sameColumn || null,total:vars.total}});\r\n  }\r\n  show('Start with no stored points.', {});\r\n  for (const [op,[x,y]] of operations) {\r\n    if (op === 'add') {\r\n      counts.set(key(x,y), count(x,y)+1); out.push(null);\r\n      show('Store one more copy of this point.', {point:[x,y],multiplicity:count(x,y)}); continue;\r\n    }\r\n    let total = 0;\r\n    show('Begin a count using only points inserted so far.', {query:[x,y],total});\r\n    for (const [point,multiplicity] of counts) {\r\n      const [a,b] = point.split(',').map(Number);\r\n      if (method === 'diagonal') {\r\n        if (a === x || b === y || Math.abs(a-x) !== Math.abs(b-y)) continue;\r\n        total += multiplicity * count(a,y) * count(x,b);\r\n        show('Test this opposite corner and multiply copies of the other two corners.', {query:[x,y],diagonal:[a,b],total});\r\n      } else {\r\n        if (a !== x || b === y) continue;\r\n        const side = b-y;\r\n        total += multiplicity * (count(x+side,y)*count(x+side,b) + count(x-side,y)*count(x-side,b));\r\n        show('Use a vertical side and test square corners on its left and right.', {query:[x,y],sameColumn:[a,b],total});\r\n      }\r\n    }\r\n    out.push(total);\r\n    show('Finish the current square count.', {query:[x,y],total});\r\n  }\r\n  return out;\r\n}"
   },
-  "src/packs/optimization-extras.js:squareOps:15775": {
+  "src/packs/optimization-extras.js:squareOps:15817": {
     "name": "squareOps",
     "module": "src/packs/optimization-extras.js",
     "source": "function squareOps(operations){requireValue(Array.isArray(operations)&&operations.length<=30,'operations must contain at most 30 [action,[x,y]] entries.');return operations.map(op=>{requireValue(Array.isArray(op)&&op.length===2&&['add','count'].includes(op[0]),'Each operation is [\"add\" or \"count\", [x,y]].');return [op[0],list(op[1],'point',{min:2,max:2,low:-100,high:100})];});}"
   },
-  "src/packs/optimization-extras.js:singleInput:18794": {
+  "src/packs/optimization-extras.js:singleInput:19607": {
     "name": "singleInput",
     "module": "src/packs/optimization-extras.js",
     "source": "function singleInput(nums){nums=list(nums,'nums',{min:1,max:60,low:-2147483648,high:2147483647});const counts=new Map();for(const x of nums)counts.set(x,(counts.get(x)||0)+1);requireValue([...counts.values()].filter(n=>n===1).length===1&&[...counts.values()].every(n=>n===1||n===2),'Exactly one value must occur once; every other value must occur twice.');return nums;}"
@@ -1040,12 +1040,12 @@ export const helperDefinitions = {
     "module": "src/packs/optimization-variants4.js",
     "source": "function singleData(nums){nums=list(nums,'nums',{min:1,max:60,low:-2147483648,high:2147483647});const counts=new Map();for(const x of nums)counts.set(x,(counts.get(x)||0)+1);requireValue([...counts.values()].filter(n=>n===1).length===1&&[...counts.values()].every(n=>n===1||n===2),'Exactly one value must occur once; every other value must occur twice.');return nums;}"
   },
-  "src/packs/optimization-extras.js:uint:20489": {
+  "src/packs/optimization-extras.js:uint:21308": {
     "name": "uint",
     "module": "src/packs/optimization-extras.js",
     "source": "function uint(n){return integer(n,'n',0,4294967295);}"
   },
-  "src/packs/optimization-extras.js:bits:20543": {
+  "src/packs/optimization-extras.js:bits:21363": {
     "name": "bits",
     "module": "src/packs/optimization-extras.js",
     "source": "function bits(n){return (n>>>0).toString(2).padStart(32,'0').split('');}"
@@ -1060,7 +1060,7 @@ export const helperDefinitions = {
     "module": "src/packs/optimization-variants4.js",
     "source": "const bitArray=n=>(n>>>0).toString(2).padStart(32,'0').split('');"
   },
-  "src/packs/optimization-extras.js:missingInput:24927": {
+  "src/packs/optimization-extras.js:missingInput:25763": {
     "name": "missingInput",
     "module": "src/packs/optimization-extras.js",
     "source": "function missingInput(nums){nums=list(nums,'nums',{max:100,low:0,high:100});requireValue(nums.every(n=>n<=nums.length)&&new Set(nums).size===nums.length,'nums must contain distinct values from 0 through nums.length.');return nums;}"
@@ -1070,12 +1070,12 @@ export const helperDefinitions = {
     "module": "src/packs/optimization-variants4.js",
     "source": "function missingData(nums){nums=list(nums,'nums',{max:100,low:0,high:100});requireValue(nums.every(n=>n<=nums.length)&&new Set(nums).size===nums.length,'nums must contain distinct values from 0 through nums.length.');return nums;}"
   },
-  "src/packs/optimization-extras.js:signed:26638": {
+  "src/packs/optimization-extras.js:signed:27480": {
     "name": "signed",
     "module": "src/packs/optimization-extras.js",
     "source": "function signed(a,b){integer(a,'a',-2147483648,2147483647);integer(b,'b',-2147483648,2147483647);return [a,b];}"
   },
-  "src/packs/optimization-extras.js:signedInteger:28469": {
+  "src/packs/optimization-extras.js:signedInteger:29317": {
     "name": "signedInteger",
     "module": "src/packs/optimization-extras.js",
     "source": "function signedInteger(x){return integer(x,'x',-2147483648,2147483647);}"
@@ -1199,6 +1199,66 @@ export const helperDefinitions = {
     "name": "cacheInput",
     "module": "src/packs/company-priority.js",
     "source": "function cacheInput(input) { number(input.capacity, 'capacity', 0, 20); operationList(input.ops, { get: 1, put: 2 }); }"
+  },
+  "src/packs/company-next.js:parentheses:1561": {
+    "name": "parentheses",
+    "module": "src/packs/company-next.js",
+    "source": "function parentheses(s) { s=text(s);requireValue(/^[()]*$/.test(s),'Use only opening and closing parentheses.');return s; }"
+  },
+  "src/packs/company-next.js:text:680": {
+    "name": "text",
+    "module": "src/packs/company-next.js",
+    "source": "function text(value, name = 's', max = 100) { requireValue(typeof value === 'string' && [...value].length <= max, `${name} must contain at most ${max} characters.`); return value; }"
+  },
+  "src/packs/company-next.js:requireValue:159": {
+    "name": "requireValue",
+    "module": "src/packs/company-next.js",
+    "source": "const requireValue = (condition, message) => { if (!condition) throw new Error(message); };"
+  },
+  "src/packs/company-next.js:frame:1439": {
+    "name": "frame",
+    "module": "src/packs/company-next.js",
+    "source": "const frame = (emit, line, message, arrays, vars = {}, story) => emit({line,message,arrays,vars,...(story?{story}:{})});"
+  },
+  "src/packs/company-next.js:binaryMatrix:4991": {
+    "name": "binaryMatrix",
+    "module": "src/packs/company-next.js",
+    "source": "function binaryMatrix(matrix) {requireValue(Array.isArray(matrix)&&matrix.length<=8&&matrix.every(Array.isArray),'Use a binary matrix of at most eight rows.');const width=matrix[0]?.length||0;requireValue(width<=8&&matrix.every(row=>row.length===width),'Use a rectangular matrix of at most eight columns.');return matrix.map(row=>row.map(value=>{requireValue([0,1,'0','1'].includes(value),'Matrix cells must be zero or one.');return Number(value);}));}"
+  },
+  "src/packs/company-next.js:rotationInput:12292": {
+    "name": "rotationInput",
+    "module": "src/packs/company-next.js",
+    "source": "function rotationInput(input) {const nums=array(input.nums,'nums',24);integer(input.k,'k',0,1000);return {nums,k:nums.length?input.k%nums.length:0};}"
+  },
+  "src/packs/company-next.js:array:459": {
+    "name": "array",
+    "module": "src/packs/company-next.js",
+    "source": "function array(value, name = 'nums', max = 30) { requireValue(Array.isArray(value) && value.length <= max, `${name} must be an array of at most ${max} values.`); return value.map(x => integer(x, name, -10000, 10000)); }"
+  },
+  "src/packs/company-next.js:integer:252": {
+    "name": "integer",
+    "module": "src/packs/company-next.js",
+    "source": "function integer(value, name, low = 0, high = 10000) { requireValue(Number.isSafeInteger(value) && value >= low && value <= high, `${name} must be an integer from ${low} through ${high}.`); return value; }"
+  },
+  "src/packs/company-next.js:jobs:17107": {
+    "name": "jobs",
+    "module": "src/packs/company-next.js",
+    "source": "const jobs = P('maximum-profit-in-job-scheduling','Maximum Profit in Job Scheduling','Hard','1-D Dynamic Programming',\r\n  'Choose a collection of nonoverlapping jobs that earns the greatest total profit. A job may start exactly when an earlier job ends.',\r\n  {startTime:[1,2,3,3],endTime:[3,4,5,6],profit:[50,10,40,70]}, {startTime:'Job start times, with one entry for each job.',endTime:'Corresponding end times, each strictly later than its start.',profit:'Nonnegative profits corresponding to the same job indices.'}, 'The greatest total profit of any compatible job selection.', ['Jobs use half-open intervals: an end time equal to the next start time is compatible. Chosen witness paths shown by the lab require extra teaching storage.'], [\r\n    A('end-time-dp','End-time ordering with binary-search compatibility','O(n log n)','O(n) core DP; extra lab witness storage','A prefix either skips its final job or takes it after the best prefix ending no later than its start.',\r\n      'Sort jobs by increasing end time|Find how many earlier jobs end no later than the current start|Compare skipping with taking this job after that compatible prefix|Return the best value for the complete prefix',(input,emit)=>{\r\n        const jobs=jobsInput(input).sort((a,b)=>a.end-b.end||a.id-b.id),dp=Array(jobs.length+1).fill(0),paths=Array.from({length:jobs.length+1},()=>[]);\r\n        for(let i=1;i<=jobs.length;i++){const job=jobs[i-1];let left=0,right=i-1;while(left<right){const mid=Math.floor((left+right)/2);if(jobs[mid].end<=job.start)left=mid+1;else right=mid;}const compatible=left,take=job.profit+dp[compatible];if(take>dp[i-1]){dp[i]=take;paths[i]=[...paths[compatible],job.id];}else{dp[i]=dp[i-1];paths[i]=paths[i-1].slice();}frame(emit,2,'Compare the complete compatible take choice with the best skipped prefix.',{bestPrefix:dp},{current:i-1,compatible,take,skip:dp[i-1],best:dp[i]},{type:'job-timeline',jobs,active:job.id,chosen:paths[i],settled:i,order:'end'});}return dp.at(-1);\r\n      }),\r\n    A('start-time-memo','Memoized take-or-skip search in start order','O(n log n)','O(n) core memo and recursion; extra lab witnesses','Taking a job jumps to the first job starting at or after its end; skipping advances to the next start-ordered job.',\r\n      'Sort jobs by increasing start time|Memoize the best profit beginning at each position|Compare taking the job and jumping with skipping it|Return the cached result from position zero',(input,emit)=>{\r\n        const jobs=jobsInput(input).sort((a,b)=>a.start-b.start||a.id-b.id),memo=new Map(),paths=new Map();\r\n        function best(i){if(i===jobs.length)return 0;if(memo.has(i))return memo.get(i);let left=i+1,right=jobs.length;while(left<right){const mid=Math.floor((left+right)/2);if(jobs[mid].start<jobs[i].end)left=mid+1;else right=mid;}const next=left,take=jobs[i].profit+best(next),skip=best(i+1),value=Math.max(take,skip);memo.set(i,value);paths.set(i,take>skip?[jobs[i].id,...(paths.get(next)||[])]:[...(paths.get(i+1)||[])]);frame(emit,2,'Both suffix choices are now known, so cache this take-or-skip decision.',{knownStarts:[...memo.keys()],bestSuffix:[...memo.values()]},{current:i,next,take,skip,best:value},{type:'job-timeline',jobs,active:jobs[i].id,chosen:paths.get(i),settled:[...memo.keys()],order:'start'});return value;}\r\n        return best(0);\r\n      })\r\n  ],[{input:{startTime:[1,2,3,3],endTime:[3,4,5,6],profit:[50,10,40,70]},expected:120},{input:{startTime:[1,2,3,4,6],endTime:[3,5,10,6,9],profit:[20,20,100,70,60]},expected:150},{input:{startTime:[],endTime:[],profit:[]},expected:0},{input:{startTime:[1,1,1],endTime:[2,3,4],profit:[5,6,4]},expected:6},{input:{startTime:[1,2],endTime:[2,3],profit:[5,7]},expected:12}], [\r\n    ['Why can an end time equal the next start time?','The intervals are half-open; finishing one job at that time leaves the next job’s start available.'],\r\n    ['Why is choosing the highest-profit individual job insufficient?','Several compatible smaller jobs may earn more together than one large overlapping job.'],\r\n    ['What does a cached suffix or prefix value guarantee?','It is the best compatible total for that entire already-evaluated subproblem, so later decisions can reuse it.']\r\n  ]);"
+  },
+  "src/packs/company-next.js:P:1018": {
+    "name": "P",
+    "module": "src/packs/company-next.js",
+    "source": "function P(id, title, difficulty, category, goal, input, fields, output, notes, approaches, tests, questions) {\r\n  return {id,title,difficulty,category,summary:goal,input,sourceQuestion:`https://leetcode.com/problems/${id}/`,statement:{goal,input:Object.entries(fields).map(([name,description])=>({name,description})),output,notes},approaches,tests,questions:questions.map(([question,answer])=>({question,answer}))};\r\n}"
+  },
+  "src/packs/company-next.js:A:863": {
+    "name": "A",
+    "module": "src/packs/company-next.js",
+    "source": "function A(id, name, time, space, idea, steps, run) { return { id, name, time, space, idea, steps: steps.split('|'), sourceCode: run.toString(), run }; }"
+  },
+  "src/packs/company-next.js:jobsInput:16628": {
+    "name": "jobsInput",
+    "module": "src/packs/company-next.js",
+    "source": "function jobsInput(input) {const starts=array(input.startTime,'startTime',24),ends=array(input.endTime,'endTime',24),profits=array(input.profit,'profit',24);requireValue(starts.length===ends.length&&ends.length===profits.length,'The three job arrays must have equal lengths.');return starts.map((start,id)=>{requireValue(start>=0&&ends[id]>start&&profits[id]>=0,'Each job needs 0 <= start < end and a nonnegative profit.');return {id,start,end:ends[id],profit:profits[id]};});}"
   }
 };
 export const approachHelpers = {
@@ -1635,49 +1695,49 @@ export const approachHelpers = {
     "src/packs/foundations-stack-search.js:frame:1258"
   ],
   "488:21ff68d3": [
-    "src/packs/foundations-stack-search.js:minStackInput:4606",
+    "src/packs/foundations-stack-search.js:minStackInput:4551",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:num:159",
     "src/packs/foundations-stack-search.js:frame:1258"
   ],
   "553:95c5ed16": [
-    "src/packs/foundations-stack-search.js:minStackInput:4606",
+    "src/packs/foundations-stack-search.js:minStackInput:4551",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:num:159",
     "src/packs/foundations-stack-search.js:frame:1258"
   ],
   "521:a3cbc005": [
-    "src/packs/foundations-stack-search.js:minStackInput:4606",
+    "src/packs/foundations-stack-search.js:minStackInput:4551",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:num:159",
     "src/packs/foundations-stack-search.js:frame:1258"
   ],
   "635:4f1e03ae": [
-    "src/packs/foundations-stack-search.js:rpnInput:7838",
+    "src/packs/foundations-stack-search.js:rpnInput:7783",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:num:159",
     "src/packs/foundations-stack-search.js:frame:1258",
-    "src/packs/foundations-stack-search.js:calc:8204"
+    "src/packs/foundations-stack-search.js:calc:8149"
   ],
   "617:3fb55044": [
-    "src/packs/foundations-stack-search.js:rpnInput:7838",
+    "src/packs/foundations-stack-search.js:rpnInput:7783",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:num:159",
     "src/packs/foundations-stack-search.js:frame:1258",
-    "src/packs/foundations-stack-search.js:calc:8204"
+    "src/packs/foundations-stack-search.js:calc:8149"
   ],
   "740:2fbf0759": [
-    "src/packs/foundations-stack-search.js:rpnInput:7838",
+    "src/packs/foundations-stack-search.js:rpnInput:7783",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:num:159",
-    "src/packs/foundations-stack-search.js:calc:8204",
+    "src/packs/foundations-stack-search.js:calc:8149",
     "src/packs/foundations-stack-search.js:frame:1258"
   ],
   "1452:ad05bf54": [
-    "src/packs/foundations-stack-search.js:rpnInput:7838",
+    "src/packs/foundations-stack-search.js:rpnInput:7783",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:num:159",
-    "src/packs/foundations-stack-search.js:calc:8204"
+    "src/packs/foundations-stack-search.js:calc:8149"
   ],
   "415:30424572": [
     "src/packs/foundations-stack-search.js:num:159",
@@ -1713,14 +1773,14 @@ export const approachHelpers = {
     "src/packs/foundations-stack-search.js:frame:1258"
   ],
   "510:2fc8958e": [
-    "src/packs/foundations-stack-search.js:fleetInput:15937",
+    "src/packs/foundations-stack-search.js:fleetInput:15882",
     "src/packs/foundations-stack-search.js:num:159",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:list:324",
     "src/packs/foundations-stack-search.js:frame:1258"
   ],
   "562:e6ffc4b7": [
-    "src/packs/foundations-stack-search.js:fleetInput:15937",
+    "src/packs/foundations-stack-search.js:fleetInput:15882",
     "src/packs/foundations-stack-search.js:num:159",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:list:324",
@@ -1803,43 +1863,43 @@ export const approachHelpers = {
     "src/packs/foundations-stack-search.js:list:324",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:num:159",
-    "src/packs/foundations-stack-search.js:libraryLowerBound:1837",
+    "src/packs/foundations-stack-search.js:libraryLowerBound:1782",
     "src/packs/foundations-stack-search.js:frame:1258"
   ],
   "542:15b5c9fe": [
-    "src/packs/foundations-stack-search.js:matrixInput:23968",
+    "src/packs/foundations-stack-search.js:matrixInput:23913",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:num:159"
   ],
   "405:cb9e1b6": [
-    "src/packs/foundations-stack-search.js:matrixInput:23968",
+    "src/packs/foundations-stack-search.js:matrixInput:23913",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:num:159"
   ],
   "471:68f89dd": [
-    "src/packs/foundations-stack-search.js:matrixInput:23968",
+    "src/packs/foundations-stack-search.js:matrixInput:23913",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:num:159"
   ],
   "945:b9d4c277": [
-    "src/packs/foundations-stack-search.js:matrixInput:23968",
+    "src/packs/foundations-stack-search.js:matrixInput:23913",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:num:159"
   ],
   "462:7d90df3b": [
-    "src/packs/foundations-stack-search.js:kokoInput:26937",
+    "src/packs/foundations-stack-search.js:kokoInput:26882",
     "src/packs/foundations-stack-search.js:list:324",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:num:159",
-    "src/packs/foundations-stack-search.js:eatingHours:27103",
+    "src/packs/foundations-stack-search.js:eatingHours:27048",
     "src/packs/foundations-stack-search.js:frame:1258"
   ],
   "335:96232cef": [
-    "src/packs/foundations-stack-search.js:kokoInput:26937",
+    "src/packs/foundations-stack-search.js:kokoInput:26882",
     "src/packs/foundations-stack-search.js:list:324",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:num:159",
-    "src/packs/foundations-stack-search.js:eatingHours:27103",
+    "src/packs/foundations-stack-search.js:eatingHours:27048",
     "src/packs/foundations-stack-search.js:frame:1258"
   ],
   "440:4ddb8fb1": [
@@ -1892,23 +1952,23 @@ export const approachHelpers = {
     "src/packs/foundations-stack-search.js:frame:1258"
   ],
   "46:37d96282": [
-    "src/packs/foundations-stack-search.js:runTimeMap:34761",
-    "src/packs/foundations-stack-search.js:timeInput:34018",
+    "src/packs/foundations-stack-search.js:runTimeMap:34706",
+    "src/packs/foundations-stack-search.js:timeInput:33963",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:text:552",
     "src/packs/foundations-stack-search.js:num:159",
     "src/packs/foundations-stack-search.js:frame:1258"
   ],
   "47:c3cfbbf1": [
-    "src/packs/foundations-stack-search.js:runTimeMap:34761",
-    "src/packs/foundations-stack-search.js:timeInput:34018",
+    "src/packs/foundations-stack-search.js:runTimeMap:34706",
+    "src/packs/foundations-stack-search.js:timeInput:33963",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:text:552",
     "src/packs/foundations-stack-search.js:num:159",
     "src/packs/foundations-stack-search.js:frame:1258"
   ],
   "2147:35fca600": [
-    "src/packs/foundations-stack-search.js:timeInput:34018",
+    "src/packs/foundations-stack-search.js:timeInput:33963",
     "src/packs/foundations-stack-search.js:need:93",
     "src/packs/foundations-stack-search.js:text:552",
     "src/packs/foundations-stack-search.js:num:159"
@@ -4145,7 +4205,7 @@ export const approachHelpers = {
     "src/packs/optimization-utils.js:integer:319",
     "src/packs/optimization-utils.js:frame:1677"
   ],
-  "1033:6a164cb": [
+  "1833:c719bec4": [
     "src/packs/optimization-utils.js:list:497",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:number:102",
@@ -4213,7 +4273,7 @@ export const approachHelpers = {
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:frame:1677"
   ],
-  "628:b6e4f722": [
+  "1368:56e639a": [
     "src/packs/optimization-variants3.js:starInput:1137",
     "src/packs/optimization-utils.js:text:926",
     "src/packs/optimization-utils.js:requireValue:7",
@@ -4469,14 +4529,14 @@ export const approachHelpers = {
     "src/packs/optimization-utils.js:integer:319",
     "src/packs/optimization-utils.js:number:102",
     "src/packs/optimization-utils.js:requireValue:7",
-    "src/packs/optimization-extras.js:digitSquares:7260",
+    "src/packs/optimization-extras.js:digitSquares:7277",
     "src/packs/optimization-utils.js:frame:1677"
   ],
   "218:a85a98b6": [
     "src/packs/optimization-utils.js:integer:319",
     "src/packs/optimization-utils.js:number:102",
     "src/packs/optimization-utils.js:requireValue:7",
-    "src/packs/optimization-extras.js:digitSquares:7260",
+    "src/packs/optimization-extras.js:digitSquares:7277",
     "src/packs/optimization-utils.js:frame:1677"
   ],
   "474:83b3159e": [
@@ -4486,14 +4546,14 @@ export const approachHelpers = {
     "src/packs/optimization-utils.js:frame:1677"
   ],
   "361:ef5d84b": [
-    "src/packs/optimization-extras.js:decimalDigits:9004",
+    "src/packs/optimization-extras.js:decimalDigits:9027",
     "src/packs/optimization-utils.js:list:497",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:number:102",
     "src/packs/optimization-utils.js:frame:1677"
   ],
   "290:99d068": [
-    "src/packs/optimization-extras.js:decimalDigits:9004",
+    "src/packs/optimization-extras.js:decimalDigits:9027",
     "src/packs/optimization-utils.js:list:497",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:number:102",
@@ -4506,14 +4566,14 @@ export const approachHelpers = {
     "src/packs/optimization-utils.js:frame:1677"
   ],
   "343:bc16f40e": [
-    "src/packs/optimization-extras.js:powerInput:11004",
+    "src/packs/optimization-extras.js:powerInput:11033",
     "src/packs/optimization-utils.js:number:102",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:integer:319",
     "src/packs/optimization-utils.js:frame:1677"
   ],
   "369:40b785a1": [
-    "src/packs/optimization-extras.js:powerInput:11004",
+    "src/packs/optimization-extras.js:powerInput:11033",
     "src/packs/optimization-utils.js:number:102",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:integer:319",
@@ -4526,43 +4586,41 @@ export const approachHelpers = {
     "src/packs/optimization-utils.js:frame:1677"
   ],
   "507:32a1f123": [
-    "src/packs/optimization-extras.js:decimalString:13018",
+    "src/packs/optimization-extras.js:decimalString:13053",
     "src/packs/optimization-utils.js:text:926",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:frame:1677"
   ],
   "633:286a5528": [
-    "src/packs/optimization-extras.js:decimalString:13018",
+    "src/packs/optimization-extras.js:decimalString:13053",
     "src/packs/optimization-utils.js:text:926",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:frame:1677",
-    "src/packs/optimization-extras.js:addStrings:13183"
+    "src/packs/optimization-extras.js:addStrings:13219"
   ],
   "40:21105577": [
-    "src/packs/optimization-extras.js:squareRun:16156",
-    "src/packs/optimization-extras.js:squareOps:15775",
+    "src/packs/optimization-extras.js:squareRun:16199",
+    "src/packs/optimization-extras.js:squareOps:15817",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:list:497",
-    "src/packs/optimization-utils.js:number:102",
-    "src/packs/optimization-utils.js:frame:1677"
+    "src/packs/optimization-utils.js:number:102"
   ],
   "36:45ed7433": [
-    "src/packs/optimization-extras.js:squareRun:16156",
-    "src/packs/optimization-extras.js:squareOps:15775",
+    "src/packs/optimization-extras.js:squareRun:16199",
+    "src/packs/optimization-extras.js:squareOps:15817",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:list:497",
-    "src/packs/optimization-utils.js:number:102",
-    "src/packs/optimization-utils.js:frame:1677"
+    "src/packs/optimization-utils.js:number:102"
   ],
   "194:29e5a32": [
-    "src/packs/optimization-extras.js:singleInput:18794",
+    "src/packs/optimization-extras.js:singleInput:19607",
     "src/packs/optimization-utils.js:list:497",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:number:102",
     "src/packs/optimization-utils.js:frame:1677"
   ],
   "249:1eb969f": [
-    "src/packs/optimization-extras.js:singleInput:18794",
+    "src/packs/optimization-extras.js:singleInput:19607",
     "src/packs/optimization-utils.js:list:497",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:number:102",
@@ -4590,20 +4648,20 @@ export const approachHelpers = {
     "src/packs/optimization-utils.js:frame:1677"
   ],
   "197:9b5c9160": [
-    "src/packs/optimization-extras.js:uint:20489",
+    "src/packs/optimization-extras.js:uint:21308",
     "src/packs/optimization-utils.js:integer:319",
     "src/packs/optimization-utils.js:number:102",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:frame:1677",
-    "src/packs/optimization-extras.js:bits:20543"
+    "src/packs/optimization-extras.js:bits:21363"
   ],
   "192:c487fdcc": [
-    "src/packs/optimization-extras.js:uint:20489",
+    "src/packs/optimization-extras.js:uint:21308",
     "src/packs/optimization-utils.js:integer:319",
     "src/packs/optimization-utils.js:number:102",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:frame:1677",
-    "src/packs/optimization-extras.js:bits:20543"
+    "src/packs/optimization-extras.js:bits:21363"
   ],
   "246:dae8a969": [
     "src/packs/optimization-variants4.js:unsigned:264",
@@ -4651,19 +4709,19 @@ export const approachHelpers = {
     "src/packs/optimization-utils.js:frame:1677"
   ],
   "280:20b48c69": [
-    "src/packs/optimization-extras.js:uint:20489",
+    "src/packs/optimization-extras.js:uint:21308",
     "src/packs/optimization-utils.js:integer:319",
     "src/packs/optimization-utils.js:number:102",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:frame:1677",
-    "src/packs/optimization-extras.js:bits:20543"
+    "src/packs/optimization-extras.js:bits:21363"
   ],
   "225:e6493888": [
-    "src/packs/optimization-extras.js:uint:20489",
+    "src/packs/optimization-extras.js:uint:21308",
     "src/packs/optimization-utils.js:integer:319",
     "src/packs/optimization-utils.js:number:102",
     "src/packs/optimization-utils.js:requireValue:7",
-    "src/packs/optimization-extras.js:bits:20543",
+    "src/packs/optimization-extras.js:bits:21363",
     "src/packs/optimization-utils.js:frame:1677"
   ],
   "384:b2123f02": [
@@ -4675,14 +4733,14 @@ export const approachHelpers = {
     "src/packs/optimization-variants4.js:bitArray:198"
   ],
   "216:5f233c29": [
-    "src/packs/optimization-extras.js:missingInput:24927",
+    "src/packs/optimization-extras.js:missingInput:25763",
     "src/packs/optimization-utils.js:list:497",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:number:102",
     "src/packs/optimization-utils.js:frame:1677"
   ],
   "225:36305f97": [
-    "src/packs/optimization-extras.js:missingInput:24927",
+    "src/packs/optimization-extras.js:missingInput:25763",
     "src/packs/optimization-utils.js:list:497",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:number:102",
@@ -4703,20 +4761,20 @@ export const approachHelpers = {
     "src/packs/optimization-utils.js:frame:1677"
   ],
   "242:93eba68b": [
-    "src/packs/optimization-extras.js:signed:26638",
+    "src/packs/optimization-extras.js:signed:27480",
     "src/packs/optimization-utils.js:integer:319",
     "src/packs/optimization-utils.js:number:102",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:frame:1677",
-    "src/packs/optimization-extras.js:bits:20543"
+    "src/packs/optimization-extras.js:bits:21363"
   ],
   "334:34175738": [
-    "src/packs/optimization-extras.js:signed:26638",
+    "src/packs/optimization-extras.js:signed:27480",
     "src/packs/optimization-utils.js:integer:319",
     "src/packs/optimization-utils.js:number:102",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:frame:1677",
-    "src/packs/optimization-extras.js:bits:20543"
+    "src/packs/optimization-extras.js:bits:21363"
   ],
   "456:e1435365": [
     "src/packs/optimization-utils.js:integer:319",
@@ -4726,14 +4784,14 @@ export const approachHelpers = {
     "src/packs/optimization-variants4.js:bitArray:198"
   ],
   "335:8b4d2c3a": [
-    "src/packs/optimization-extras.js:signedInteger:28469",
+    "src/packs/optimization-extras.js:signedInteger:29317",
     "src/packs/optimization-utils.js:integer:319",
     "src/packs/optimization-utils.js:number:102",
     "src/packs/optimization-utils.js:requireValue:7",
     "src/packs/optimization-utils.js:frame:1677"
   ],
   "344:8bc220a9": [
-    "src/packs/optimization-extras.js:signedInteger:28469",
+    "src/packs/optimization-extras.js:signedInteger:29317",
     "src/packs/optimization-utils.js:integer:319",
     "src/packs/optimization-utils.js:number:102",
     "src/packs/optimization-utils.js:requireValue:7",
@@ -5002,12 +5060,83 @@ export const approachHelpers = {
     "src/packs/company-priority.js:operation:50607",
     "src/packs/company-priority.js:frame:1236"
   ],
-  "1162:34542f13": [
+  "1207:4c9faa70": [
     "src/packs/company-priority.js:cacheInput:61579",
     "src/packs/company-priority.js:number:231",
     "src/packs/company-priority.js:requireValue:143",
     "src/packs/company-priority.js:operationList:56709",
     "src/packs/company-priority.js:operation:50607",
     "src/packs/company-priority.js:frame:1236"
+  ],
+  "864:1e483d73": [
+    "src/packs/company-next.js:parentheses:1561",
+    "src/packs/company-next.js:text:680",
+    "src/packs/company-next.js:requireValue:159",
+    "src/packs/company-next.js:frame:1439"
+  ],
+  "604:471db451": [
+    "src/packs/company-next.js:parentheses:1561",
+    "src/packs/company-next.js:text:680",
+    "src/packs/company-next.js:requireValue:159",
+    "src/packs/company-next.js:frame:1439"
+  ],
+  "792:af575771": [
+    "src/packs/company-next.js:binaryMatrix:4991",
+    "src/packs/company-next.js:requireValue:159"
+  ],
+  "772:d17ac0a4": [
+    "src/packs/company-next.js:binaryMatrix:4991",
+    "src/packs/company-next.js:requireValue:159"
+  ],
+  "338:3a8e0be4": [
+    "src/packs/company-next.js:text:680",
+    "src/packs/company-next.js:requireValue:159",
+    "src/packs/company-next.js:frame:1439"
+  ],
+  "835:83e02afc": [
+    "src/packs/company-next.js:text:680",
+    "src/packs/company-next.js:requireValue:159",
+    "src/packs/company-next.js:frame:1439"
+  ],
+  "557:911a06ed": [
+    "src/packs/company-next.js:rotationInput:12292",
+    "src/packs/company-next.js:array:459",
+    "src/packs/company-next.js:requireValue:159",
+    "src/packs/company-next.js:integer:252",
+    "src/packs/company-next.js:frame:1439"
+  ],
+  "700:eba5f8ec": [
+    "src/packs/company-next.js:rotationInput:12292",
+    "src/packs/company-next.js:array:459",
+    "src/packs/company-next.js:requireValue:159",
+    "src/packs/company-next.js:integer:252",
+    "src/packs/company-next.js:frame:1439"
+  ],
+  "444:655580e6": [
+    "src/packs/company-next.js:rotationInput:12292",
+    "src/packs/company-next.js:array:459",
+    "src/packs/company-next.js:requireValue:159",
+    "src/packs/company-next.js:integer:252",
+    "src/packs/company-next.js:frame:1439"
+  ],
+  "797:257797f2": [
+    "src/packs/company-next.js:jobs:17107",
+    "src/packs/company-next.js:P:1018",
+    "src/packs/company-next.js:A:863",
+    "src/packs/company-next.js:jobsInput:16628",
+    "src/packs/company-next.js:array:459",
+    "src/packs/company-next.js:requireValue:159",
+    "src/packs/company-next.js:integer:252",
+    "src/packs/company-next.js:frame:1439"
+  ],
+  "889:ce793689": [
+    "src/packs/company-next.js:jobs:17107",
+    "src/packs/company-next.js:P:1018",
+    "src/packs/company-next.js:A:863",
+    "src/packs/company-next.js:jobsInput:16628",
+    "src/packs/company-next.js:array:459",
+    "src/packs/company-next.js:requireValue:159",
+    "src/packs/company-next.js:integer:252",
+    "src/packs/company-next.js:frame:1439"
   ]
 };

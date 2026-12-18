@@ -12,11 +12,83 @@ export function extendOptimization3(packs){const put=(...a)=>add(packs,...a);
 
  for(const id of ['jump-game','jump-game-ii'])for(const memoized of [false,true])put(id,memoized?'Dynamic Programming (Top-Down)':'Recursion',memoized?'O(n²)':'O(nⁿ)','O(n)',id==='jump-game'?'Explore jump destinations and cache whether the end is reachable.':'Explore jump destinations and cache the minimum remaining jump count.','the final index needs zero more jumps|try every legal positive-length next jump|combine reachable destinations or minimum distance',({nums},e)=>{nums=list(nums,'nums',{min:1,max:memoized?60:20,low:0,high:100});const memo={},tick=budget(),minimum=id==='jump-game-ii',unreachable=nums.length+1;function go(i){if(!memoized)tick();if(i===nums.length-1)return minimum?0:true;if(memoized&&memo[i]!==undefined)return memo[i];let answer=minimum?unreachable:false;for(let j=i+1;j<=Math.min(nums.length-1,i+nums[i]);j++){const child=go(j);if(minimum)answer=Math.min(answer,1+child);else answer||=child;if(!minimum&&answer)break;}if(memoized)memo[i]=answer;F(e,'Resolve the legal next landing positions.',{index:i,result:minimum&&answer>=unreachable?-1:answer},{nums});return answer;}const result=go(0);return minimum&&result>=unreachable?-1:result;});
  put('gas-station','Two Pointers','O(n)','O(1)','Grow a circular feasible window from opposite sides until it spans the full route.','begin with the final station as a one-station window|nonnegative fuel extends the right edge; negative fuel extends left|when the edges meet, accept if total fuel is nonnegative',({gas,cost},e)=>{gas=list(gas,'gas',{min:1,low:0});cost=list(cost,'cost',{min:1,low:0});requireValue(gas.length===cost.length,'gas and cost must have the same length.');let start=gas.length-1,end=0,fuel=gas[start]-cost[start];while(start>end){if(fuel>=0){fuel+=gas[end]-cost[end];end++;}else{start--;fuel+=gas[start]-cost[start];}F(e,'Expand the circular window from the side determined by its fuel balance.',{start,end,fuel},{gas,cost});}return fuel>=0?start:-1;});
- for(const heapMode of [false,true])put('hand-of-straights',heapMode?'Heap':'Hash Map',heapMode?'O(n log n)':'O(n² + n·groupSize)','O(n)',heapMode?'Keep the smallest available card at the heap root.':'Find the beginning of each still-unconsumed consecutive chain using hash counts.','count all cards and require divisible group size|choose the smallest required group start|consume a complete consecutive group or fail',({hand,groupSize},e)=>{hand=list(hand,'hand',{max:60});integer(groupSize,'groupSize',1,60);if(hand.length%groupSize)return false;const counts=new Map();for(const x of hand)counts.set(x,(counts.get(x)||0)+1);const consume=start=>{for(let x=start;x<start+groupSize;x++){if(!(counts.get(x)>0))return false;counts.set(x,counts.get(x)-1);}F(e,'Consume one copy of every required group value.',{start,counts:Object.fromEntries(counts)},{hand});return true;};if(heapMode){const heap=new Heap();for(const x of counts.keys())heap.push(x);while(heap.top!==undefined){const start=heap.top;for(let x=start;x<start+groupSize;x++){if(!(counts.get(x)>0))return false;counts.set(x,counts.get(x)-1);if(counts.get(x)===0){if(heap.top!==x)return false;heap.pop();}}F(e,'Consume the next heap-root group and remove exhausted values.',{start},{remainingHeap:heap.a});}return true;}for(const x of hand){let start=x;while((counts.get(start-1)||0)>0)start--;for(;start<=x;start++)while((counts.get(start)||0)>0)if(!consume(start))return false;}return true;});
+ for(const heapMode of [false,true])put('hand-of-straights',heapMode?'Heap':'Hash Map',heapMode?'O(n log n)':'O(n² + n·groupSize)','O(n)',heapMode?'Keep the smallest available card at the heap root.':'Find the beginning of each still-unconsumed consecutive chain using hash counts.','count all cards and require divisible group size|choose the smallest required group start|consume a complete consecutive group or fail',({hand,groupSize},e)=>{
+   hand=list(hand,'hand',{max:60});
+   integer(groupSize,'groupSize',1,60);
+   if(hand.length%groupSize){
+     F(e,'The card count leaves an incomplete group.',{cards:hand.length,groupSize,remainder:hand.length%groupSize},{hand},undefined,0);
+     return false;
+   }
+   const counts=new Map();
+   for(const x of hand) counts.set(x,(counts.get(x)||0)+1);
+   const show=(message,start,x,line=2)=>F(e,message,{start,card:x,counts:Object.fromEntries(counts)},{hand},undefined,line);
+   const consume=(start,heap)=>{
+     show('Build a group starting with '+start+'. It needs every card through '+(start+groupSize-1)+'.',start,start,1);
+     for(let x=start;x<start+groupSize;x++){
+       if(!(counts.get(x)>0)){
+         show('No '+x+' remains for the group starting at '+start+'. A gap breaks the run.',start,x);
+         return false;
+       }
+       counts.set(x,counts.get(x)-1);
+       if(heap && counts.get(x)===0){
+         if(heap.top!==x){
+           show('The '+x+' cards have run out while '+heap.top+' still needs another run through '+x+'.',start,x);
+           return false;
+         }
+         heap.pop();
+       }
+     }
+     if(heap) F(e,'Consume the next heap-root group and remove exhausted values.',{start,counts:Object.fromEntries(counts)},{remainingHeap:heap.a},undefined,2);
+     else show('Consume one copy of every required group value.',start,start+groupSize-1);
+     return true;
+   };
+   if(heapMode){
+     const heap=new Heap();
+     for(const x of counts.keys()) heap.push(x);
+     while(heap.top!==undefined) if(!consume(heap.top,heap)) return false;
+     return true;
+   }
+   for(const x of hand){
+     let start=x;
+     while((counts.get(start-1)||0)>0) start--;
+     for(;start<=x;start++) while((counts.get(start)||0)>0) if(!consume(start)) return false;
+   }
+   return true;
+ });
  put('merge-triplets-to-form-target-triplet','Greedy','O(n)','O(n)','First retain every nonovershooting triplet, then search for a witness for each target coordinate.','filter triplets whose every coordinate <= target|for each coordinate, find a retained triplet reaching its target|require witnesses for all three coordinates',({triplets,target},e)=>{target=list(target,'target',{min:3,max:3,low:1,high:100});requireValue(Array.isArray(triplets)&&triplets.length<=40,'triplets may contain at most 40 rows.');triplets=triplets.map(t=>list(t,'triplet',{min:3,max:3,low:1,high:100}));const good=triplets.filter(t=>t.every((x,i)=>x<=target[i]));for(let c=0;c<3;c++){const found=good.some(t=>t[c]===target[c]);F(e,'Search the compatible candidates for this coordinate’s witness.',{coordinate:c,targetValue:target[c],found},{compatibleTriplets:good,target});if(!found)return false;}return true;});
  for(const memoized of [false,true])put('valid-parenthesis-string',memoized?'Dynamic Programming (Top-Down)':'Recursion',memoized?'O(n²)':'O(3ⁿ)','O(n²) with cache; O(n) without','Try the legal open-count changes of each token and reject negative prefixes.','a negative balance is invalid|star may add one, subtract one, or leave balance unchanged|at the end, require balance zero',({s},e)=>{s=starInput(s,memoized?70:18);const memo={},tick=budget();function go(i,b){if(!memoized)tick();if(b<0||b>s.length-i)return false;if(i===s.length)return b===0;const key=`${i},${b}`;if(memoized&&memo[key]!==undefined)return memo[key];const choices=s[i]==='('? [1]:s[i]===')'?[-1]:[0,1,-1];const possible=choices.some(change=>go(i+1,b+change));if(memoized)memo[key]=possible;F(e,'Test legal meanings for the current parenthesis token.',{index:i,openBalance:b,possible},{tokens:[...s]});return possible;}return go(0,0);});
  put('valid-parenthesis-string','Dynamic Programming (Bottom-Up)','O(n²)','O(n²)','Retain every prefix and its attainable nonnegative open balances.','dp[0][0]=true|advance balances using each token’s allowed changes|accept dp[length][0]',({s},e)=>{s=starInput(s,35);const n=s.length,dp=Array.from({length:n+1},()=>Array(n+1).fill(false));dp[0][0]=true;for(let i=0;i<n;i++){for(let b=0;b<=n;b++)if(dp[i][b]){if(s[i]!==')'&&b<n)dp[i+1][b+1]=true;if(s[i]!=='('&&b>0)dp[i+1][b-1]=true;if(s[i]==='*')dp[i+1][b]=true;}F(e,'Store all legal balances for this complete prefix.',{prefix:i+1},{tokens:[...s]},dp);}return dp[n][0];});
- put('valid-parenthesis-string','Stack','O(n)','O(n)','First match closing parentheses; then use later stars to close leftover openings.','push positions of openings and stars|a closing token consumes an opening, else a star|match leftover openings only to stars occurring after them',({s},e)=>{s=starInput(s);const opens=[],stars=[];for(let i=0;i<s.length;i++){if(s[i]==='(')opens.push(i);else if(s[i]==='*')stars.push(i);else if(opens.length)opens.pop();else if(stars.length)stars.pop();else return false;F(e,'Match a closing token or remember a flexible/opening position.',{index:i},{tokens:[...s],unmatchedOpeningIndices:opens,starIndices:stars});}while(opens.length&&stars.length){const opening=opens.pop(),star=stars.pop();F(e,'A later star may act as the closing token for this opening.',{opening,star},{remainingOpenings:opens,remainingStars:stars});if(opening>star)return false;}return opens.length===0;});
+ put('valid-parenthesis-string','Stack','O(n)','O(n)','First match closing parentheses; then use later stars to close leftover openings.','push positions of openings and stars|a closing token consumes an opening, else a star|match leftover openings only to stars occurring after them',({s},e)=>{
+   s=starInput(s);
+   const opens=[],stars=[];
+   for(let i=0;i<s.length;i++){
+     const record=(message,line)=>F(e,message,{index:i},{tokens:[...s],unmatchedOpeningIndices:opens,starIndices:stars},undefined,line);
+     if(s[i]==='('){
+       opens.push(i);
+       record('Save this opening position until a closing token arrives.',0);
+     }else if(s[i]==='*'){
+       stars.push(i);
+       record('Keep this star available for either role.',0);
+     }else if(opens.length){
+       opens.pop();
+       record('Match the closing token with a previous opening.',1);
+     }else if(stars.length){
+       stars.pop();
+       record('Use an earlier star as the missing opening.',1);
+     }else{
+       record('There is no opening or star to the left of this closing token. A later star cannot fix this prefix.',1);
+       return false;
+     }
+   }
+   while(opens.length&&stars.length){
+     const opening=opens.pop(),star=stars.pop();
+     F(e,opening>star?'This star comes too early to close the opening.':'Use a later star to close this opening.',
+       {opening,star},{remainingOpenings:opens,remainingStars:stars},undefined,2);
+     if(opening>star)return false;
+   }
+   if(opens.length) F(e,'An opening remains with no later star to close it.',{index:opens.at(-1)},{tokens:[...s],unmatchedOpeningIndices:opens},undefined,2);
+   return opens.length===0;
+ });
 
  put('insert-interval','Binary Search','O(log n + n output)','O(n) output','Locate the overlapping slice by searching ordered ends and starts.','binary-search first original end >= new.start|binary-search first original start > new.end|replace that slice with one expanded interval',(input,e)=>{const [a,b]=insertion(input);let l=0,r=a.length;while(l<r){const m=(l+r)>>1;F(e,'Find the earliest interval that can overlap the insertion.',{left:l,right:r,mid:m},{intervals:a});if(a[m][1]<b[0])l=m+1;else r=m;}const first=l;l=0;r=a.length;while(l<r){const m=(l+r)>>1;if(a[m][0]<=b[1])l=m+1;else r=m;F(e,'Find the first interval strictly after the insertion.',{left:l,right:r,mid:m},{intervals:a});}const after=l,merged=first<after?[Math.min(b[0],a[first][0]),Math.max(b[1],a[after-1][1])]:b;return [...a.slice(0,first),merged,...a.slice(after)];});
  put('insert-interval','Greedy','O(n)','O(n) output','Carry one pending interval through a single scan, inserting it when its right place is known.','if current lies before pending, output current|if pending lies before current, output pending and replace it with current|otherwise merge current into pending',(input,e)=>{const [a,initial]=insertion(input),out=[];let pending=initial;for(const current of a){if(current[1]<pending[0])out.push(current);else if(pending[1]<current[0]){out.push(pending);pending=current;}else pending=[Math.min(pending[0],current[0]),Math.max(pending[1],current[1])];F(e,'Maintain the one pending interval that may still merge with later coverage.',{current,pending},{output:out});}out.push(pending);return out;});

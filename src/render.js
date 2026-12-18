@@ -192,6 +192,7 @@ export function renderFrame(container, variables, frame, input, context = {}) {
   const style = typeof getComputedStyle === 'function' ? getComputedStyle(container) : {};
   const width = Math.max(240, (container.clientWidth || 500) - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0));
   const storyRendered = context.storyMode !== false && renderStoryScene(container, frame, input, { ...context, width });
+  if (storyRendered) container.dataset.kind = 'story';
   hasVisual = storyRendered;
   if (!storyRendered) {
   if (Array.isArray(frame.tree)) {
@@ -247,7 +248,7 @@ export function renderFrame(container, variables, frame, input, context = {}) {
       chip.append(element('span', '', name), element('strong', '', pretty(value, 80))); tray.append(chip);
     }
   }
-  if (tray.children.length) container.append(tray);
+  if (tray.children.length && !storyRendered) container.append(tray);
   for (const [label, value] of Object.entries(frame.vars || {}).filter(([key]) => key !== 'input').slice(0, 16)) {
     const cell = element('div', 'variable'); cell.append(element('span', '', label), element('code', '', pretty(value, 1000))); variables.append(cell);
   }

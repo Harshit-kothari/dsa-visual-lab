@@ -56,6 +56,21 @@ function bounds(node) {
   return { left, top, width: box.width, height: box.height };
 }
 
+/** Convert a screen-space displacement, not a position, to SVG user units. */
+function svgDisplacement(node, x, y) {
+  if (node.namespaceURI !== svgNamespace || typeof node.getScreenCTM !== 'function') return { x, y };
+  try {
+    const matrix = node.getScreenCTM();
+    if (!matrix) return { x, y };
+    const { a, b, c, d } = matrix, determinant = a * d - b * c;
+    if (![a, b, c, d, determinant].every(Number.isFinite) || Math.abs(determinant) < 1e-12) return { x: 0, y: 0 };
+    // The inverse linear matrix handles viewBox scale, rotation and skew.
+    // e/f are deliberately absent: translating a vector would move it twice.
+    const local = { x: (d * x - c * y) / determinant, y: (a * y - b * x) / determinant };
+    return Number.isFinite(local.x) && Number.isFinite(local.y) ? local : { x: 0, y: 0 };
+  } catch { return { x, y }; }
+}
+
 /** Capture visible positions before changing the DOM. Duplicate keys are ignored. */
 export function captureMotion(root, options = {}) {
   const result = new Map();
@@ -190,24 +205,29 @@ export function playMotion(root, before, options = {}) {
     }
     matched++;
     let geometry = false;
-    if (current.tag === old.tag && ['node', 'edge'].includes(current.role)) {
+    if (current.node.namespaceURI === svgNamespace && current.tag === old.tag) {
       const changed = Object.keys(current.attributes).some(name => old.attributes[name] !== undefined && old.attributes[name] !== current.attributes[name]);
       if (changed) { add(tweenAttributes(current.node, old.attributes, current.attributes, { ...options, duration, role: current.role, reducedMotion })); geometry = true; }
     }
     const delta = deltas.get(key) || { x: 0, y: 0 };
     const parentDelta = current.parentKey ? deltas.get(current.parentKey) : null;
-    const dx = delta.x - (parentDelta?.x || 0), dy = delta.y - (parentDelta?.y || 0);
+    // Remove the ancestor's screen movement before converting the child's
+    // remaining displacement; nested SVG groups may have their own scale.
+    const screenX = delta.x - (parentDelta?.x || 0), screenY = delta.y - (parentDelta?.y || 0);
+    const moving = Math.abs(screenX) > 0.25 || Math.abs(screenY) > 0.25;
+    const displacement = !geometry && moving ? svgDisplacement(current.node, screenX, screenY) : { x: screenX, y: screenY };
+    const dx = displacement.x, dy = displacement.y;
     const changedValue = old.value !== current.value;
     // An absolute window highlight must expand as its endpoints move. Scaling
     // would distort its border/corners, so interpolate its actual box dimensions.
-    if (current.role === 'window' && (Math.abs(old.rect.width - current.rect.width) > 0.25 || Math.abs(old.rect.height - current.rect.height) > 0.25)) {
+    if (current.role === 'window' && current.node.namespaceURI !== svgNamespace && (Math.abs(old.rect.width - current.rect.width) > 0.25 || Math.abs(old.rect.height - current.rect.height) > 0.25)) {
       add(webAnimation(current.node, [
         { transform: `translate(${dx}px, ${dy}px)`, width: `${old.rect.width}px`, height: `${old.rect.height}px` },
         { transform: 'none', width: `${current.rect.width}px`, height: `${current.rect.height}px` }
       ], { duration, easing }));
       continue;
     }
-    if (!geometry && (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25)) {
+    if (!geometry && moving && (Math.abs(dx) > 1e-9 || Math.abs(dy) > 1e-9)) {
       add(webAnimation(current.node, [
         { transform: `translate(${dx}px, ${dy}px)`, opacity: changedValue ? 0.65 : 1 },
         { transform: 'none', opacity: 1 }

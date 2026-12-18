@@ -3,14 +3,14 @@ from copy import deepcopy
 from functools import lru_cache
 import importlib
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 
 @lru_cache(maxsize=1)
 def registry():
     """Load the reviewed Python functions, with a stable problem/approach key."""
     result = {}
-    for name in ("foundations", "structures", "optimization", "company"):
+    for name in ("foundations", "structures", "optimization", "company", "company_next"):
         module = importlib.import_module(f".{name}", __name__)
         for problem, approaches in module.SOLUTIONS.items():
             if problem in result:

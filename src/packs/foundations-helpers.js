@@ -13,11 +13,9 @@ export function counts(values) { const m = new Map(); for (const x of values) m.
 export function plain(m) { return Object.fromEntries(m); }
 export function frame(emit, line, message, arrays = {}, vars = {}, pointers = {}, extra = {}) { emit({line, message, arrays, vars, pointers, ...extra}); }
 export function approach(id, name, time, space, idea, steps, run) {
+  // execute() records the input and the result once for every approach.
   return {id,name,time,space,idea,steps,sourceCode:Function.prototype.toString.call(run),run(input, emit = () => {}) {
-    frame(emit,0,'Read the custom input.', {}, {input});
-    const answer = run(input,emit);
-    frame(emit,steps.length-1,'Return the computed answer.', {}, {answer});
-    return answer;
+    return run(input,emit);
   }};
 }
 export function pack(id, summary, input, approaches, questions, tests) { return {id,summary,input,approaches,questions:questions.map(([question,answer])=>({question,answer})),tests}; }

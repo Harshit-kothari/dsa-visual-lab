@@ -9,7 +9,8 @@
     "sourceQuestion": "https://neetcode.io/problems/duplicate-integer/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/contains-duplicate",
     "video": "https://www.youtube.com/watch?v=3OamzN90kPg",
-    "neetcodeSlug": "duplicate-integer"
+    "neetcodeSlug": "duplicate-integer",
+    "companyCount": 19
   },
   {
     "order": 2,
@@ -21,7 +22,8 @@
     "sourceQuestion": "https://neetcode.io/problems/is-anagram/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/valid-anagram",
     "video": "https://www.youtube.com/watch?v=9UtInBqnCgA",
-    "neetcodeSlug": "is-anagram"
+    "neetcodeSlug": "is-anagram",
+    "companyCount": 34
   },
   {
     "order": 3,
@@ -33,7 +35,8 @@
     "sourceQuestion": "https://neetcode.io/problems/two-integer-sum/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/two-sum",
     "video": "https://www.youtube.com/watch?v=KLlXCFG5TnA",
-    "neetcodeSlug": "two-integer-sum"
+    "neetcodeSlug": "two-integer-sum",
+    "companyCount": 114
   },
   {
     "order": 4,
@@ -45,7 +48,8 @@
     "sourceQuestion": "https://neetcode.io/problems/anagram-groups/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/group-anagrams",
     "video": "https://www.youtube.com/watch?v=vzdNOK2oB2E",
-    "neetcodeSlug": "anagram-groups"
+    "neetcodeSlug": "anagram-groups",
+    "companyCount": 76
   },
   {
     "order": 5,
@@ -57,7 +61,8 @@
     "sourceQuestion": "https://neetcode.io/problems/top-k-elements-in-list/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/top-k-frequent-elements",
     "video": "https://www.youtube.com/watch?v=YPTqKIgVk-k",
-    "neetcodeSlug": "top-k-elements-in-list"
+    "neetcodeSlug": "top-k-elements-in-list",
+    "companyCount": 49
   },
   {
     "order": 6,
@@ -69,7 +74,8 @@
     "sourceQuestion": "https://neetcode.io/problems/products-of-array-discluding-self/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/product-of-array-except-self",
     "video": "https://www.youtube.com/watch?v=bNvIQI2wAjk",
-    "neetcodeSlug": "products-of-array-discluding-self"
+    "neetcodeSlug": "products-of-array-discluding-self",
+    "companyCount": 30
   },
   {
     "order": 7,
@@ -81,7 +87,8 @@
     "sourceQuestion": "https://neetcode.io/problems/valid-sudoku/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/valid-sudoku",
     "video": "https://www.youtube.com/watch?v=TjFXEUCMqI8",
-    "neetcodeSlug": "valid-sudoku"
+    "neetcodeSlug": "valid-sudoku",
+    "companyCount": 23
   },
   {
     "order": 8,
@@ -93,7 +100,8 @@
     "sourceQuestion": "https://neetcode.io/problems/string-encode-and-decode/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/encode-and-decode-strings",
     "video": "https://www.youtube.com/watch?v=B1k_sxOSgv8",
-    "neetcodeSlug": "string-encode-and-decode"
+    "neetcodeSlug": "string-encode-and-decode",
+    "companyCount": 9
   },
   {
     "order": 9,
@@ -105,7 +113,8 @@
     "sourceQuestion": "https://neetcode.io/problems/longest-consecutive-sequence/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/longest-consecutive-sequence",
     "video": "https://www.youtube.com/watch?v=P6RZZMu_maU",
-    "neetcodeSlug": "longest-consecutive-sequence"
+    "neetcodeSlug": "longest-consecutive-sequence",
+    "companyCount": 38
   },
   {
     "order": 10,
@@ -117,7 +126,8 @@
     "sourceQuestion": "https://neetcode.io/problems/is-palindrome/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/valid-palindrome",
     "video": "https://www.youtube.com/watch?v=jJXJ16kPFWg",
-    "neetcodeSlug": "is-palindrome"
+    "neetcodeSlug": "is-palindrome",
+    "companyCount": 39
   },
   {
     "order": 11,
@@ -129,7 +139,8 @@
     "sourceQuestion": "https://neetcode.io/problems/two-integer-sum-ii/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/two-sum-ii-input-array-is-sorted",
     "video": "https://www.youtube.com/watch?v=cQ1Oz4ckceM",
-    "neetcodeSlug": "two-integer-sum-ii"
+    "neetcodeSlug": "two-integer-sum-ii",
+    "companyCount": 13
   },
   {
     "order": 12,
@@ -141,7 +152,8 @@
     "sourceQuestion": "https://neetcode.io/problems/three-integer-sum/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/3sum",
     "video": "https://www.youtube.com/watch?v=jzZsG8n2R9A",
-    "neetcodeSlug": "three-integer-sum"
+    "neetcodeSlug": "three-integer-sum",
+    "companyCount": 49
   },
   {
     "order": 13,
@@ -153,7 +165,8 @@
     "sourceQuestion": "https://neetcode.io/problems/max-water-container/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/container-with-most-water",
     "video": "https://www.youtube.com/watch?v=UuiTKBwPgAo",
-    "neetcodeSlug": "max-water-container"
+    "neetcodeSlug": "max-water-container",
+    "companyCount": 48
   },
   {
     "order": 14,
@@ -165,7 +178,8 @@
     "sourceQuestion": "https://neetcode.io/problems/trapping-rain-water/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/trapping-rain-water",
     "video": "https://www.youtube.com/watch?v=ZI2z5pq0TqA",
-    "neetcodeSlug": "trapping-rain-water"
+    "neetcodeSlug": "trapping-rain-water",
+    "companyCount": 71
   },
   {
     "order": 15,
@@ -177,7 +191,8 @@
     "sourceQuestion": "https://neetcode.io/problems/buy-and-sell-crypto/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/best-time-to-buy-and-sell-stock",
     "video": "https://www.youtube.com/watch?v=1pkOgXD63yU",
-    "neetcodeSlug": "buy-and-sell-crypto"
+    "neetcodeSlug": "buy-and-sell-crypto",
+    "companyCount": 82
   },
   {
     "order": 16,
@@ -189,7 +204,8 @@
     "sourceQuestion": "https://neetcode.io/problems/longest-substring-without-duplicates/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/longest-substring-without-repeating-characters",
     "video": "https://www.youtube.com/watch?v=wiGpQwVHdE0",
-    "neetcodeSlug": "longest-substring-without-duplicates"
+    "neetcodeSlug": "longest-substring-without-duplicates",
+    "companyCount": 96
   },
   {
     "order": 17,
@@ -201,7 +217,8 @@
     "sourceQuestion": "https://neetcode.io/problems/longest-repeating-substring-with-replacement/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/longest-repeating-character-replacement",
     "video": "https://www.youtube.com/watch?v=gqXU1UyA8pk",
-    "neetcodeSlug": "longest-repeating-substring-with-replacement"
+    "neetcodeSlug": "longest-repeating-substring-with-replacement",
+    "companyCount": 18
   },
   {
     "order": 18,
@@ -213,7 +230,8 @@
     "sourceQuestion": "https://neetcode.io/problems/permutation-string/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/permutation-in-string",
     "video": "https://www.youtube.com/watch?v=UbyhOgBN834",
-    "neetcodeSlug": "permutation-string"
+    "neetcodeSlug": "permutation-string",
+    "companyCount": 16
   },
   {
     "order": 19,
@@ -225,7 +243,8 @@
     "sourceQuestion": "https://neetcode.io/problems/minimum-window-with-characters/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/minimum-window-substring",
     "video": "https://www.youtube.com/watch?v=jSto0O4AJbM",
-    "neetcodeSlug": "minimum-window-with-characters"
+    "neetcodeSlug": "minimum-window-with-characters",
+    "companyCount": 32
   },
   {
     "order": 20,
@@ -237,7 +256,8 @@
     "sourceQuestion": "https://neetcode.io/problems/sliding-window-maximum/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/sliding-window-maximum",
     "video": "https://www.youtube.com/watch?v=DfljaUwZsOk",
-    "neetcodeSlug": "sliding-window-maximum"
+    "neetcodeSlug": "sliding-window-maximum",
+    "companyCount": 48
   },
   {
     "order": 21,
@@ -249,7 +269,8 @@
     "sourceQuestion": "https://neetcode.io/problems/validate-parentheses/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/valid-parentheses",
     "video": "https://www.youtube.com/watch?v=WTzjTskDFMg",
-    "neetcodeSlug": "validate-parentheses"
+    "neetcodeSlug": "validate-parentheses",
+    "companyCount": 90
   },
   {
     "order": 22,
@@ -261,7 +282,8 @@
     "sourceQuestion": "https://neetcode.io/problems/minimum-stack/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/min-stack",
     "video": "https://www.youtube.com/watch?v=qkLl7nAwDPo",
-    "neetcodeSlug": "minimum-stack"
+    "neetcodeSlug": "minimum-stack",
+    "companyCount": 36
   },
   {
     "order": 23,
@@ -273,7 +295,8 @@
     "sourceQuestion": "https://neetcode.io/problems/evaluate-reverse-polish-notation/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/evaluate-reverse-polish-notation",
     "video": "https://www.youtube.com/watch?v=iu0082c4HDE",
-    "neetcodeSlug": "evaluate-reverse-polish-notation"
+    "neetcodeSlug": "evaluate-reverse-polish-notation",
+    "companyCount": 19
   },
   {
     "order": 24,
@@ -285,7 +308,8 @@
     "sourceQuestion": "https://neetcode.io/problems/generate-parentheses/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/generate-parentheses",
     "video": "https://www.youtube.com/watch?v=s9fokUqJ76A",
-    "neetcodeSlug": "generate-parentheses"
+    "neetcodeSlug": "generate-parentheses",
+    "companyCount": 35
   },
   {
     "order": 25,
@@ -297,7 +321,8 @@
     "sourceQuestion": "https://neetcode.io/problems/daily-temperatures/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/daily-temperatures",
     "video": "https://www.youtube.com/watch?v=cTBiBSnjO3c",
-    "neetcodeSlug": "daily-temperatures"
+    "neetcodeSlug": "daily-temperatures",
+    "companyCount": 25
   },
   {
     "order": 26,
@@ -309,7 +334,8 @@
     "sourceQuestion": "https://neetcode.io/problems/car-fleet/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/car-fleet",
     "video": "https://www.youtube.com/watch?v=Pr6T-3yB9RM",
-    "neetcodeSlug": "car-fleet"
+    "neetcodeSlug": "car-fleet",
+    "companyCount": 11
   },
   {
     "order": 27,
@@ -321,7 +347,8 @@
     "sourceQuestion": "https://neetcode.io/problems/largest-rectangle-in-histogram/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/largest-rectangle-in-histogram",
     "video": "https://www.youtube.com/watch?v=zx5Sw9130L0",
-    "neetcodeSlug": "largest-rectangle-in-histogram"
+    "neetcodeSlug": "largest-rectangle-in-histogram",
+    "companyCount": 28
   },
   {
     "order": 28,
@@ -333,7 +360,8 @@
     "sourceQuestion": "https://neetcode.io/problems/binary-search/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/binary-search",
     "video": "https://www.youtube.com/watch?v=s4DPM8ct1pI",
-    "neetcodeSlug": "binary-search"
+    "neetcodeSlug": "binary-search",
+    "companyCount": 11
   },
   {
     "order": 29,
@@ -345,7 +373,8 @@
     "sourceQuestion": "https://neetcode.io/problems/search-2d-matrix/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/search-a-2d-matrix",
     "video": "https://www.youtube.com/watch?v=Ber2pi2C0j0",
-    "neetcodeSlug": "search-2d-matrix"
+    "neetcodeSlug": "search-2d-matrix",
+    "companyCount": 17
   },
   {
     "order": 30,
@@ -357,7 +386,8 @@
     "sourceQuestion": "https://neetcode.io/problems/eating-bananas/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/koko-eating-bananas",
     "video": "https://www.youtube.com/watch?v=U2SozAs9RzA",
-    "neetcodeSlug": "eating-bananas"
+    "neetcodeSlug": "eating-bananas",
+    "companyCount": 40
   },
   {
     "order": 31,
@@ -369,7 +399,8 @@
     "sourceQuestion": "https://neetcode.io/problems/find-minimum-in-rotated-sorted-array/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/find-minimum-in-rotated-sorted-array",
     "video": "https://www.youtube.com/watch?v=nIVW4P8b1VA",
-    "neetcodeSlug": "find-minimum-in-rotated-sorted-array"
+    "neetcodeSlug": "find-minimum-in-rotated-sorted-array",
+    "companyCount": 15
   },
   {
     "order": 32,
@@ -381,7 +412,8 @@
     "sourceQuestion": "https://neetcode.io/problems/find-target-in-rotated-sorted-array/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/search-in-rotated-sorted-array",
     "video": "https://www.youtube.com/watch?v=U8XENwh8Oy8",
-    "neetcodeSlug": "find-target-in-rotated-sorted-array"
+    "neetcodeSlug": "find-target-in-rotated-sorted-array",
+    "companyCount": 45
   },
   {
     "order": 33,
@@ -393,7 +425,8 @@
     "sourceQuestion": "https://neetcode.io/problems/time-based-key-value-store/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/time-based-key-value-store",
     "video": "https://www.youtube.com/watch?v=fu2cD_6E8Hw",
-    "neetcodeSlug": "time-based-key-value-store"
+    "neetcodeSlug": "time-based-key-value-store",
+    "companyCount": 32
   },
   {
     "order": 34,
@@ -405,7 +438,8 @@
     "sourceQuestion": "https://neetcode.io/problems/median-of-two-sorted-arrays/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/median-of-two-sorted-arrays",
     "video": "https://www.youtube.com/watch?v=q6IEA26hvXc",
-    "neetcodeSlug": "median-of-two-sorted-arrays"
+    "neetcodeSlug": "median-of-two-sorted-arrays",
+    "companyCount": 41
   },
   {
     "order": 35,
@@ -417,7 +451,8 @@
     "sourceQuestion": "https://neetcode.io/problems/reverse-a-linked-list/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/reverse-linked-list",
     "video": "https://www.youtube.com/watch?v=G0_I-ZF0S38",
-    "neetcodeSlug": "reverse-a-linked-list"
+    "neetcodeSlug": "reverse-a-linked-list",
+    "companyCount": 33
   },
   {
     "order": 36,
@@ -429,7 +464,8 @@
     "sourceQuestion": "https://neetcode.io/problems/merge-two-sorted-linked-lists/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/merge-two-sorted-lists",
     "video": "https://www.youtube.com/watch?v=XIdigk956u0",
-    "neetcodeSlug": "merge-two-sorted-linked-lists"
+    "neetcodeSlug": "merge-two-sorted-linked-lists",
+    "companyCount": 32
   },
   {
     "order": 37,
@@ -441,7 +477,8 @@
     "sourceQuestion": "https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/reorder-list",
     "video": "https://www.youtube.com/watch?v=S5bfdUTrKLM",
-    "neetcodeSlug": "reorder-linked-list"
+    "neetcodeSlug": "reorder-linked-list",
+    "companyCount": 13
   },
   {
     "order": 38,
@@ -453,7 +490,8 @@
     "sourceQuestion": "https://neetcode.io/problems/remove-node-from-end-of-linked-list/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/remove-nth-node-from-end-of-list",
     "video": "https://www.youtube.com/watch?v=XVuQxVej6y8",
-    "neetcodeSlug": "remove-node-from-end-of-linked-list"
+    "neetcodeSlug": "remove-node-from-end-of-linked-list",
+    "companyCount": 16
   },
   {
     "order": 39,
@@ -465,7 +503,8 @@
     "sourceQuestion": "https://neetcode.io/problems/copy-linked-list-with-random-pointer/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/copy-list-with-random-pointer",
     "video": "https://www.youtube.com/watch?v=5Y2EiZST97Y",
-    "neetcodeSlug": "copy-linked-list-with-random-pointer"
+    "neetcodeSlug": "copy-linked-list-with-random-pointer",
+    "companyCount": 19
   },
   {
     "order": 40,
@@ -477,7 +516,8 @@
     "sourceQuestion": "https://neetcode.io/problems/add-two-numbers/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/add-two-numbers",
     "video": "https://www.youtube.com/watch?v=wgFPrzTjm7s",
-    "neetcodeSlug": "add-two-numbers"
+    "neetcodeSlug": "add-two-numbers",
+    "companyCount": 34
   },
   {
     "order": 41,
@@ -489,7 +529,8 @@
     "sourceQuestion": "https://neetcode.io/problems/linked-list-cycle-detection/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/linked-list-cycle",
     "video": "https://www.youtube.com/watch?v=gBTe7lFR3vc",
-    "neetcodeSlug": "linked-list-cycle-detection"
+    "neetcodeSlug": "linked-list-cycle-detection",
+    "companyCount": 23
   },
   {
     "order": 42,
@@ -501,7 +542,8 @@
     "sourceQuestion": "https://neetcode.io/problems/find-duplicate-integer/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/find-the-duplicate-number",
     "video": "https://www.youtube.com/watch?v=wjYnzkAhcNk",
-    "neetcodeSlug": "find-duplicate-integer"
+    "neetcodeSlug": "find-duplicate-integer",
+    "companyCount": 18
   },
   {
     "order": 43,
@@ -513,7 +555,8 @@
     "sourceQuestion": "https://neetcode.io/problems/lru-cache/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/lru-cache",
     "video": "https://www.youtube.com/watch?v=7ABFKPK2hD4",
-    "neetcodeSlug": "lru-cache"
+    "neetcodeSlug": "lru-cache",
+    "companyCount": 103
   },
   {
     "order": 44,
@@ -525,7 +568,8 @@
     "sourceQuestion": "https://neetcode.io/problems/merge-k-sorted-linked-lists/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/merge-k-sorted-lists",
     "video": "https://www.youtube.com/watch?v=q5a5OiGbT6Q",
-    "neetcodeSlug": "merge-k-sorted-linked-lists"
+    "neetcodeSlug": "merge-k-sorted-linked-lists",
+    "companyCount": 46
   },
   {
     "order": 45,
@@ -537,7 +581,8 @@
     "sourceQuestion": "https://neetcode.io/problems/reverse-nodes-in-k-group/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/reverse-nodes-in-k-group",
     "video": "https://www.youtube.com/watch?v=1UOPsfP85V4",
-    "neetcodeSlug": "reverse-nodes-in-k-group"
+    "neetcodeSlug": "reverse-nodes-in-k-group",
+    "companyCount": 24
   },
   {
     "order": 46,
@@ -549,7 +594,8 @@
     "sourceQuestion": "https://neetcode.io/problems/invert-a-binary-tree/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/invert-binary-tree",
     "video": "https://www.youtube.com/watch?v=OnSn2XEQ4MY",
-    "neetcodeSlug": "invert-a-binary-tree"
+    "neetcodeSlug": "invert-a-binary-tree",
+    "companyCount": 9
   },
   {
     "order": 47,
@@ -561,7 +607,8 @@
     "sourceQuestion": "https://neetcode.io/problems/depth-of-binary-tree/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/maximum-depth-of-binary-tree",
     "video": "https://www.youtube.com/watch?v=hTM3phVI6YQ",
-    "neetcodeSlug": "depth-of-binary-tree"
+    "neetcodeSlug": "depth-of-binary-tree",
+    "companyCount": 18
   },
   {
     "order": 48,
@@ -573,7 +620,8 @@
     "sourceQuestion": "https://neetcode.io/problems/binary-tree-diameter/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/diameter-of-binary-tree",
     "video": "https://www.youtube.com/watch?v=bkxqA8Rfv04",
-    "neetcodeSlug": "binary-tree-diameter"
+    "neetcodeSlug": "binary-tree-diameter",
+    "companyCount": 19
   },
   {
     "order": 49,
@@ -585,7 +633,8 @@
     "sourceQuestion": "https://neetcode.io/problems/balanced-binary-tree/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/balanced-binary-tree",
     "video": "https://www.youtube.com/watch?v=QfJsau0ItOY",
-    "neetcodeSlug": "balanced-binary-tree"
+    "neetcodeSlug": "balanced-binary-tree",
+    "companyCount": 9
   },
   {
     "order": 50,
@@ -597,7 +646,8 @@
     "sourceQuestion": "https://neetcode.io/problems/same-binary-tree/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/same-tree",
     "video": "https://www.youtube.com/watch?v=vRbbcKXCxOw",
-    "neetcodeSlug": "same-binary-tree"
+    "neetcodeSlug": "same-binary-tree",
+    "companyCount": 9
   },
   {
     "order": 51,
@@ -609,7 +659,8 @@
     "sourceQuestion": "https://neetcode.io/problems/subtree-of-a-binary-tree/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/subtree-of-another-tree",
     "video": "https://www.youtube.com/watch?v=E36O5SWp-LE",
-    "neetcodeSlug": "subtree-of-a-binary-tree"
+    "neetcodeSlug": "subtree-of-a-binary-tree",
+    "companyCount": 7
   },
   {
     "order": 52,
@@ -621,7 +672,8 @@
     "sourceQuestion": "https://neetcode.io/problems/lowest-common-ancestor-in-binary-search-tree/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/lowest-common-ancestor-of-a-binary-search-tree",
     "video": "https://www.youtube.com/watch?v=gs2LMfuOR9k",
-    "neetcodeSlug": "lowest-common-ancestor-in-binary-search-tree"
+    "neetcodeSlug": "lowest-common-ancestor-in-binary-search-tree",
+    "companyCount": 10
   },
   {
     "order": 53,
@@ -633,7 +685,8 @@
     "sourceQuestion": "https://neetcode.io/problems/level-order-traversal-of-binary-tree/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/binary-tree-level-order-traversal",
     "video": "https://www.youtube.com/watch?v=6ZnyEApgFYg",
-    "neetcodeSlug": "level-order-traversal-of-binary-tree"
+    "neetcodeSlug": "level-order-traversal-of-binary-tree",
+    "companyCount": 15
   },
   {
     "order": 54,
@@ -645,7 +698,8 @@
     "sourceQuestion": "https://neetcode.io/problems/binary-tree-right-side-view/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/binary-tree-right-side-view",
     "video": "https://www.youtube.com/watch?v=d4zLyf32e3I",
-    "neetcodeSlug": "binary-tree-right-side-view"
+    "neetcodeSlug": "binary-tree-right-side-view",
+    "companyCount": 14
   },
   {
     "order": 55,
@@ -657,7 +711,8 @@
     "sourceQuestion": "https://neetcode.io/problems/count-good-nodes-in-binary-tree/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/count-good-nodes-in-binary-tree",
     "video": "https://www.youtube.com/watch?v=7cp5imvDzl4",
-    "neetcodeSlug": "count-good-nodes-in-binary-tree"
+    "neetcodeSlug": "count-good-nodes-in-binary-tree",
+    "companyCount": 5
   },
   {
     "order": 56,
@@ -669,7 +724,8 @@
     "sourceQuestion": "https://neetcode.io/problems/valid-binary-search-tree/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/validate-binary-search-tree",
     "video": "https://www.youtube.com/watch?v=s6ATEkipzow",
-    "neetcodeSlug": "valid-binary-search-tree"
+    "neetcodeSlug": "valid-binary-search-tree",
+    "companyCount": 20
   },
   {
     "order": 57,
@@ -681,7 +737,8 @@
     "sourceQuestion": "https://neetcode.io/problems/kth-smallest-integer-in-bst/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/kth-smallest-element-in-a-bst",
     "video": "https://www.youtube.com/watch?v=5LUXSvjmGCw",
-    "neetcodeSlug": "kth-smallest-integer-in-bst"
+    "neetcodeSlug": "kth-smallest-integer-in-bst",
+    "companyCount": 10
   },
   {
     "order": 58,
@@ -693,7 +750,8 @@
     "sourceQuestion": "https://neetcode.io/problems/binary-tree-from-preorder-and-inorder-traversal/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/construct-binary-tree-from-preorder-and-inorder-traversal",
     "video": "https://www.youtube.com/watch?v=ihj4IQGZ2zc",
-    "neetcodeSlug": "binary-tree-from-preorder-and-inorder-traversal"
+    "neetcodeSlug": "binary-tree-from-preorder-and-inorder-traversal",
+    "companyCount": 10
   },
   {
     "order": 59,
@@ -705,7 +763,8 @@
     "sourceQuestion": "https://neetcode.io/problems/binary-tree-maximum-path-sum/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/binary-tree-maximum-path-sum",
     "video": "https://www.youtube.com/watch?v=Hr5cWUld4vU",
-    "neetcodeSlug": "binary-tree-maximum-path-sum"
+    "neetcodeSlug": "binary-tree-maximum-path-sum",
+    "companyCount": 25
   },
   {
     "order": 60,
@@ -717,7 +776,8 @@
     "sourceQuestion": "https://neetcode.io/problems/serialize-and-deserialize-binary-tree/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/serialize-and-deserialize-binary-tree",
     "video": "https://www.youtube.com/watch?v=u4JAi2JJhI8",
-    "neetcodeSlug": "serialize-and-deserialize-binary-tree"
+    "neetcodeSlug": "serialize-and-deserialize-binary-tree",
+    "companyCount": 23
   },
   {
     "order": 71,
@@ -729,7 +789,8 @@
     "sourceQuestion": "https://neetcode.io/problems/subsets/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/subsets",
     "video": "https://www.youtube.com/watch?v=REOH22Xwdkk",
-    "neetcodeSlug": "subsets"
+    "neetcodeSlug": "subsets",
+    "companyCount": 19
   },
   {
     "order": 74,
@@ -741,7 +802,8 @@
     "sourceQuestion": "https://neetcode.io/problems/subsets-ii/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/subsets-ii",
     "video": "https://www.youtube.com/watch?v=Vn2v6ajA7U0",
-    "neetcodeSlug": "subsets-ii"
+    "neetcodeSlug": "subsets-ii",
+    "companyCount": 8
   },
   {
     "order": 72,
@@ -753,7 +815,8 @@
     "sourceQuestion": "https://neetcode.io/problems/combination-target-sum/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/combination-sum",
     "video": "https://www.youtube.com/watch?v=GBKI9VSKdGg",
-    "neetcodeSlug": "combination-target-sum"
+    "neetcodeSlug": "combination-target-sum",
+    "companyCount": 26
   },
   {
     "order": 75,
@@ -765,7 +828,8 @@
     "sourceQuestion": "https://neetcode.io/problems/combination-target-sum-ii/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/combination-sum-ii",
     "video": "https://www.youtube.com/watch?v=rSA3t6BDDwg",
-    "neetcodeSlug": "combination-target-sum-ii"
+    "neetcodeSlug": "combination-target-sum-ii",
+    "companyCount": 15
   },
   {
     "order": 73,
@@ -777,7 +841,8 @@
     "sourceQuestion": "https://neetcode.io/problems/permutations/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/permutations",
     "video": "https://www.youtube.com/watch?v=s7AvT7cGdSo",
-    "neetcodeSlug": "permutations"
+    "neetcodeSlug": "permutations",
+    "companyCount": 24
   },
   {
     "order": 76,
@@ -789,7 +854,8 @@
     "sourceQuestion": "https://neetcode.io/problems/search-for-word/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/word-search",
     "video": "https://www.youtube.com/watch?v=pfiQ_PS1g8E",
-    "neetcodeSlug": "search-for-word"
+    "neetcodeSlug": "search-for-word",
+    "companyCount": 32
   },
   {
     "order": 77,
@@ -801,7 +867,8 @@
     "sourceQuestion": "https://neetcode.io/problems/palindrome-partitioning/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/palindrome-partitioning",
     "video": "https://www.youtube.com/watch?v=3jvWodd7ht0",
-    "neetcodeSlug": "palindrome-partitioning"
+    "neetcodeSlug": "palindrome-partitioning",
+    "companyCount": 10
   },
   {
     "order": 78,
@@ -813,7 +880,8 @@
     "sourceQuestion": "https://neetcode.io/problems/combinations-of-a-phone-number/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/letter-combinations-of-a-phone-number",
     "video": "https://www.youtube.com/watch?v=0snEunUacZY",
-    "neetcodeSlug": "combinations-of-a-phone-number"
+    "neetcodeSlug": "combinations-of-a-phone-number",
+    "companyCount": 32
   },
   {
     "order": 79,
@@ -825,7 +893,8 @@
     "sourceQuestion": "https://neetcode.io/problems/n-queens/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/n-queens",
     "video": "https://www.youtube.com/watch?v=Ph95IHmRp5M",
-    "neetcodeSlug": "n-queens"
+    "neetcodeSlug": "n-queens",
+    "companyCount": 16
   },
   {
     "order": 61,
@@ -837,7 +906,8 @@
     "sourceQuestion": "https://neetcode.io/problems/implement-prefix-tree/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/implement-trie-prefix-tree",
     "video": "https://www.youtube.com/watch?v=oobqoCJlHA0",
-    "neetcodeSlug": "implement-prefix-tree"
+    "neetcodeSlug": "implement-prefix-tree",
+    "companyCount": 20
   },
   {
     "order": 62,
@@ -849,7 +919,8 @@
     "sourceQuestion": "https://neetcode.io/problems/design-word-search-data-structure/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/design-add-and-search-words-data-structure",
     "video": "https://www.youtube.com/watch?v=BTf05gs_8iU",
-    "neetcodeSlug": "design-word-search-data-structure"
+    "neetcodeSlug": "design-word-search-data-structure",
+    "companyCount": 12
   },
   {
     "order": 63,
@@ -861,7 +932,8 @@
     "sourceQuestion": "https://neetcode.io/problems/search-for-word-ii/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/word-search-ii",
     "video": "https://www.youtube.com/watch?v=asbcE9mZz_U",
-    "neetcodeSlug": "search-for-word-ii"
+    "neetcodeSlug": "search-for-word-ii",
+    "companyCount": 19
   },
   {
     "order": 64,
@@ -873,7 +945,8 @@
     "sourceQuestion": "https://neetcode.io/problems/kth-largest-integer-in-a-stream/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/kth-largest-element-in-a-stream",
     "video": "https://www.youtube.com/watch?v=hOjcdrqMoQ8",
-    "neetcodeSlug": "kth-largest-integer-in-a-stream"
+    "neetcodeSlug": "kth-largest-integer-in-a-stream",
+    "companyCount": 9
   },
   {
     "order": 65,
@@ -885,7 +958,8 @@
     "sourceQuestion": "https://neetcode.io/problems/last-stone-weight/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/last-stone-weight",
     "video": "https://www.youtube.com/watch?v=B-QCq79-Vfw",
-    "neetcodeSlug": "last-stone-weight"
+    "neetcodeSlug": "last-stone-weight",
+    "companyCount": 12
   },
   {
     "order": 66,
@@ -897,7 +971,8 @@
     "sourceQuestion": "https://neetcode.io/problems/k-closest-points-to-origin/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/k-closest-points-to-origin",
     "video": "https://www.youtube.com/watch?v=rI2EBUEMfTk",
-    "neetcodeSlug": "k-closest-points-to-origin"
+    "neetcodeSlug": "k-closest-points-to-origin",
+    "companyCount": 16
   },
   {
     "order": 67,
@@ -909,7 +984,8 @@
     "sourceQuestion": "https://neetcode.io/problems/kth-largest-element-in-an-array/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/kth-largest-element-in-an-array",
     "video": "https://www.youtube.com/watch?v=XEmy13g1Qxc",
-    "neetcodeSlug": "kth-largest-element-in-an-array"
+    "neetcodeSlug": "kth-largest-element-in-an-array",
+    "companyCount": 37
   },
   {
     "order": 68,
@@ -921,7 +997,8 @@
     "sourceQuestion": "https://neetcode.io/problems/task-scheduling/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/task-scheduler",
     "video": "https://www.youtube.com/watch?v=s8p8ukTyA2I",
-    "neetcodeSlug": "task-scheduling"
+    "neetcodeSlug": "task-scheduling",
+    "companyCount": 23
   },
   {
     "order": 69,
@@ -933,7 +1010,8 @@
     "sourceQuestion": "https://neetcode.io/problems/design-twitter-feed/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/design-twitter",
     "video": "https://www.youtube.com/watch?v=pNichitDD2E",
-    "neetcodeSlug": "design-twitter-feed"
+    "neetcodeSlug": "design-twitter-feed",
+    "companyCount": 12
   },
   {
     "order": 70,
@@ -945,7 +1023,8 @@
     "sourceQuestion": "https://neetcode.io/problems/find-median-in-a-data-stream/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/find-median-from-data-stream",
     "video": "https://www.youtube.com/watch?v=itmhHWaHupI",
-    "neetcodeSlug": "find-median-in-a-data-stream"
+    "neetcodeSlug": "find-median-in-a-data-stream",
+    "companyCount": 41
   },
   {
     "order": 80,
@@ -957,7 +1036,8 @@
     "sourceQuestion": "https://neetcode.io/problems/count-number-of-islands/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/number-of-islands",
     "video": "https://www.youtube.com/watch?v=pV2kpPD66nE",
-    "neetcodeSlug": "count-number-of-islands"
+    "neetcodeSlug": "count-number-of-islands",
+    "companyCount": 82
   },
   {
     "order": 82,
@@ -969,7 +1049,8 @@
     "sourceQuestion": "https://neetcode.io/problems/max-area-of-island/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/max-area-of-island",
     "video": "https://www.youtube.com/watch?v=iJGr1OtmH0c",
-    "neetcodeSlug": "max-area-of-island"
+    "neetcodeSlug": "max-area-of-island",
+    "companyCount": 18
   },
   {
     "order": 83,
@@ -981,7 +1062,8 @@
     "sourceQuestion": "https://neetcode.io/problems/pacific-atlantic-water-flow/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/pacific-atlantic-water-flow",
     "video": "https://www.youtube.com/watch?v=s-VkcjHqkGI",
-    "neetcodeSlug": "pacific-atlantic-water-flow"
+    "neetcodeSlug": "pacific-atlantic-water-flow",
+    "companyCount": 12
   },
   {
     "order": 84,
@@ -993,7 +1075,8 @@
     "sourceQuestion": "https://neetcode.io/problems/surrounded-regions/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/surrounded-regions",
     "video": "https://www.youtube.com/watch?v=9z2BunfoZ5Y",
-    "neetcodeSlug": "surrounded-regions"
+    "neetcodeSlug": "surrounded-regions",
+    "companyCount": 12
   },
   {
     "order": 85,
@@ -1005,7 +1088,8 @@
     "sourceQuestion": "https://neetcode.io/problems/rotting-fruit/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/rotting-oranges",
     "video": "https://www.youtube.com/watch?v=y704fEOx0s0",
-    "neetcodeSlug": "rotting-fruit"
+    "neetcodeSlug": "rotting-fruit",
+    "companyCount": 47
   },
   {
     "order": 86,
@@ -1017,7 +1101,8 @@
     "sourceQuestion": "https://neetcode.io/problems/islands-and-treasure/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/walls-and-gates",
     "video": "https://www.youtube.com/watch?v=e69C6xhiSQE",
-    "neetcodeSlug": "islands-and-treasure"
+    "neetcodeSlug": "islands-and-treasure",
+    "companyCount": 10
   },
   {
     "order": 81,
@@ -1029,7 +1114,8 @@
     "sourceQuestion": "https://neetcode.io/problems/clone-graph/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/clone-graph",
     "video": "https://www.youtube.com/watch?v=mQeF6bN8hMk",
-    "neetcodeSlug": "clone-graph"
+    "neetcodeSlug": "clone-graph",
+    "companyCount": 18
   },
   {
     "order": 87,
@@ -1041,7 +1127,8 @@
     "sourceQuestion": "https://neetcode.io/problems/course-schedule/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/course-schedule",
     "video": "https://www.youtube.com/watch?v=EgI5nU9etnU",
-    "neetcodeSlug": "course-schedule"
+    "neetcodeSlug": "course-schedule",
+    "companyCount": 43
   },
   {
     "order": 88,
@@ -1053,7 +1140,8 @@
     "sourceQuestion": "https://neetcode.io/problems/course-schedule-ii/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/course-schedule-ii",
     "video": "https://www.youtube.com/watch?v=Akt3glAwyfY",
-    "neetcodeSlug": "course-schedule-ii"
+    "neetcodeSlug": "course-schedule-ii",
+    "companyCount": 36
   },
   {
     "order": 89,
@@ -1065,7 +1153,8 @@
     "sourceQuestion": "https://neetcode.io/problems/redundant-connection/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/redundant-connection",
     "video": "https://www.youtube.com/watch?v=FXWRE67PLL0",
-    "neetcodeSlug": "redundant-connection"
+    "neetcodeSlug": "redundant-connection",
+    "companyCount": 7
   },
   {
     "order": 90,
@@ -1077,7 +1166,8 @@
     "sourceQuestion": "https://neetcode.io/problems/count-connected-components/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/number-of-connected-components-in-an-undirected-graph",
     "video": "https://www.youtube.com/watch?v=8f1XPm4WOUc",
-    "neetcodeSlug": "count-connected-components"
+    "neetcodeSlug": "count-connected-components",
+    "companyCount": 7
   },
   {
     "order": 91,
@@ -1089,7 +1179,8 @@
     "sourceQuestion": "https://neetcode.io/problems/valid-tree/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/graph-valid-tree",
     "video": "https://www.youtube.com/watch?v=bXsUuownnoQ",
-    "neetcodeSlug": "valid-tree"
+    "neetcodeSlug": "valid-tree",
+    "companyCount": 7
   },
   {
     "order": 92,
@@ -1101,7 +1192,8 @@
     "sourceQuestion": "https://neetcode.io/problems/word-ladder/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/word-ladder",
     "video": "https://www.youtube.com/watch?v=h9iTnkgv05E",
-    "neetcodeSlug": "word-ladder"
+    "neetcodeSlug": "word-ladder",
+    "companyCount": 35
   },
   {
     "order": 93,
@@ -1113,7 +1205,8 @@
     "sourceQuestion": "https://neetcode.io/problems/reconstruct-flight-path/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/reconstruct-itinerary",
     "video": "https://www.youtube.com/watch?v=ZyB_gQ8vqGA",
-    "neetcodeSlug": "reconstruct-flight-path"
+    "neetcodeSlug": "reconstruct-flight-path",
+    "companyCount": 22
   },
   {
     "order": 94,
@@ -1125,7 +1218,8 @@
     "sourceQuestion": "https://neetcode.io/problems/min-cost-to-connect-points/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/min-cost-to-connect-all-points",
     "video": "https://www.youtube.com/watch?v=f7JOBJIC-NA",
-    "neetcodeSlug": "min-cost-to-connect-points"
+    "neetcodeSlug": "min-cost-to-connect-points",
+    "companyCount": 10
   },
   {
     "order": 95,
@@ -1137,7 +1231,8 @@
     "sourceQuestion": "https://neetcode.io/problems/network-delay-time/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/network-delay-time",
     "video": "https://www.youtube.com/watch?v=EaphyqKU4PQ",
-    "neetcodeSlug": "network-delay-time"
+    "neetcodeSlug": "network-delay-time",
+    "companyCount": 10
   },
   {
     "order": 96,
@@ -1149,7 +1244,8 @@
     "sourceQuestion": "https://neetcode.io/problems/swim-in-rising-water/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/swim-in-rising-water",
     "video": "https://www.youtube.com/watch?v=amvrKlMLuGY",
-    "neetcodeSlug": "swim-in-rising-water"
+    "neetcodeSlug": "swim-in-rising-water",
+    "companyCount": 8
   },
   {
     "order": 97,
@@ -1161,7 +1257,8 @@
     "sourceQuestion": "https://neetcode.io/problems/foreign-dictionary/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/alien-dictionary",
     "video": "https://www.youtube.com/watch?v=6kTZYvNNyps",
-    "neetcodeSlug": "foreign-dictionary"
+    "neetcodeSlug": "foreign-dictionary",
+    "companyCount": 20
   },
   {
     "order": 98,
@@ -1173,7 +1270,8 @@
     "sourceQuestion": "https://neetcode.io/problems/cheapest-flight-path/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/cheapest-flights-within-k-stops",
     "video": "https://www.youtube.com/watch?v=5eIK3zUdYmE",
-    "neetcodeSlug": "cheapest-flight-path"
+    "neetcodeSlug": "cheapest-flight-path",
+    "companyCount": 17
   },
   {
     "order": 99,
@@ -1185,7 +1283,8 @@
     "sourceQuestion": "https://neetcode.io/problems/climbing-stairs/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/climbing-stairs",
     "video": "https://www.youtube.com/watch?v=Y0lT9Fck7qI",
-    "neetcodeSlug": "climbing-stairs"
+    "neetcodeSlug": "climbing-stairs",
+    "companyCount": 34
   },
   {
     "order": 100,
@@ -1197,7 +1296,8 @@
     "sourceQuestion": "https://neetcode.io/problems/min-cost-climbing-stairs/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/min-cost-climbing-stairs",
     "video": "https://www.youtube.com/watch?v=ktmzAZWkEZ0",
-    "neetcodeSlug": "min-cost-climbing-stairs"
+    "neetcodeSlug": "min-cost-climbing-stairs",
+    "companyCount": 7
   },
   {
     "order": 101,
@@ -1209,7 +1309,8 @@
     "sourceQuestion": "https://neetcode.io/problems/house-robber/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/house-robber",
     "video": "https://www.youtube.com/watch?v=73r3KWiEvyk",
-    "neetcodeSlug": "house-robber"
+    "neetcodeSlug": "house-robber",
+    "companyCount": 36
   },
   {
     "order": 102,
@@ -1221,7 +1322,8 @@
     "sourceQuestion": "https://neetcode.io/problems/house-robber-ii/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/house-robber-ii",
     "video": "https://www.youtube.com/watch?v=rWAJCfYYOvM",
-    "neetcodeSlug": "house-robber-ii"
+    "neetcodeSlug": "house-robber-ii",
+    "companyCount": 16
   },
   {
     "order": 103,
@@ -1233,7 +1335,8 @@
     "sourceQuestion": "https://neetcode.io/problems/longest-palindromic-substring/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/longest-palindromic-substring",
     "video": "https://www.youtube.com/watch?v=XYQecbcd6_c",
-    "neetcodeSlug": "longest-palindromic-substring"
+    "neetcodeSlug": "longest-palindromic-substring",
+    "companyCount": 66
   },
   {
     "order": 104,
@@ -1245,7 +1348,8 @@
     "sourceQuestion": "https://neetcode.io/problems/palindromic-substrings/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/palindromic-substrings",
     "video": "https://www.youtube.com/watch?v=4RACzI5-du8",
-    "neetcodeSlug": "palindromic-substrings"
+    "neetcodeSlug": "palindromic-substrings",
+    "companyCount": 24
   },
   {
     "order": 105,
@@ -1257,7 +1361,8 @@
     "sourceQuestion": "https://neetcode.io/problems/decode-ways/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/decode-ways",
     "video": "https://www.youtube.com/watch?v=6aEyTjOwlJU",
-    "neetcodeSlug": "decode-ways"
+    "neetcodeSlug": "decode-ways",
+    "companyCount": 20
   },
   {
     "order": 106,
@@ -1269,7 +1374,8 @@
     "sourceQuestion": "https://neetcode.io/problems/coin-change/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/coin-change",
     "video": "https://www.youtube.com/watch?v=H9bfqozjoqs",
-    "neetcodeSlug": "coin-change"
+    "neetcodeSlug": "coin-change",
+    "companyCount": 35
   },
   {
     "order": 107,
@@ -1281,7 +1387,8 @@
     "sourceQuestion": "https://neetcode.io/problems/maximum-product-subarray/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/maximum-product-subarray",
     "video": "https://www.youtube.com/watch?v=lXVy6YWFcRM",
-    "neetcodeSlug": "maximum-product-subarray"
+    "neetcodeSlug": "maximum-product-subarray",
+    "companyCount": 22
   },
   {
     "order": 108,
@@ -1293,7 +1400,8 @@
     "sourceQuestion": "https://neetcode.io/problems/word-break/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/word-break",
     "video": "https://www.youtube.com/watch?v=Sx9NNgInc3A",
-    "neetcodeSlug": "word-break"
+    "neetcodeSlug": "word-break",
+    "companyCount": 26
   },
   {
     "order": 109,
@@ -1305,7 +1413,8 @@
     "sourceQuestion": "https://neetcode.io/problems/longest-increasing-subsequence/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/longest-increasing-subsequence",
     "video": "https://www.youtube.com/watch?v=cjWnW0hdF1Y",
-    "neetcodeSlug": "longest-increasing-subsequence"
+    "neetcodeSlug": "longest-increasing-subsequence",
+    "companyCount": 25
   },
   {
     "order": 110,
@@ -1317,7 +1426,8 @@
     "sourceQuestion": "https://neetcode.io/problems/partition-equal-subset-sum/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/partition-equal-subset-sum",
     "video": "https://www.youtube.com/watch?v=IsvocB5BJhw",
-    "neetcodeSlug": "partition-equal-subset-sum"
+    "neetcodeSlug": "partition-equal-subset-sum",
+    "companyCount": 14
   },
   {
     "order": 111,
@@ -1329,7 +1439,8 @@
     "sourceQuestion": "https://neetcode.io/problems/count-paths/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/unique-paths",
     "video": "https://www.youtube.com/watch?v=IlEsdxuD4lY",
-    "neetcodeSlug": "count-paths"
+    "neetcodeSlug": "count-paths",
+    "companyCount": 19
   },
   {
     "order": 112,
@@ -1341,7 +1452,8 @@
     "sourceQuestion": "https://neetcode.io/problems/longest-common-subsequence/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/longest-common-subsequence",
     "video": "https://www.youtube.com/watch?v=Ua0GhsJSlWM",
-    "neetcodeSlug": "longest-common-subsequence"
+    "neetcodeSlug": "longest-common-subsequence",
+    "companyCount": 19
   },
   {
     "order": 113,
@@ -1353,7 +1465,8 @@
     "sourceQuestion": "https://neetcode.io/problems/buy-and-sell-crypto-with-cooldown/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/best-time-to-buy-and-sell-stock-with-cooldown",
     "video": "https://www.youtube.com/watch?v=I7j0F7AHpb8",
-    "neetcodeSlug": "buy-and-sell-crypto-with-cooldown"
+    "neetcodeSlug": "buy-and-sell-crypto-with-cooldown",
+    "companyCount": 9
   },
   {
     "order": 114,
@@ -1365,7 +1478,8 @@
     "sourceQuestion": "https://neetcode.io/problems/coin-change-ii/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/coin-change-ii",
     "video": "https://www.youtube.com/watch?v=Mjy4hd2xgrs",
-    "neetcodeSlug": "coin-change-ii"
+    "neetcodeSlug": "coin-change-ii",
+    "companyCount": 12
   },
   {
     "order": 115,
@@ -1377,7 +1491,8 @@
     "sourceQuestion": "https://neetcode.io/problems/target-sum/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/target-sum",
     "video": "https://www.youtube.com/watch?v=g0npyaQtAQM",
-    "neetcodeSlug": "target-sum"
+    "neetcodeSlug": "target-sum",
+    "companyCount": 9
   },
   {
     "order": 116,
@@ -1389,7 +1504,8 @@
     "sourceQuestion": "https://neetcode.io/problems/interleaving-string/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/interleaving-string",
     "video": "https://www.youtube.com/watch?v=3Rw3p9LrgvE",
-    "neetcodeSlug": "interleaving-string"
+    "neetcodeSlug": "interleaving-string",
+    "companyCount": 8
   },
   {
     "order": 117,
@@ -1401,7 +1517,8 @@
     "sourceQuestion": "https://neetcode.io/problems/longest-increasing-path-in-matrix/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/longest-increasing-path-in-a-matrix",
     "video": "https://www.youtube.com/watch?v=wCc_nd-GiEc",
-    "neetcodeSlug": "longest-increasing-path-in-matrix"
+    "neetcodeSlug": "longest-increasing-path-in-matrix",
+    "companyCount": 19
   },
   {
     "order": 118,
@@ -1413,7 +1530,8 @@
     "sourceQuestion": "https://neetcode.io/problems/count-subsequences/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/distinct-subsequences",
     "video": "https://www.youtube.com/watch?v=-RDzMJ33nx8",
-    "neetcodeSlug": "count-subsequences"
+    "neetcodeSlug": "count-subsequences",
+    "companyCount": 11
   },
   {
     "order": 119,
@@ -1425,7 +1543,8 @@
     "sourceQuestion": "https://neetcode.io/problems/edit-distance/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/edit-distance",
     "video": "https://www.youtube.com/watch?v=XYi2-LPrwm4",
-    "neetcodeSlug": "edit-distance"
+    "neetcodeSlug": "edit-distance",
+    "companyCount": 22
   },
   {
     "order": 120,
@@ -1437,7 +1556,8 @@
     "sourceQuestion": "https://neetcode.io/problems/burst-balloons/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/burst-balloons",
     "video": "https://www.youtube.com/watch?v=VFskby7lUbw",
-    "neetcodeSlug": "burst-balloons"
+    "neetcodeSlug": "burst-balloons",
+    "companyCount": 16
   },
   {
     "order": 121,
@@ -1449,7 +1569,8 @@
     "sourceQuestion": "https://neetcode.io/problems/regular-expression-matching/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/regular-expression-matching",
     "video": "https://www.youtube.com/watch?v=HAA8mgxlov8",
-    "neetcodeSlug": "regular-expression-matching"
+    "neetcodeSlug": "regular-expression-matching",
+    "companyCount": 24
   },
   {
     "order": 122,
@@ -1461,7 +1582,8 @@
     "sourceQuestion": "https://neetcode.io/problems/maximum-subarray/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/maximum-subarray",
     "video": "https://www.youtube.com/watch?v=5WZl3MMT0Eg",
-    "neetcodeSlug": "maximum-subarray"
+    "neetcodeSlug": "maximum-subarray",
+    "companyCount": 56
   },
   {
     "order": 123,
@@ -1473,7 +1595,8 @@
     "sourceQuestion": "https://neetcode.io/problems/jump-game/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/jump-game",
     "video": "https://www.youtube.com/watch?v=Yan0cv2cLy8",
-    "neetcodeSlug": "jump-game"
+    "neetcodeSlug": "jump-game",
+    "companyCount": 31
   },
   {
     "order": 124,
@@ -1485,7 +1608,8 @@
     "sourceQuestion": "https://neetcode.io/problems/jump-game-ii/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/jump-game-ii",
     "video": "https://www.youtube.com/watch?v=dJ7sWiOoK7g",
-    "neetcodeSlug": "jump-game-ii"
+    "neetcodeSlug": "jump-game-ii",
+    "companyCount": 28
   },
   {
     "order": 125,
@@ -1497,7 +1621,8 @@
     "sourceQuestion": "https://neetcode.io/problems/gas-station/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/gas-station",
     "video": "https://www.youtube.com/watch?v=lJwbPZGo05A",
-    "neetcodeSlug": "gas-station"
+    "neetcodeSlug": "gas-station",
+    "companyCount": 27
   },
   {
     "order": 126,
@@ -1509,7 +1634,8 @@
     "sourceQuestion": "https://neetcode.io/problems/hand-of-straights/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/hand-of-straights",
     "video": "https://www.youtube.com/watch?v=amnrMCVd2YI",
-    "neetcodeSlug": "hand-of-straights"
+    "neetcodeSlug": "hand-of-straights",
+    "companyCount": 6
   },
   {
     "order": 127,
@@ -1521,7 +1647,8 @@
     "sourceQuestion": "https://neetcode.io/problems/merge-triplets-to-form-target/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/merge-triplets-to-form-target-triplet",
     "video": "https://www.youtube.com/watch?v=kShkQLQZ9K4",
-    "neetcodeSlug": "merge-triplets-to-form-target"
+    "neetcodeSlug": "merge-triplets-to-form-target",
+    "companyCount": 1
   },
   {
     "order": 128,
@@ -1533,7 +1660,8 @@
     "sourceQuestion": "https://neetcode.io/problems/partition-labels/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/partition-labels",
     "video": "https://www.youtube.com/watch?v=B7m8UmZE-vw",
-    "neetcodeSlug": "partition-labels"
+    "neetcodeSlug": "partition-labels",
+    "companyCount": 8
   },
   {
     "order": 129,
@@ -1545,7 +1673,8 @@
     "sourceQuestion": "https://neetcode.io/problems/valid-parenthesis-string/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/valid-parenthesis-string",
     "video": "https://www.youtube.com/watch?v=QhPdNS143Qg",
-    "neetcodeSlug": "valid-parenthesis-string"
+    "neetcodeSlug": "valid-parenthesis-string",
+    "companyCount": 16
   },
   {
     "order": 130,
@@ -1557,7 +1686,8 @@
     "sourceQuestion": "https://neetcode.io/problems/insert-new-interval/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/insert-interval",
     "video": "https://www.youtube.com/watch?v=A8NUOmlwOlM",
-    "neetcodeSlug": "insert-new-interval"
+    "neetcodeSlug": "insert-new-interval",
+    "companyCount": 15
   },
   {
     "order": 131,
@@ -1569,7 +1699,8 @@
     "sourceQuestion": "https://neetcode.io/problems/merge-intervals/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/merge-intervals",
     "video": "https://www.youtube.com/watch?v=44H3cEC2fFM",
-    "neetcodeSlug": "merge-intervals"
+    "neetcodeSlug": "merge-intervals",
+    "companyCount": 100
   },
   {
     "order": 132,
@@ -1581,7 +1712,8 @@
     "sourceQuestion": "https://neetcode.io/problems/non-overlapping-intervals/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/non-overlapping-intervals",
     "video": "https://www.youtube.com/watch?v=nONCGxWoUfM",
-    "neetcodeSlug": "non-overlapping-intervals"
+    "neetcodeSlug": "non-overlapping-intervals",
+    "companyCount": 17
   },
   {
     "order": 133,
@@ -1593,7 +1725,8 @@
     "sourceQuestion": "https://neetcode.io/problems/meeting-schedule/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/meeting-rooms",
     "video": "https://www.youtube.com/watch?v=PaJxqZVPhbg",
-    "neetcodeSlug": "meeting-schedule"
+    "neetcodeSlug": "meeting-schedule",
+    "companyCount": 9
   },
   {
     "order": 134,
@@ -1605,7 +1738,8 @@
     "sourceQuestion": "https://neetcode.io/problems/meeting-schedule-ii/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/meeting-rooms-ii",
     "video": "https://www.youtube.com/watch?v=FdzJmTCVyJU",
-    "neetcodeSlug": "meeting-schedule-ii"
+    "neetcodeSlug": "meeting-schedule-ii",
+    "companyCount": 40
   },
   {
     "order": 135,
@@ -1617,7 +1751,8 @@
     "sourceQuestion": "https://neetcode.io/problems/minimum-interval-including-query/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/minimum-interval-to-include-each-query",
     "video": "https://www.youtube.com/watch?v=5hQ5WWW5awQ",
-    "neetcodeSlug": "minimum-interval-including-query"
+    "neetcodeSlug": "minimum-interval-including-query",
+    "companyCount": 3
   },
   {
     "order": 136,
@@ -1629,7 +1764,8 @@
     "sourceQuestion": "https://neetcode.io/problems/rotate-matrix/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/rotate-image",
     "video": "https://www.youtube.com/watch?v=fMSJSS7eO1w",
-    "neetcodeSlug": "rotate-matrix"
+    "neetcodeSlug": "rotate-matrix",
+    "companyCount": 32
   },
   {
     "order": 137,
@@ -1641,7 +1777,8 @@
     "sourceQuestion": "https://neetcode.io/problems/spiral-matrix/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/spiral-matrix",
     "video": "https://www.youtube.com/watch?v=BJnMZNwUk1M",
-    "neetcodeSlug": "spiral-matrix"
+    "neetcodeSlug": "spiral-matrix",
+    "companyCount": 42
   },
   {
     "order": 138,
@@ -1653,7 +1790,8 @@
     "sourceQuestion": "https://neetcode.io/problems/set-zeroes-in-matrix/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/set-matrix-zeroes",
     "video": "https://www.youtube.com/watch?v=T41rL0L3Pnw",
-    "neetcodeSlug": "set-zeroes-in-matrix"
+    "neetcodeSlug": "set-zeroes-in-matrix",
+    "companyCount": 19
   },
   {
     "order": 139,
@@ -1665,7 +1803,8 @@
     "sourceQuestion": "https://neetcode.io/problems/non-cyclical-number/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/happy-number",
     "video": "https://www.youtube.com/watch?v=ljz85bxOYJ0",
-    "neetcodeSlug": "non-cyclical-number"
+    "neetcodeSlug": "non-cyclical-number",
+    "companyCount": 25
   },
   {
     "order": 140,
@@ -1677,7 +1816,8 @@
     "sourceQuestion": "https://neetcode.io/problems/plus-one/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/plus-one",
     "video": "https://www.youtube.com/watch?v=jIaA8boiG1s",
-    "neetcodeSlug": "plus-one"
+    "neetcodeSlug": "plus-one",
+    "companyCount": 10
   },
   {
     "order": 141,
@@ -1689,7 +1829,8 @@
     "sourceQuestion": "https://neetcode.io/problems/pow-x-n/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/powx-n",
     "video": "https://www.youtube.com/watch?v=g9YQyYi4IQQ",
-    "neetcodeSlug": "pow-x-n"
+    "neetcodeSlug": "pow-x-n",
+    "companyCount": 21
   },
   {
     "order": 142,
@@ -1701,7 +1842,8 @@
     "sourceQuestion": "https://neetcode.io/problems/multiply-strings/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/multiply-strings",
     "video": "https://www.youtube.com/watch?v=1vZswirL8Y8",
-    "neetcodeSlug": "multiply-strings"
+    "neetcodeSlug": "multiply-strings",
+    "companyCount": 19
   },
   {
     "order": 143,
@@ -1713,7 +1855,8 @@
     "sourceQuestion": "https://neetcode.io/problems/count-squares/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/detect-squares",
     "video": "https://www.youtube.com/watch?v=bahebearrDc",
-    "neetcodeSlug": "count-squares"
+    "neetcodeSlug": "count-squares",
+    "companyCount": 5
   },
   {
     "order": 144,
@@ -1725,7 +1868,8 @@
     "sourceQuestion": "https://neetcode.io/problems/single-number/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/single-number",
     "video": "https://www.youtube.com/watch?v=qMPX1AOa83k",
-    "neetcodeSlug": "single-number"
+    "neetcodeSlug": "single-number",
+    "companyCount": 17
   },
   {
     "order": 145,
@@ -1737,7 +1881,8 @@
     "sourceQuestion": "https://neetcode.io/problems/number-of-one-bits/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/number-of-1-bits",
     "video": "https://www.youtube.com/watch?v=5Km3utixwZs",
-    "neetcodeSlug": "number-of-one-bits"
+    "neetcodeSlug": "number-of-one-bits",
+    "companyCount": 11
   },
   {
     "order": 146,
@@ -1749,7 +1894,8 @@
     "sourceQuestion": "https://neetcode.io/problems/counting-bits/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/counting-bits",
     "video": "https://www.youtube.com/watch?v=RyBM56RIWrM",
-    "neetcodeSlug": "counting-bits"
+    "neetcodeSlug": "counting-bits",
+    "companyCount": 8
   },
   {
     "order": 147,
@@ -1761,7 +1907,8 @@
     "sourceQuestion": "https://neetcode.io/problems/reverse-bits/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/reverse-bits",
     "video": "https://www.youtube.com/watch?v=UcoN6UjAI64",
-    "neetcodeSlug": "reverse-bits"
+    "neetcodeSlug": "reverse-bits",
+    "companyCount": 10
   },
   {
     "order": 148,
@@ -1773,7 +1920,8 @@
     "sourceQuestion": "https://neetcode.io/problems/missing-number/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/missing-number",
     "video": "https://www.youtube.com/watch?v=WnPLSRLSANE",
-    "neetcodeSlug": "missing-number"
+    "neetcodeSlug": "missing-number",
+    "companyCount": 16
   },
   {
     "order": 149,
@@ -1785,7 +1933,8 @@
     "sourceQuestion": "https://neetcode.io/problems/sum-of-two-integers/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/sum-of-two-integers",
     "video": "https://www.youtube.com/watch?v=gVUrDV4tZfY",
-    "neetcodeSlug": "sum-of-two-integers"
+    "neetcodeSlug": "sum-of-two-integers",
+    "companyCount": 8
   },
   {
     "order": 150,
@@ -1797,146 +1946,207 @@
     "sourceQuestion": "https://neetcode.io/problems/reverse-integer/question?list=neetcode150",
     "sourceSolution": "https://neetcode.io/solutions/reverse-integer",
     "video": "https://www.youtube.com/watch?v=HAgLH58IgJQ",
-    "neetcodeSlug": "reverse-integer"
+    "neetcodeSlug": "reverse-integer",
+    "companyCount": 14
   },
   {
     "id": "longest-common-prefix",
     "title": "Longest Common Prefix",
     "difficulty": "Easy",
     "category": "Arrays & Hashing",
-    "sourceQuestion": "https://leetcode.com/problems/longest-common-prefix/"
+    "sourceQuestion": "https://leetcode.com/problems/longest-common-prefix/",
+    "companyCount": 52
   },
   {
     "id": "decode-string",
     "title": "Decode String",
     "difficulty": "Medium",
     "category": "Stack",
-    "sourceQuestion": "https://leetcode.com/problems/decode-string/"
+    "sourceQuestion": "https://leetcode.com/problems/decode-string/",
+    "companyCount": 41
   },
   {
     "id": "subarray-sum-equals-k",
     "title": "Subarray Sum Equals K",
     "difficulty": "Medium",
     "category": "Arrays & Hashing",
-    "sourceQuestion": "https://leetcode.com/problems/subarray-sum-equals-k/"
+    "sourceQuestion": "https://leetcode.com/problems/subarray-sum-equals-k/",
+    "companyCount": 40
   },
   {
     "id": "string-compression",
     "title": "String Compression",
     "difficulty": "Medium",
     "category": "Two Pointers",
-    "sourceQuestion": "https://leetcode.com/problems/string-compression/"
+    "sourceQuestion": "https://leetcode.com/problems/string-compression/",
+    "companyCount": 38
   },
   {
     "id": "move-zeroes",
     "title": "Move Zeroes",
     "difficulty": "Easy",
     "category": "Two Pointers",
-    "sourceQuestion": "https://leetcode.com/problems/move-zeroes/"
+    "sourceQuestion": "https://leetcode.com/problems/move-zeroes/",
+    "companyCount": 37
   },
   {
     "id": "sort-colors",
     "title": "Sort Colors",
     "difficulty": "Medium",
     "category": "Two Pointers",
-    "sourceQuestion": "https://leetcode.com/problems/sort-colors/"
+    "sourceQuestion": "https://leetcode.com/problems/sort-colors/",
+    "companyCount": 37
   },
   {
     "id": "asteroid-collision",
     "title": "Asteroid Collision",
     "difficulty": "Medium",
     "category": "Stack",
-    "sourceQuestion": "https://leetcode.com/problems/asteroid-collision/"
+    "sourceQuestion": "https://leetcode.com/problems/asteroid-collision/",
+    "companyCount": 35
   },
   {
     "id": "merge-sorted-array",
     "title": "Merge Sorted Array",
     "difficulty": "Easy",
     "category": "Two Pointers",
-    "sourceQuestion": "https://leetcode.com/problems/merge-sorted-array/"
+    "sourceQuestion": "https://leetcode.com/problems/merge-sorted-array/",
+    "companyCount": 34
   },
   {
     "id": "roman-to-integer",
     "title": "Roman to Integer",
     "difficulty": "Easy",
     "category": "Math & Geometry",
-    "sourceQuestion": "https://leetcode.com/problems/roman-to-integer/"
+    "sourceQuestion": "https://leetcode.com/problems/roman-to-integer/",
+    "companyCount": 34
   },
   {
     "id": "text-justification",
     "title": "Text Justification",
     "difficulty": "Hard",
     "category": "Greedy",
-    "sourceQuestion": "https://leetcode.com/problems/text-justification/"
+    "sourceQuestion": "https://leetcode.com/problems/text-justification/",
+    "companyCount": 34
   },
   {
     "id": "first-missing-positive",
     "title": "First Missing Positive",
     "difficulty": "Hard",
     "category": "Arrays & Hashing",
-    "sourceQuestion": "https://leetcode.com/problems/first-missing-positive/"
+    "sourceQuestion": "https://leetcode.com/problems/first-missing-positive/",
+    "companyCount": 31
   },
   {
     "id": "find-first-and-last-position-of-element-in-sorted-array",
     "title": "Find First and Last Position of Element in Sorted Array",
     "difficulty": "Medium",
     "category": "Binary Search",
-    "sourceQuestion": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/"
+    "sourceQuestion": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+    "companyCount": 30
   },
   {
     "id": "next-permutation",
     "title": "Next Permutation",
     "difficulty": "Medium",
     "category": "Two Pointers",
-    "sourceQuestion": "https://leetcode.com/problems/next-permutation/"
+    "sourceQuestion": "https://leetcode.com/problems/next-permutation/",
+    "companyCount": 30
   },
   {
     "id": "palindrome-number",
     "title": "Palindrome Number",
     "difficulty": "Easy",
     "category": "Math & Geometry",
-    "sourceQuestion": "https://leetcode.com/problems/palindrome-number/"
+    "sourceQuestion": "https://leetcode.com/problems/palindrome-number/",
+    "companyCount": 30
   },
   {
     "id": "find-peak-element",
     "title": "Find Peak Element",
     "difficulty": "Medium",
     "category": "Binary Search",
-    "sourceQuestion": "https://leetcode.com/problems/find-peak-element/"
+    "sourceQuestion": "https://leetcode.com/problems/find-peak-element/",
+    "companyCount": 29
   },
   {
     "id": "integer-to-roman",
     "title": "Integer to Roman",
     "difficulty": "Medium",
     "category": "Math & Geometry",
-    "sourceQuestion": "https://leetcode.com/problems/integer-to-roman/"
+    "sourceQuestion": "https://leetcode.com/problems/integer-to-roman/",
+    "companyCount": 29
   },
   {
     "id": "basic-calculator-ii",
     "title": "Basic Calculator II",
     "difficulty": "Medium",
     "category": "Stack",
-    "sourceQuestion": "https://leetcode.com/problems/basic-calculator-ii/"
+    "sourceQuestion": "https://leetcode.com/problems/basic-calculator-ii/",
+    "companyCount": 26
   },
   {
     "id": "best-time-to-buy-and-sell-stock-ii",
     "title": "Best Time to Buy and Sell Stock II",
     "difficulty": "Medium",
     "category": "Greedy",
-    "sourceQuestion": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/"
+    "sourceQuestion": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+    "companyCount": 26
   },
   {
     "id": "insert-delete-getrandom-o1",
     "title": "Insert Delete GetRandom O(1)",
     "difficulty": "Medium",
     "category": "Arrays & Hashing",
-    "sourceQuestion": "https://leetcode.com/problems/insert-delete-getrandom-o1/"
+    "sourceQuestion": "https://leetcode.com/problems/insert-delete-getrandom-o1/",
+    "companyCount": 34
   },
   {
     "id": "lfu-cache",
     "title": "LFU Cache",
     "difficulty": "Hard",
     "category": "Linked List",
-    "sourceQuestion": "https://leetcode.com/problems/lfu-cache/"
+    "sourceQuestion": "https://leetcode.com/problems/lfu-cache/",
+    "companyCount": 29
+  },
+  {
+    "id": "longest-valid-parentheses",
+    "title": "Longest Valid Parentheses",
+    "difficulty": "Hard",
+    "category": "Stack",
+    "sourceQuestion": "https://leetcode.com/problems/longest-valid-parentheses/",
+    "companyCount": 25
+  },
+  {
+    "id": "maximal-square",
+    "title": "Maximal Square",
+    "difficulty": "Medium",
+    "category": "2-D Dynamic Programming",
+    "sourceQuestion": "https://leetcode.com/problems/maximal-square/",
+    "companyCount": 25
+  },
+  {
+    "id": "reverse-words-in-a-string",
+    "title": "Reverse Words in a String",
+    "difficulty": "Medium",
+    "category": "Two Pointers",
+    "sourceQuestion": "https://leetcode.com/problems/reverse-words-in-a-string/",
+    "companyCount": 25
+  },
+  {
+    "id": "rotate-array",
+    "title": "Rotate Array",
+    "difficulty": "Medium",
+    "category": "Two Pointers",
+    "sourceQuestion": "https://leetcode.com/problems/rotate-array/",
+    "companyCount": 25
+  },
+  {
+    "id": "maximum-profit-in-job-scheduling",
+    "title": "Maximum Profit in Job Scheduling",
+    "difficulty": "Hard",
+    "category": "1-D Dynamic Programming",
+    "sourceQuestion": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/",
+    "companyCount": 23
   }
 ]

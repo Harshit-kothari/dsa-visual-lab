@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./scenes.css">
   <link rel="stylesheet" href="./companies.css">
+  <link rel="stylesheet" href="./src/learning.css">
   <script type="module" src="./src/app.js"></script>
 </head>
 <body>
@@ -23,28 +24,93 @@
     <div id="lesson-workspace">
     <button id="back-to-company" class="text-button company-back" hidden>← Back to company practice</button>
     <div class="problem-heading"><div><div class="breadcrumb" id="breadcrumb">Arrays &amp; Hashing</div><div class="title-row"><h1 id="problem-title">Two Sum</h1><span id="difficulty" class="difficulty">Easy</span></div><p id="problem-summary"></p></div><button id="mark-reviewed" class="button quiet">Mark reviewed</button></div>
-    <div class="view-tabs" role="tablist" aria-label="Lesson view"><button class="view-tab active" id="tab-visualize" role="tab" aria-selected="true" aria-controls="view-visualize" data-view="visualize">Visualize</button><button class="view-tab" id="tab-problem" role="tab" aria-selected="false" aria-controls="view-problem" data-view="problem">Problem</button><button class="view-tab" id="tab-code" role="tab" aria-selected="false" aria-controls="view-code" data-view="code">Code</button><button class="view-tab" id="tab-practice" role="tab" aria-selected="false" aria-controls="view-practice" data-view="practice">Practice</button></div>
+    <div class="view-tabs" role="tablist" aria-label="Lesson view">
+      <button class="view-tab active" id="tab-problem" role="tab" aria-selected="true" aria-controls="view-problem" data-view="problem">Problem</button>
+      <button class="view-tab" id="tab-visualize" role="tab" aria-selected="false" aria-controls="view-visualize" data-view="visualize">Visualize</button>
+      <button class="view-tab" id="tab-code" role="tab" aria-selected="false" aria-controls="view-code" data-view="code">Python</button>
+      <button class="view-tab" id="tab-practice" role="tab" aria-selected="false" aria-controls="view-practice" data-view="practice">Practice</button>
+    </div>
     <div id="error" class="error-banner" role="alert" hidden></div>
-    <section class="approach-toolbar" aria-label="Solution approach"><label for="approach">Approach</label><select id="approach" class="field-select"></select><div class="complexities"><span>Time <strong id="time-complexity">O(n)</strong></span><span>Space <strong id="space-complexity">O(n)</strong></span></div></section>
+    <div id="lesson-route" class="lesson-route" aria-label="Solution progression" hidden></div>
+    <section id="approach-bar" class="approach-toolbar" aria-label="Solution approach"><label for="approach">Approach</label><select id="approach" class="field-select"></select><div class="complexities"><span>Time <strong id="time-complexity">O(n)</strong></span><span>Space <strong id="space-complexity">O(n)</strong></span></div></section>
     <p id="approach-idea" class="approach-idea"></p>
-    <section id="view-visualize" class="lesson-view" role="tabpanel" aria-labelledby="tab-visualize">
+    <section id="view-visualize" class="lesson-view" role="tabpanel" aria-labelledby="tab-visualize" hidden>
       <section class="input-panel" aria-labelledby="input-heading"><details id="input-editor" open><summary><span id="input-heading">Custom input</span><span class="detail-hint" id="input-preview"></span></summary><div class="input-editor-body"><div class="input-editor-tools"><div class="input-mode"><button class="mode active" id="form-mode" aria-pressed="true">Fields</button><button class="mode" id="json-mode" aria-pressed="false">JSON</button></div><button id="reset-input" class="text-button">Restore example</button></div><div id="input-fields"></div><label for="input-json" class="sr-only">Custom input as JSON</label><textarea id="input-json" class="code-input" rows="5" spellcheck="false" hidden></textarea><div class="input-actions"><p class="small-note">Small examples make each decision easier to follow.</p><button id="run" class="button primary">Visualize input <span aria-hidden="true">↗</span></button></div></div></details></section>
+      <div id="edge-active" hidden><p id="edge-lesson"></p><button class="text-button" id="edge-restore">Restore my input</button></div>
       <p id="story-identity" class="story-identity" hidden></p>
-      <section class="visual-panel" aria-labelledby="visual-heading"><div class="canvas-header"><h2 id="visual-heading">Execution</h2><span id="scene-kind" class="subtle-tag">Array &amp; pointers</span><button id="toggle-scene" class="button quiet scene-mode-toggle" aria-pressed="true" hidden>Show trace</button><span id="step-count" class="step-badge">Ready</span></div><div id="visualization" class="visualization"><p class="empty-state">Run an example to begin.</p></div><div class="narration" aria-live="polite" aria-atomic="true"><span class="narration-marker" aria-hidden="true"></span><div><span class="sr-only" id="decision-label">Current decision</span><p id="narration">Follow one decision at a time.</p></div></div><div class="playback-strip"><div class="player"><div class="player-buttons"><button id="first" class="icon-button" aria-label="First step">↤</button><button id="previous" class="icon-button" aria-label="Previous step">←</button><button id="play" class="button primary" aria-label="Play animation">▶ Play</button><button id="next" class="icon-button" aria-label="Next step">→</button><button id="last" class="icon-button" aria-label="Last step">↦</button></div><label class="speed-label"><span class="sr-only">Speed</span><select id="speed"><option value="1600">Slow</option><option value="950" selected>Normal</option><option value="400">Fast</option></select></label></div><label for="timeline" class="sr-only">Execution step</label><input id="timeline" type="range" min="0" max="0" value="0" disabled><div class="result-row"><span>Result</span><output id="result">Run an example</output></div></div></section>
+      <section class="visual-panel" aria-labelledby="visual-heading"><div class="canvas-header"><h2 id="visual-heading">Execution</h2><span id="scene-kind" class="subtle-tag">Array &amp; pointers</span><button id="toggle-scene" class="button quiet scene-mode-toggle" aria-pressed="true" hidden>Show trace</button><span id="step-count" class="step-badge">Ready</span></div><div class="lesson-stage">
+        <div id="main-canvas"><div id="visualization" class="visualization"><p class="empty-state">Run an example to begin.</p></div></div>
+        <aside class="live-panel" aria-label="Algorithm breakdown">
+          <div class="live-heading"><h3>Live logic</h3><span id="logic-phase"></span><button id="expand-logic" class="text-button" aria-controls="pseudocode" aria-expanded="false">All steps</button></div>
+          <ol id="pseudocode" class="live-steps"></ol>
+          <div id="live-values" class="live-values"></div>
+        </aside>
+      </div><div class="narration" aria-live="polite" aria-atomic="true"><span class="narration-marker" aria-hidden="true"></span><div><span class="sr-only" id="decision-label">Current decision</span><p id="narration">Follow one decision at a time.</p></div></div><div class="playback-strip"><div class="player"><div class="player-buttons"><button id="first" class="icon-button" aria-label="First step">↤</button><button id="previous" class="icon-button" aria-label="Previous step">←</button><button id="play" class="button primary" aria-label="Play animation">▶ Play</button><button id="next" class="icon-button" aria-label="Next step">→</button><button id="last" class="icon-button" aria-label="Last step">↦</button></div><label class="speed-label"><span class="sr-only">Speed</span><select id="speed"><option value="1600">Slow</option><option value="950" selected>Normal</option><option value="400">Fast</option></select></label></div><label for="timeline" class="sr-only">Execution step</label><input id="timeline" type="range" min="0" max="0" value="0" disabled><div class="result-row"><span>Result</span><output id="result">Run an example</output></div></div></section>
+      <div id="coach-next" class="coach-next" hidden><div><h3 id="next-idea"></h3><p id="next-detail"></p></div><button id="next-stage" class="button primary"></button></div>
       <p id="story-prediction" class="story-prediction" hidden></p>
-      <details class="thinking-details" id="thinking-details"><summary>Follow the logic <span class="detail-hint" id="current-line"></span></summary><div class="thinking-content"><ol id="pseudocode" class="pseudocode"></ol><div id="variables" class="variables"></div></div></details>
+      <details class="thinking-details" id="thinking-details"><summary>All variables and step history</summary>
+        <div class="thinking-content"><div><p class="small-note">Recorded steps by line of logic. Tap a bar to jump to its next appearance.</p><div id="history-bars"></div></div>
+        <div id="variables" class="variables"></div></div>
+      </details>
+      <section id="deeper" hidden>
+        <div class="study-columns">
+          <section class="pattern-study"><span class="guide-label">The pattern</span><h3 id="pattern-title"></h3><p id="pattern-notice"></p><p id="pattern-keep"></p></section>
+          <section class="pitfall-study"><span class="guide-label">Watch out</span><h3 id="edge-title"></h3><p id="pitfall"></p><button id="play-edge" class="text-button">Play edge case →</button></section>
+        </div>
+        <details class="thinking-details" id="scale-panel" open>
+          <summary>How the approaches scale</summary><div id="growth-chart"></div>
+        </details>
+        <div id="connections"></div>
+      </section>
       <details class="save-editor"><summary>Save this example</summary><div class="save-editor-body"><label class="sr-only" for="scenario-name">Lesson name</label><input id="scenario-name" class="text-input" maxlength="160" placeholder="Give this example a name"><button id="save-scenario" class="button secondary">Save lesson</button></div></details>
     </section>
-    <section id="view-problem" class="lesson-view reading-view" role="tabpanel" aria-labelledby="tab-problem" hidden><div id="problem-statement"></div><div class="reference-row"><a id="question-link" target="_blank" rel="noopener noreferrer">NeetCode question ↗</a><a id="solution-link" target="_blank" rel="noopener noreferrer">Reference solutions ↗</a></div><details class="reference-details"><summary>About this learning model</summary><p id="source-coverage"></p><p class="small-note">Original learning statements and teaching implementations. Visualization input limits may be smaller than the original problem constraints.</p></details></section>
+    <section id="view-problem" class="lesson-view" role="tabpanel" aria-labelledby="tab-problem">
+      <section id="lesson-intro" hidden>
+        <div class="intro-hero">
+          <div class="intro-copy">
+            <span class="guide-label">The challenge</span><p id="intro-goal"></p>
+            <h3>Break it down</h3>
+            <div id="intro-fields"></div>
+            <div class="intro-return"><strong>Return</strong><span id="intro-return"></span></div>
+            <div class="first-idea"><h3>First idea</h3><p id="first-principle"></p></div>
+            <div class="intro-start"><button class="button primary" id="start-lesson">Start solving →</button><button class="button quiet" id="intro-custom">Change input</button></div>
+          </div>
+          <section id="intro-demo" aria-label="Animated example">
+            <div id="preview-canvas"></div>
+            <div class="intro-narrative"><strong id="preview-logic"></strong><span id="preview-caption"></span></div>
+            <div class="intro-tools"><button id="preview-play" class="button secondary">▶ Play example</button><button id="preview-back" class="icon-button" aria-label="Previous example step">←</button><span id="preview-count"></span><button id="preview-next" class="icon-button" aria-label="Next example step">→</button></div>
+          </section>
+        </div>
+        <div class="intro-map"><h3>How the solution evolves</h3><div id="intro-route" class="lesson-route"></div></div>
+      </section>
+      <div id="statement-wrap" class="reading-view"><div id="problem-statement"></div><div class="reference-row"><a id="question-link" target="_blank" rel="noopener noreferrer">NeetCode question ↗</a><a id="solution-link" target="_blank" rel="noopener noreferrer">Reference solutions ↗</a></div><details class="reference-details"><summary>About this learning model</summary><p id="source-coverage"></p><p class="small-note">Original learning statements and teaching implementations. Visualization input limits may be smaller than the original problem constraints.</p></details></div></section>
     <section id="view-code" class="lesson-view code-view" role="tabpanel" aria-labelledby="tab-code" hidden><div class="code-toolbar"><div><h2>Python solution</h2><p class="small-note">Python 3.10+ · the selected algorithm, with runnable helpers included.</p></div><div class="python-actions"><button id="download-python" class="button quiet">Download .py</button><button id="copy-code" class="button secondary">Copy Python</button></div></div><pre class="source-view"><code id="algorithm-source"></code></pre><details class="code-help"><summary>How to read this code</summary><p>Each solution accepts the input object shown in Custom input. Copy Python and Download .py include its imports, helpers and a <code>solve(input_data)</code> entry point. The downloaded script reads JSON from standard input and prints the answer. All implementations use the Python standard library. Complexity labels describe the core algorithm; input validation, lab copies and saved animation frames use additional space. Follow the logic connects each algorithm to the visual steps.</p></details></section>
     <section id="view-practice" class="lesson-view reading-view" role="tabpanel" aria-labelledby="tab-practice" hidden><div class="reading-heading"><h2>Make the idea stick</h2><p>Predict an update, explain the invariant, and compare the tradeoffs.</p></div><div id="questions"></div><label for="learning-notes" class="field-label">Your notes</label><textarea id="learning-notes" class="text-input" rows="3" placeholder="What made this approach click?"></textarea><p class="small-note">Saved on your device. Revealing an answer does not mark the problem mastered.</p></section>
     <footer class="workspace-footer"><span id="storage-status">Device-local storage</span><button class="text-button" id="request-persistence">Keep data on this device</button><span id="build-info">Free and local</span></footer>
     </div>
     <section id="companies-view" aria-label="Company practice" hidden></section>
   </main>
-  <dialog id="browse-dialog" class="browse-dialog"><div class="dialog-heading"><div><h2>NeetCode 150</h2><p id="coverage">Loading curriculum…</p></div><button class="icon-button" data-close="browse-dialog" aria-label="Close problem browser">×</button></div><div class="coverage-track"><span id="coverage-bar"></span></div><label class="search-field"><span class="sr-only">Search problems</span><input id="search" type="search" placeholder="Search a problem or pattern…" autocomplete="off"></label><label class="sr-only" for="category">Filter by topic</label><select id="category" class="category-select"><option value="">All topics</option></select><nav id="problem-list" class="problem-list" aria-label="NeetCode problems"></nav><p class="small-note">All content runs locally. No account or API key.</p></dialog>
+  <dialog id="browse-dialog" class="browse-dialog" aria-labelledby="browse-title">
+    <div class="dialog-heading">
+      <div><h2 id="browse-title">Browse problems</h2><p id="coverage" role="status">Loading lessons…</p></div>
+      <button class="icon-button" data-close="browse-dialog" aria-label="Close problem browser">×</button>
+    </div>
+    <div class="coverage-track"><span id="coverage-bar"></span></div>
+    <label class="search-field"><span class="sr-only">Search lessons</span><input id="search" type="search" placeholder="Search a problem or pattern…" autocomplete="off"></label>
+    <div class="lesson-filters">
+      <select id="collection" class="category-select" aria-label="Collection or order">
+        <option value="all">All lessons</option>
+        <option value="core" selected>NeetCode 150</option>
+        <option value="extras">Company additions</option>
+        <option value="ranked">Most companies</option>
+      </select>
+      <select id="category" class="category-select" aria-label="Filter by topic"><option value="">All topics</option></select>
+    </div>
+    <nav id="problem-list" class="problem-list" aria-label="Playable problems"></nav>
+    <p class="small-note">Press Enter to open the first match. Use Companies for the full company catalog.</p>
+  </dialog>
   <dialog id="library-dialog"><div class="dialog-heading"><h2>Saved lessons</h2><button class="icon-button" data-close="library-dialog" aria-label="Close saved lessons">×</button></div><p class="dialog-description">Reopen an example and regenerate its steps locally.</p><div id="saved-list"></div><div class="dialog-actions"><button id="export-backup" class="button secondary">Export backup</button><label class="button secondary file-label">Import file<input type="file" id="import-backup" accept="application/json,.json" class="sr-only"></label></div></dialog>
-  <dialog id="community-dialog"><div class="dialog-heading"><h2>Contribute an example</h2><button class="icon-button" data-close="community-dialog" aria-label="Close contribution window">×</button></div><p class="dialog-description">Share saved inputs and teaching notes. New algorithms are reviewed and bundled in a new release.</p><p class="contribution-callout">Contribution files include your saved notes and responses. Review them before sharing.</p><button id="export-contribution" class="button primary">Export saved examples</button><div class="panel-separator"></div><label class="field-label" for="repository-url">Your GitHub repository (optional)</label><input id="repository-url" class="text-input" type="url" placeholder="https://github.com/your-name/dsa-visual-lab"><div class="dialog-actions"><button class="button secondary" id="save-repository">Save repository</button><a id="contribution-issue" class="button secondary" target="_blank" rel="noopener noreferrer" hidden>Open contribution issue ↗</a></div><p class="small-note">Attach the file to an issue or follow CONTRIBUTING.md. Nothing is uploaded automatically.</p></dialog>
+  <dialog id="community-dialog"><div class="dialog-heading"><h2>Contribute an example</h2><button class="icon-button" data-close="community-dialog" aria-label="Close contribution window">×</button></div><p class="dialog-description">Share saved inputs and teaching notes. New algorithms are reviewed and bundled in a new release.</p><p class="contribution-callout">Contribution files include your saved notes and responses. Review them before sharing.</p><button id="export-contribution" class="button primary">Export saved examples</button><div class="panel-separator"></div><label class="field-label" for="repository-url">Contribution repository (change to use a fork)</label><input id="repository-url" class="text-input" type="url" placeholder="https://github.com/your-name/dsa-visual-lab"><div class="dialog-actions"><button class="button secondary" id="save-repository">Save repository</button><a id="contribution-issue" class="button secondary" target="_blank" rel="noopener noreferrer" hidden>Open contribution issue ↗</a></div><p class="small-note">Attach the file to an issue or follow CONTRIBUTING.md. Nothing is uploaded automatically.</p></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
   <noscript>This algorithm player needs JavaScript. It does not need an API key.</noscript>
 </body>

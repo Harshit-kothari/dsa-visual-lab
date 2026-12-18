@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original narrative profiles for the next five company-priority lessons.",
+  "profiles": {
+    "longest-valid-parentheses": {
+      "identity": "The bracket bridge span",
+      "focus": "A matching closing gate proves a contiguous bridge back to the remaining unmatched boundary.",
+      "prediction": "Which unmatched boundary limits the valid span ending here?",
+      "actors": [
+        "opening gate",
+        "closing gate",
+        "boundary anchor"
+      ],
+      "status": "authored-profile"
+    },
+    "maximal-square": {
+      "identity": "The expanding tile mosaic",
+      "focus": "A square footprint grows only when the current cells or three earlier corner supports certify it.",
+      "prediction": "Which neighboring support limits the next square size?",
+      "actors": [
+        "binary tile",
+        "candidate footprint",
+        "proved square"
+      ],
+      "status": "authored-profile"
+    },
+    "reverse-words-in-a-string": {
+      "identity": "The word departure train",
+      "focus": "Whole word cars change departure order while their internal letters are restored and spaces normalize.",
+      "prediction": "Which word should depart next, and are its letters in their final order?",
+      "actors": [
+        "word car",
+        "character buffer",
+        "departure platform"
+      ],
+      "status": "authored-profile"
+    },
+    "rotate-array": {
+      "identity": "The circular seat exchange",
+      "focus": "Original passengers travel between indexed seats; one may be carried outside a cycle before its seat is filled.",
+      "prediction": "Which destination receives the carried passenger next?",
+      "actors": [
+        "original passenger",
+        "indexed seat",
+        "carried item"
+      ],
+      "status": "authored-profile"
+    },
+    "maximum-profit-in-job-scheduling": {
+      "identity": "The compatible profit calendar",
+      "focus": "Each take-or-skip decision compares completed compatible prefixes or suffixes before coloring its witness jobs.",
+      "prediction": "Does taking this job plus its compatible subproblem beat skipping it?",
+      "actors": [
+        "job block",
+        "time axis",
+        "profit witness"
+      ],
+      "status": "authored-profile"
+    }
+  }
+}

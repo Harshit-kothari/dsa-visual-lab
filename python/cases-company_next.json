@@ -1,0 +1,1007 @@
+[
+  {
+    "id": "longest-valid-parentheses",
+    "approaches": [
+      {
+        "id": "index-stack",
+        "name": "Stack of unmatched boundary indices",
+        "time": "O(n)",
+        "space": "O(n)",
+        "cases": [
+          {
+            "input": {
+              "s": ")()())"
+            },
+            "output": 4
+          },
+          {
+            "input": {
+              "s": ")()())"
+            },
+            "output": 4
+          },
+          {
+            "input": {
+              "s": "(()"
+            },
+            "output": 2
+          },
+          {
+            "input": {
+              "s": ""
+            },
+            "output": 0
+          },
+          {
+            "input": {
+              "s": "()(())"
+            },
+            "output": 6
+          },
+          {
+            "input": {
+              "s": "(((("
+            },
+            "output": 0
+          }
+        ]
+      },
+      {
+        "id": "ending-dp",
+        "name": "Length of the valid substring ending here",
+        "time": "O(n)",
+        "space": "O(n)",
+        "cases": [
+          {
+            "input": {
+              "s": ")()())"
+            },
+            "output": 4
+          },
+          {
+            "input": {
+              "s": ")()())"
+            },
+            "output": 4
+          },
+          {
+            "input": {
+              "s": "(()"
+            },
+            "output": 2
+          },
+          {
+            "input": {
+              "s": ""
+            },
+            "output": 0
+          },
+          {
+            "input": {
+              "s": "()(())"
+            },
+            "output": 6
+          },
+          {
+            "input": {
+              "s": "(((("
+            },
+            "output": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maximal-square",
+    "approaches": [
+      {
+        "id": "corner-dp",
+        "name": "Largest square ending at each corner",
+        "time": "O(rows × columns)",
+        "space": "O(rows × columns)",
+        "cases": [
+          {
+            "input": {
+              "matrix": [
+                [
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0",
+                  "1",
+                  "1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0",
+                  "1",
+                  "0"
+                ]
+              ]
+            },
+            "output": 4
+          },
+          {
+            "input": {
+              "matrix": [
+                [
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0",
+                  "1",
+                  "1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0",
+                  "1",
+                  "0"
+                ]
+              ]
+            },
+            "output": 4
+          },
+          {
+            "input": {
+              "matrix": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            "output": 4
+          },
+          {
+            "input": {
+              "matrix": [
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "output": 0
+          },
+          {
+            "input": {
+              "matrix": []
+            },
+            "output": 0
+          },
+          {
+            "input": {
+              "matrix": [
+                []
+              ]
+            },
+            "output": 0
+          }
+        ]
+      },
+      {
+        "id": "grow-and-check",
+        "name": "Grow squares and inspect every cell",
+        "time": "O(rows × columns × min(rows,columns)³)",
+        "space": "O(1) algorithm workspace",
+        "cases": [
+          {
+            "input": {
+              "matrix": [
+                [
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0",
+                  "1",
+                  "1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0",
+                  "1",
+                  "0"
+                ]
+              ]
+            },
+            "output": 4
+          },
+          {
+            "input": {
+              "matrix": [
+                [
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0",
+                  "1",
+                  "1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0",
+                  "1",
+                  "0"
+                ]
+              ]
+            },
+            "output": 4
+          },
+          {
+            "input": {
+              "matrix": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            "output": 4
+          },
+          {
+            "input": {
+              "matrix": [
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "output": 0
+          },
+          {
+            "input": {
+              "matrix": []
+            },
+            "output": 0
+          },
+          {
+            "input": {
+              "matrix": [
+                []
+              ]
+            },
+            "output": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reverse-words-in-a-string",
+    "approaches": [
+      {
+        "id": "word-buffer",
+        "name": "Collect words and reverse their order",
+        "time": "O(n)",
+        "space": "O(n)",
+        "cases": [
+          {
+            "input": {
+              "s": "  the sky is blue  "
+            },
+            "output": "blue is sky the"
+          },
+          {
+            "input": {
+              "s": "  the sky is blue  "
+            },
+            "output": "blue is sky the"
+          },
+          {
+            "input": {
+              "s": "a good   example"
+            },
+            "output": "example good a"
+          },
+          {
+            "input": {
+              "s": ""
+            },
+            "output": ""
+          },
+          {
+            "input": {
+              "s": "  "
+            },
+            "output": ""
+          },
+          {
+            "input": {
+              "s": "😀 hello"
+            },
+            "output": "hello 😀"
+          }
+        ]
+      },
+      {
+        "id": "reverse-characters",
+        "name": "Reverse the character buffer, then each word",
+        "time": "O(n)",
+        "space": "O(n) lab working buffer",
+        "cases": [
+          {
+            "input": {
+              "s": "  the sky is blue  "
+            },
+            "output": "blue is sky the"
+          },
+          {
+            "input": {
+              "s": "  the sky is blue  "
+            },
+            "output": "blue is sky the"
+          },
+          {
+            "input": {
+              "s": "a good   example"
+            },
+            "output": "example good a"
+          },
+          {
+            "input": {
+              "s": ""
+            },
+            "output": ""
+          },
+          {
+            "input": {
+              "s": "  "
+            },
+            "output": ""
+          },
+          {
+            "input": {
+              "s": "😀 hello"
+            },
+            "output": "hello 😀"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rotate-array",
+    "approaches": [
+      {
+        "id": "three-reversals",
+        "name": "Reverse all, then reverse the two parts",
+        "time": "O(n)",
+        "space": "O(1) algorithm workspace; O(n) lab identity tracking",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "k": 3
+            },
+            "output": [
+              5,
+              6,
+              7,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "k": 3
+            },
+            "output": [
+              5,
+              6,
+              7,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                -1,
+                -100,
+                3,
+                99
+              ],
+              "k": 2
+            },
+            "output": [
+              3,
+              99,
+              -1,
+              -100
+            ]
+          },
+          {
+            "input": {
+              "nums": [],
+              "k": 5
+            },
+            "output": []
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                1,
+                2
+              ],
+              "k": 4
+            },
+            "output": [
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                2
+              ],
+              "k": 0
+            },
+            "output": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cycle-replacements",
+        "name": "Carry one value around each index cycle",
+        "time": "O(n)",
+        "space": "O(1) algorithm workspace; O(n) lab identity tracking",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "k": 3
+            },
+            "output": [
+              5,
+              6,
+              7,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "k": 3
+            },
+            "output": [
+              5,
+              6,
+              7,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                -1,
+                -100,
+                3,
+                99
+              ],
+              "k": 2
+            },
+            "output": [
+              3,
+              99,
+              -1,
+              -100
+            ]
+          },
+          {
+            "input": {
+              "nums": [],
+              "k": 5
+            },
+            "output": []
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                1,
+                2
+              ],
+              "k": 4
+            },
+            "output": [
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                2
+              ],
+              "k": 0
+            },
+            "output": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "destination-buffer",
+        "name": "Write each item to its destination in a buffer",
+        "time": "O(n)",
+        "space": "O(n)",
+        "cases": [
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "k": 3
+            },
+            "output": [
+              5,
+              6,
+              7,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "k": 3
+            },
+            "output": [
+              5,
+              6,
+              7,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                -1,
+                -100,
+                3,
+                99
+              ],
+              "k": 2
+            },
+            "output": [
+              3,
+              99,
+              -1,
+              -100
+            ]
+          },
+          {
+            "input": {
+              "nums": [],
+              "k": 5
+            },
+            "output": []
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                1,
+                2
+              ],
+              "k": 4
+            },
+            "output": [
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "input": {
+              "nums": [
+                1,
+                2
+              ],
+              "k": 0
+            },
+            "output": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maximum-profit-in-job-scheduling",
+    "approaches": [
+      {
+        "id": "end-time-dp",
+        "name": "End-time ordering with binary-search compatibility",
+        "time": "O(n log n)",
+        "space": "O(n) core DP; extra lab witness storage",
+        "cases": [
+          {
+            "input": {
+              "startTime": [
+                1,
+                2,
+                3,
+                3
+              ],
+              "endTime": [
+                3,
+                4,
+                5,
+                6
+              ],
+              "profit": [
+                50,
+                10,
+                40,
+                70
+              ]
+            },
+            "output": 120
+          },
+          {
+            "input": {
+              "startTime": [
+                1,
+                2,
+                3,
+                3
+              ],
+              "endTime": [
+                3,
+                4,
+                5,
+                6
+              ],
+              "profit": [
+                50,
+                10,
+                40,
+                70
+              ]
+            },
+            "output": 120
+          },
+          {
+            "input": {
+              "startTime": [
+                1,
+                2,
+                3,
+                4,
+                6
+              ],
+              "endTime": [
+                3,
+                5,
+                10,
+                6,
+                9
+              ],
+              "profit": [
+                20,
+                20,
+                100,
+                70,
+                60
+              ]
+            },
+            "output": 150
+          },
+          {
+            "input": {
+              "startTime": [],
+              "endTime": [],
+              "profit": []
+            },
+            "output": 0
+          },
+          {
+            "input": {
+              "startTime": [
+                1,
+                1,
+                1
+              ],
+              "endTime": [
+                2,
+                3,
+                4
+              ],
+              "profit": [
+                5,
+                6,
+                4
+              ]
+            },
+            "output": 6
+          },
+          {
+            "input": {
+              "startTime": [
+                1,
+                2
+              ],
+              "endTime": [
+                2,
+                3
+              ],
+              "profit": [
+                5,
+                7
+              ]
+            },
+            "output": 12
+          }
+        ]
+      },
+      {
+        "id": "start-time-memo",
+        "name": "Memoized take-or-skip search in start order",
+        "time": "O(n log n)",
+        "space": "O(n) core memo and recursion; extra lab witnesses",
+        "cases": [
+          {
+            "input": {
+              "startTime": [
+                1,
+                2,
+                3,
+                3
+              ],
+              "endTime": [
+                3,
+                4,
+                5,
+                6
+              ],
+              "profit": [
+                50,
+                10,
+                40,
+                70
+              ]
+            },
+            "output": 120
+          },
+          {
+            "input": {
+              "startTime": [
+                1,
+                2,
+                3,
+                3
+              ],
+              "endTime": [
+                3,
+                4,
+                5,
+                6
+              ],
+              "profit": [
+                50,
+                10,
+                40,
+                70
+              ]
+            },
+            "output": 120
+          },
+          {
+            "input": {
+              "startTime": [
+                1,
+                2,
+                3,
+                4,
+                6
+              ],
+              "endTime": [
+                3,
+                5,
+                10,
+                6,
+                9
+              ],
+              "profit": [
+                20,
+                20,
+                100,
+                70,
+                60
+              ]
+            },
+            "output": 150
+          },
+          {
+            "input": {
+              "startTime": [],
+              "endTime": [],
+              "profit": []
+            },
+            "output": 0
+          },
+          {
+            "input": {
+              "startTime": [
+                1,
+                1,
+                1
+              ],
+              "endTime": [
+                2,
+                3,
+                4
+              ],
+              "profit": [
+                5,
+                6,
+                4
+              ]
+            },
+            "output": 6
+          },
+          {
+            "input": {
+              "startTime": [
+                1,
+                2
+              ],
+              "endTime": [
+                2,
+                3
+              ],
+              "profit": [
+                5,
+                7
+              ]
+            },
+            "output": 12
+          }
+        ]
+      }
+    ]
+  }
+]

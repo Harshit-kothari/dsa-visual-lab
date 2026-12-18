@@ -23,7 +23,7 @@ Frames include a pseudocode line, decision message, arrays, named pointers, vari
 ### Data and availability
 
 1. Ship the entire catalog and all reviewed runner modules inside every release.
-2. Build an in-memory Map for problem and approach lookups. Search 150 entries locally.
+2. Build an in-memory Map for problem and approach lookups. Search all playable entries locally. Store the company count on each row during the build so ranking is available without loading the full dataset.
 3. Store named reusable input scenarios, approach IDs/versions, notes, questionnaire answers and progress in IndexedDB. Fall back to clearly labelled device-local storage when IndexedDB is unavailable.
 4. Export a portable JSON backup. Imports validate size, schema, known problem/approach IDs and plain data; never eval, interpret remote commands, or import executable modules.
 5. Bundle content in the extension for offline availability immediately. The website caches a complete release through a service worker; offline readiness appears only after cache success. Browser data can be cleared or evicted, so provide backup and request persistent storage where supported; do not promise absolute permanence.
@@ -53,7 +53,7 @@ Save a reusable scenario with name, input, approach, notes and question answers.
 
 ### 6. Community contributions
 
-Two contribution tracks: passive scenario/quiz packs can be exported and imported immediately; new executable algorithms require a repository pull request, review and a new application/extension release. Include a schema, contribution template, test commands and CI. Users enter their own GitHub repository URL in project settings for an issue link; no invented upstream repository. Acceptance: exported passive contribution validates, unknown algorithms are rejected, and a contributor can add an approach with tests using the guide.
+Two contribution tracks: passive scenario/quiz packs can be exported and imported immediately; new executable algorithms require a repository pull request, review and a new application/extension release. Include a schema, contribution template, test commands and CI. Link to the public project issue template by default and support a fork URL override. Acceptance: exported passive contribution validates, unknown algorithms are rejected, and a contributor can add an approach with tests using the guide.
 
 ### 7. Distribution
 
@@ -88,13 +88,23 @@ Start with bundled content + IndexedDB + repository pull requests + a free stati
 
 Pricing checked 16 December 2026, excludes taxes and usage add-ons. Sources: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits ; https://developers.cloudflare.com/workers/platform/pricing/ ; https://www.cloudflare.com/plans/developer-platform/ ; https://supabase.com/pricing ; https://supabase.com/kb/faqs/platform/free-postgres-for-side-projects ; https://learn.microsoft.com/en-us/microsoft-edge/extensions-chromium/publish/create-dev-account ; https://developer.chrome.com/docs/webstore/register . No free host guarantees unlimited usage or permanent availability. The offline release plus exportable backups removes hosting from the learning hot path.
 
+## Version 0.5 · 18 December 2026
 
-## Version0.4 implementation addendum —17 December2026
+The 150 core lessons have 542 Python implementations, covering all 519 audited reference headings. Each has a problem-specific scene, a detailed trace, a custom input editor and three practice questions. The 25 additional company lessons add 50 Python implementations. All 175 lessons share the offline player and backup format.
 
-The free release now has170 runnable problems,581 Python approach implementations, corresponding input-dependent browser traces,39 semantic scenes,170 narrative profiles and510 original questions. The full company snapshot has470 companies and3,396 problem entities, retaining all source rows and historical window labels. Python functions and independently bundled downloads use the standard library and pass the same production fixtures as the animation models. The source repository includes repeatable independent Python tests and a CLI.
+### What ships
 
-Retrieval stays local: the compact company JSON is loaded on opening Companies; the Python source bundle is loaded on first opening Code. Both are included in the integrity-checked offline release and every extension package. Custom inputs regenerate execution; saved scenarios store inputs and teaching notes rather than repeated AI responses. No database host, inference API or paid account is needed.
+- **Teaching order** starts with the challenge, inputs, return value, direct solution and its limits. Each of the 150 lessons has a guided progression through two to four runnable methods. The 391 stages are drawn from 542 selectable Python approaches. An opening thought experiment can introduce a brute force idea even where it would be impractical to animate it.
+- **Understanding the algorithm** combines a problem-specific scene, active pseudocode, changes to variables and a history of recorded decisions. Compare time and space costs, replay a counterexample, restore your input, then follow a related pattern. A growth slider compares 52 sets of single-variable costs relative to their own values at size four.
+- **Mobile access** uses [the public website](https://harshit-kothari.github.io/dsa-visual-lab/) on any network. Alternatively, `npm run phone` shares the built web folder on a private subnet. Keep the host awake for the Wi-Fi preview. Each browser origin and device has its own saved library.
 
-Remaining animation work is ordered by distinct company membership, as requested. `docs/EXPANSION.json` is the reproducible queue of3,226 pending problems. Next shared problems include Longest Valid Parentheses, Maximal Square and Reverse Words in a String. Each new pack follows catalog metadata → original task/input contract → distinct Python solutions → traced animation models → problem-shaped scene → prediction/invariant/edge-case questions → fixture/property/source checks → reviewed release. Community briefs specify this work without accepting executable uploads.
+- **Content** includes 592 Python approaches, 525 questions and 346 verified input/output examples. Each scene displays only the current execution state. The learner can switch between a scene and the trace without losing their position.
+- **Retrieval** uses a compact searchable index with precomputed company counts. The larger 470-company file loads on opening Companies. Python source loads on opening Code. Both files are available offline once the website cache is complete, and are included in the unpacked extension.
+- **Distribution** uses the public repository, automated checks, version tags and downloadable source, web and extension archives. User notes and saved examples remain local until exported.
 
-Semantic scene coverage and executable coverage remain separate:131 existing lessons still use trace layouts with their own narrative identity; they can gain dedicated scenes without changing saved inputs. Prioritize the most shared company problems when adding runners, while improving high-value scene families and reusing verified motion primitives. Update every coverage ledger when shipping a batch.
+### Next work
+
+1. Prioritize NeetCode 150. Review lesson clarity with learners, especially tradeoffs where two algorithms have the same asymptotic complexity. Company additions are paused. [The ranked queue](EXPANSION.json) preserves the 3,221 remaining problems for later.
+2. For each problem, author an original input contract, multiple Python solutions, matching instrumented browser models, a distinctive scene, and questions about predictions, invariants and edge cases. Compare outputs against independent references and test seeking, reduced motion, empty inputs and large teaching inputs.
+3. Check extension installation, usability on physical devices and readability with learners. Store listings and a hosted site remain optional. Continue publishing updates with portable backups.
+4. Keep optional AI authoring, cloud synchronization and system design simulation separate from the free DSA player. None is required to run lessons.

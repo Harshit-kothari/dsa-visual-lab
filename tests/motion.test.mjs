@@ -11,7 +11,7 @@ test('scrubbing and reduced-motion updates skip all geometry measurements', asyn
     assert.ok(updated); assert.equal(result.value, 7); assert.deepEqual(result.jobs, []); await result.finished;
   }
 });
-function actor(key, { x = 0, y = 0, width = 40, height = 40, role = 'cell', value = '1', tag = 'div', attributes = {}, view = null } = {}) {
+function actor(key, { x = 0, y = 0, width = 40, height = 40, role = 'cell', value = '1', tag = 'div', attributes = {}, view = null, screenCTM = null } = {}) {
   const calls = [];
   return {
     dataset: { motionKey: key, motionRole: role, motionValue: value },
@@ -20,6 +20,7 @@ function actor(key, { x = 0, y = 0, width = 40, height = 40, role = 'cell', valu
     getBoundingClientRect: () => ({ left: x, top: y, width, height }),
     getAttribute: name => attributes[name] === undefined ? null : String(attributes[name]),
     setAttribute(name, value) { attributes[name] = Number(value); },
+    ...(screenCTM ? { getScreenCTM: typeof screenCTM === 'function' ? screenCTM : () => screenCTM } : {}),
     animate(frames, timing) { const call = { frames, timing, cancelled: false }; calls.push(call); return { finished: Promise.resolve(), cancel() { call.cancelled = true; } }; }
   };
 }
@@ -103,6 +104,75 @@ test('nested keyed children subtract parent movement rather than moving twice', 
   child2.parentElement = { closest: () => parent2 }; container.nodes = [parent2, child2];
   playMotion(container, before);
   assert.equal(parent2.calls.length, 1); assert.equal(child2.calls.length, 0);
+});
+
+test('scaled SVG pointers convert client movement into viewBox user units without matrix translation', () => {
+  const initial = actor('svg-pointer', { x: 10, y: 30, role: 'pointer', tag: 'g' });
+  let matrixReads = 0;
+  const next = actor('svg-pointer', { x: 60, y: 50, role: 'pointer', tag: 'g', screenCTM: () => { matrixReads++; return { a: .5, b: 0, c: 0, d: .5, e: 1200, f: 900 }; } });
+  const container = root([initial]); animateUpdate(container, () => { container.nodes = [next]; });
+  assert.equal(next.calls[0].frames[0].transform, 'translate(-100px, -40px)');
+  assert.equal(next.calls[0].frames[1].transform, 'none');
+  assert.equal(matrixReads, 1);
+});
+
+test('rotated SVG groups use the inverse linear matrix for their movement vector', () => {
+  const first = actor('rotated-group', { x: 10, y: 30, tag: 'g' });
+  const next = actor('rotated-group', { x: 30, y: 70, tag: 'g', screenCTM: { a: 0, b: 2, c: -2, d: 0, e: 501, f: 337 } });
+  const container = root([first]); animateUpdate(container, () => { container.nodes = [next]; });
+  assert.equal(next.calls[0].frames[0].transform, 'translate(-20px, 10px)');
+});
+
+test('nested SVG groups subtract screen movement before applying the child coordinate conversion', () => {
+  const parent = actor('svg-parent', { x: 0, y: 0, tag: 'g' });
+  const child = actor('svg-child', { x: 10, y: 10, role: 'pointer', tag: 'g' });
+  const follower = actor('svg-follower', { x: 20, y: 20, tag: 'g' });
+  child.parentElement = follower.parentElement = { closest: () => parent };
+  const container = root([parent, child, follower]), before = captureMotion(container);
+  const parent2 = actor('svg-parent', { x: 50, y: 20, tag: 'g', screenCTM: { a: .5, b: 0, c: 0, d: .5, e: 100, f: 200 } });
+  const child2 = actor('svg-child', { x: 70, y: 40, role: 'pointer', tag: 'g', screenCTM: { a: .25, b: 0, c: 0, d: .5, e: 200, f: 300 } });
+  const follower2 = actor('svg-follower', { x: 70, y: 40, tag: 'g', screenCTM: { a: .5, b: 0, c: 0, d: .5, e: 100, f: 200 } });
+  child2.parentElement = follower2.parentElement = { closest: () => parent2 }; container.nodes = [parent2, child2, follower2];
+  playMotion(container, before);
+  assert.equal(parent2.calls[0].frames[0].transform, 'translate(-100px, -40px)');
+  assert.equal(child2.calls[0].frames[0].transform, 'translate(-40px, -20px)');
+  assert.equal(follower2.calls.length, 0, 'A child carried entirely by its parent must not move twice');
+});
+
+test('SVG window rectangles tween user-unit geometry instead of client-pixel CSS dimensions', async () => {
+  let nextId = 0; const callbacks = new Map();
+  const view = { requestAnimationFrame(callback) { callbacks.set(++nextId, callback); return nextId; }, cancelAnimationFrame(id) { callbacks.delete(id); }, matchMedia: () => ({ matches: false }) };
+  const initial = actor('svg-water', { x: 10, y: 15, width: 20, height: 5, tag: 'rect', role: 'window', attributes: { x: 20, y: 30, width: 40, height: 10 }, view });
+  const attributes = { x: 60, y: 10, width: 80, height: 60 };
+  const next = actor('svg-water', { x: 30, y: 5, width: 40, height: 30, tag: 'rect', role: 'window', attributes, view, screenCTM: () => { throw new Error('Numeric geometry must not also use FLIP'); } });
+  const container = root([initial], view), result = animateUpdate(container, () => { container.nodes = [next]; }, { duration: 400 });
+  assert.equal(result.jobs.length, 1); assert.equal(result.jobs[0].kind, 'geometry'); assert.equal(next.calls.length, 0);
+  assert.deepEqual(attributes, { x: 20, y: 30, width: 40, height: 10 });
+  callbacks.get(1)(0); callbacks.get(2)(200);
+  assert.ok(attributes.width > 40 && attributes.width < 80); assert.ok(attributes.height > 10 && attributes.height < 60);
+  assert.ok(attributes.x > 20 && attributes.x < 60); assert.ok(attributes.y < 30 && attributes.y > 10);
+  result.cancel(); await result.finished;
+  assert.deepEqual(attributes, { x: 60, y: 10, width: 80, height: 60 });
+});
+
+test('numeric SVG pointer and cell actors never combine attribute motion with a second transform', () => {
+  for (const role of ['pointer', 'cell']) {
+    const callbacks = []; const view = { requestAnimationFrame(fn) { callbacks.push(fn); return callbacks.length; }, cancelAnimationFrame() {}, matchMedia: () => ({ matches: false }) };
+    const first = actor(`geometry-${role}`, { tag: 'text', role, x: 0, attributes: { x: 0, y: 10 }, view });
+    const next = actor(`geometry-${role}`, { tag: 'text', role, x: 50, attributes: { x: 100, y: 10 }, view });
+    const container = root([first], view), result = animateUpdate(container, () => { container.nodes = [next]; });
+    assert.equal(result.jobs[0].kind, 'geometry'); assert.equal(next.calls.length, 0); result.cancel();
+  }
+});
+
+test('SVG coordinate reads remain within the actor limit and singular transforms stay finite', () => {
+  let reads = 0;
+  const initial = Array.from({length: 6}, (_, i) => actor(`limited-${i}`, { tag: 'g' }));
+  const next = initial.map((_, i) => actor(`limited-${i}`, { tag: 'g', x: 50, screenCTM: () => { reads++; return { a: .5, b: 0, c: 0, d: .5 }; } }));
+  const container = root(initial); animateUpdate(container, () => { container.nodes = next; }, { maxActors: 2 });
+  assert.equal(reads, 2); assert.equal(next.filter(node=>node.calls.length).length, 2);
+  const singular = actor('singular', { x: 30, tag: 'g', screenCTM: { a: 0, b: 0, c: 0, d: 0 } }), one = root([actor('singular', {tag: 'g'})]);
+  animateUpdate(one, () => { one.nodes = [singular]; }); assert.equal(singular.calls.length, 0);
 });
 
 test('interrupted playback cancels only motion owned by the controller', () => {

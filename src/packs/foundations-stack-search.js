@@ -6,7 +6,7 @@ function text(v, name = 's', limit = 100) { need(typeof v === 'string' && v.leng
 function sorted(v, name = 'nums') { const a = list(v, name); need(a.every((x, i) => !i || a[i - 1] <= x), `${name} must be sorted in ascending order.`); return a; }
 function rotated(v, nonempty = false) { const a = list(v); need(!nonempty || a.length > 0, 'nums must not be empty.'); need(new Set(a).size === a.length, 'nums must contain distinct values.'); let drops = 0; for (let i = 0; i < a.length; i++) if (a[i] > a[(i + 1) % a.length]) drops++; need(drops <= 1, 'nums must be a rotation of a strictly increasing array.'); return a; }
 function frame(emit, line, message, arrays = {}, vars = {}, pointers = {}) { emit({ line, message, arrays, vars, pointers }); }
-function approach(id, name, time, space, idea, steps, run) { return { id, name, time, space, idea, steps, sourceCode:Function.prototype.toString.call(run), run(input, emit = () => {}) { frame(emit, 0, 'Read and validate the custom input.'); return run(input, emit); } }; }
+function approach(id, name, time, space, idea, steps, run) { return { id, name, time, space, idea, steps, sourceCode:Function.prototype.toString.call(run), run(input, emit = () => {}) { return run(input, emit); } }; }
 // Bundled original equivalent of a standard-library lower_bound/bisect_left primitive.
 // The caller supplies comparison and observation hooks; JavaScript has no native bisect.
 function libraryLowerBound(array, value, observe = () => {}, compare = (a, b) => a - b) { let low = 0, high = array.length; while (low < high) { const middle = low + Math.floor((high - low) / 2); observe({ low, middle, high }); if (compare(array[middle], value) < 0) low = middle + 1; else high = middle; } return low; }

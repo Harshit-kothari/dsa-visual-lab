@@ -1,0 +1,151 @@
+/* Company state lessons. The shared motion layer handles displacement and reduced motion. */
+.cs-view {
+  --cs-ink: #324861;
+  --cs-muted: #596c83;
+  --cs-blue: #416daf;
+  --cs-light: #e5effe;
+  --cs-green: #236949;
+  --cs-mint: #def2e9;
+  --cs-border: #d2dfed;
+  color: var(--cs-ink);
+  width: 100%;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.cs-view * { box-sizing: border-box }
+.cs-view small, .cs-empty { color: var(--cs-muted); font-size: 11px }
+.cs-view strong { font-weight: 600; overflow-wrap: anywhere }
+.cs-strip { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px }
+.cs-stats { gap: 12px 28px; margin-top: 15px }
+.cs-stats:empty { display: none }
+.cs-stat, .cs-slot, .cs-room, .cs-book, .cs-register, .cs-term {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.cs-stat strong { font-size: 15px }
+.cs-caption { margin: 15px auto 0; max-width: 630px; color: var(--cs-muted); line-height: 1.6; font-size: 12px; text-wrap: pretty }
+
+/* Search bookmarks sit on the same indexed spines throughout both passes. */
+.cs-shelf { gap: 35px 4px; padding: 10px 0 24px }
+.cs-book {
+  position: relative;
+  min-width: 48px;
+  padding: 20px 8px 7px;
+  border: 1px solid var(--cs-border);
+  border-bottom-width: 4px;
+  background: #f3f6fb;
+  border-radius: 5px 5px 3px 3px;
+  min-height: 74px;
+}
+.cs-book.cs-faded { background: #fff; border-color: #e4e9ef; color: #64758b }
+.cs-book.cs-stop { border: 1px dashed #96a8c0 }
+.cs-book.cs-probe { border-color: #6891be; background: var(--cs-light) }
+.cs-book.cs-match, .cs-digit.cs-match { background: var(--cs-mint); color: var(--cs-green); border-color: #82b59d }
+.cs-ribbon { position: absolute; font-size: 10px; line-height: 1.5; font-weight: 600 }
+.cs-left, .cs-right { color: #fff; top: -4px; padding: 1px 0 7px; width: 16px; clip-path: polygon(0 0,100% 0,100% 100%,50% 80%,0 100%) }
+.cs-left { left: 4px; background: var(--cs-blue) }
+.cs-right { right: 4px; background: var(--cs-green) }
+.cs-read { bottom: -24px; color: var(--cs-blue) }
+
+/* The lower rail accepts folded digits with the original digit keys. */
+.cs-fold-board { position: relative; display: grid; gap: 10px 3px; margin: 25px auto 15px }
+.cs-digit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 45px;
+  font: 600 19px ui-monospace, monospace;
+  background: #f3f6fb;
+  border: 1px solid var(--cs-border);
+  border-radius: 6px;
+}
+.cs-digit small { position: absolute; top: -18px }
+.cs-digit.cs-differ { color: #954535; background: #fff1ea; border-color: #e6b19f }
+.cs-digit.cs-reflected { background: var(--cs-light); color: #315a91 }
+.cs-crease { grid-row: 2; grid-column: 1/-1; margin-top: -6px; border-top: 1px dashed #8aabc4; height: 42px }
+
+/* Ridge and stock charts use the same responsive coordinates. */
+.cs-chart { display: block; max-width: 100%; height: auto; margin: auto; overflow: visible }
+.cs-reading, .cs-axis { font: 12px system-ui; fill: var(--cs-ink); text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round }
+.cs-axis { font-size: 10px; fill: var(--cs-muted) }
+.cs-land { fill: #d1e7df; fill-opacity: .7 }
+.cs-crest, .cs-slope, .cs-history, .cs-rise, .cs-skip { fill: none; stroke: #548576; stroke-linejoin: round; stroke-linecap: round; stroke-width: 2 }
+.cs-valley { fill: #eaf2ff; stroke: #adcaed; stroke-dasharray: 4 3 }
+.cs-slope { stroke-width: 4; stroke: var(--cs-blue) }
+.cs-focus { fill: var(--cs-blue) }
+.cs-hiker { fill: none; stroke: var(--cs-blue); stroke-width: 2 }
+.cs-summit { fill: #de7754; stroke: #a25539; stroke-width: 1.5 }
+.cs-dot { fill: #849db5 }
+.cs-gridline { stroke: #edf1f4 }
+.cs-history { stroke: #6685ac }
+.cs-ahead { stroke: #a4b6cc; stroke-dasharray: 4 4; stroke-width: 2 }
+.cs-day { stroke: #557193; stroke-dasharray: 3 3 }
+.cs-traded { fill: #37557d }
+.cs-rise, .cs-skip { stroke: #38936f; stroke-width: 5 }
+.cs-skip { stroke: #bb7953 }
+
+/* One paper tape, with either a stack of signed terms or two registers. */
+.cs-tape {
+  margin: 0 auto 25px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 12px 18px;
+  gap: 13px 3px;
+  background: #faf8f1;
+  border-block: 2px dotted #dfd8c4;
+  font: 16px ui-monospace, monospace;
+}
+.cs-expression, .cs-token { overflow-wrap: anywhere; max-width: 100% }
+.cs-token { position: relative; padding: 4px 6px; border-radius: 5px }
+.cs-token.cs-active { background: #fae0a7; color: #664414 }
+.cs-read-token { color: #7b735d }
+.cs-needle { position: absolute; bottom: -10px; left: calc(50% - 5px); border: 5px solid transparent; border-bottom: 7px solid #84602b }
+.cs-stack { margin: auto; width: fit-content; max-width: 100%; padding: 0 8px 5px; border-bottom: 3px solid #adbcd1 }
+.cs-register, .cs-term { min-width: 70px; max-width: 100%; padding: 8px 13px; border-radius: 6px; border: 1px solid var(--cs-border); background: #f3f6fb }
+.cs-term.cs-open, .cs-register:last-child { border-color: #8caedb; background: var(--cs-light) }
+.cs-register { min-width: min(130px, 42%); padding: 13px }
+.cs-register strong, .cs-term strong { max-width: 100%; font-size: 16px }
+
+/* The sampled ball and its directory entry have separate motion identities. */
+.cs-command { margin: 0 auto 16px; gap: 6px 13px }
+.cs-command strong { font-family: ui-monospace, monospace }
+.cs-response { color: var(--cs-green) }
+.cs-pouch {
+  width: fit-content;
+  max-width: 100%;
+  min-width: min(220px, 100%);
+  min-height: 95px;
+  padding: 14px 20px;
+  margin: auto;
+  border-radius: 7px 7px 34px 34px;
+  border: 2px solid #bdcfdf;
+  border-block-width: 4px 2px;
+  background: #f1f6fb;
+}
+.cs-ball {
+  display: grid;
+  place-items: center;
+  min-width: 45px;
+  height: 45px;
+  padding: 0 9px;
+  background: radial-gradient(circle at 35% 23%, #f9fcff 5%, #d7e6f6 65%, #c3d8ed);
+  border: 1px solid #95b5d7;
+  border-radius: 50%;
+}
+.cs-ball.cs-drawn { background: #f9e8b9; outline: 2px solid #b7862d; outline-offset: 2px; border-color: transparent; color: #714813 }
+.cs-directory { margin-top: 14px }
+.cs-directory span { background: #eef2f8; border-radius: 5px; padding: 5px 8px; font-size: 12px }
+
+/* Ordered bucket floors. Left-to-right reflects actual bucket iteration order. */
+.cs-building { margin: auto; width: fit-content; min-width: min(280px, 100%); max-width: 100%; border-bottom: 3px solid #a6b8cc }
+.cs-building > .cs-empty { border: 1px dashed var(--cs-border); padding: 25px }
+.cs-floor { display: grid; grid-template-columns: 48px 1fr; border-bottom: 1px solid #b8cbdd; background: #f3f7fb }
+.cs-level { display: grid; place-items: center; background: #e2eaf4; color: #41638a }
+.cs-min .cs-level { background: #faedcf; color: #775113 }
+.cs-rooms { justify-content: flex-start; padding: 8px 10px 0 }
+.cs-room { background: white; border: 1px solid #c2d2e5; border-bottom: none; border-radius: 7px 7px 0 0; padding: 7px 9px; min-width: 74px }
+.cs-room.cs-touched { background: var(--cs-mint); border-color: #98c2af; color: var(--cs-green) }

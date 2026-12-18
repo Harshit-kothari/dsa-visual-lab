@@ -1,3 +1,10 @@
+@import url('./src/scenes-company-next.css');
+@import url('./src/scenes-company-words.css');
+@import url('./src/scenes-company-arrays.css');
+@import url('./src/scenes-company-state.css');
+@import url('./src/scenes-foundations.css');
+@import url('./src/scenes-structures.css');
+@import url('./src/scenes-optimization.css');
 /* Problem-shaped scenes use the same quiet palette as the trace workspace. */
 .story-scene{width:100%;max-width:1000px;margin:auto;color:var(--text);padding:4px 4px 10px;box-sizing:border-box;--story-blue:#6b96bb;--story-water:#a9d2e8;--story-green:#81aea1;--story-line:#dde3eb;--story-soft:#f1f4f8}
 .story-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin:0 0 24px}.story-heading h3{font-size:15px;font-weight:600;margin:0;letter-spacing:-.02em}.story-heading>span{font-size:11px;color:var(--muted)}
@@ -21,3 +28,64 @@
 @media(max-width:600px){.story-heading{margin-bottom:20px}.story-heading>span{font-size:10px}.story-metrics{gap:14px 20px}.story-metric>span{font-size:9px}.rain-landscape{margin-left:0;margin-right:0}.rain-height,.rain-water>span{font-size:9px}.rain-pointer{font-size:8px}.story-street{gap:13px}.story-house{min-width:39px;height:49px}.house-value{font-size:16px}.story-calendar{margin:0 5px}.calendar-event{font-size:8px}.weather-days{gap:6px}.weather-day{padding:8px 5px;min-width:47px}.banana-grove{gap:7px}.banana-pile{min-width:43px;padding-left:5px;padding-right:5px}.bracket-workbench{gap:20px}.story-step{min-width:29px}.step-cost{font-size:7px}.story-caption{font-size:10px}.story-board{gap:3px}.word-board{gap:5px}.robot-flag{font-size:6px}}
 .story-house.is-excluded{opacity:.32}.stone-distance{position:absolute;bottom:-16px;font-size:7px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.rain-drops{display:none}.story-scene *{animation:none!important;transition:none!important}}
+
+/* Trapping rain water. The upper rail follows j, the lower pin holds i. */
+.story-rainwater .pool-scroll { overflow-x:auto; scrollbar-width:thin; padding:0 2px 4px }
+.story-rainwater .pool-plot { width:100% }
+.story-rainwater .rain-landscape { height:209px; margin:0 0 27px; padding-top:35px }
+.story-rainwater .pool-empty { align-self:center; text-align:center; color:#627589; font-size:12px }
+.story-rainwater .rain-column.is-current { outline:none }
+.story-rainwater .rain-height.pool-low { top:-14px; color:#53667e }
+.story-rainwater .rain-height,.story-rainwater .rain-water>span { font-size:11px; color:#203b56; font-weight:550 }
+.story-rainwater .rain-index { bottom:-18px; color:#5b6d80; font-size:10px }
+.story-rainwater .rain-pointer { top:-27px; left:0; width:100%; transform:none; text-align:center; font-size:11px; color:#3e5892 }
+.story-rainwater .pool-sweep { position:absolute; height:3px; top:11px; border-radius:4px; background:#8dbdb5 }
+.story-rainwater .pool-inspector { position:absolute; top:3px; margin-left:-9px; background:#287970; color:white; width:18px; height:18px; line-height:17px; text-align:center; font-size:14px; border-radius:50%; z-index:4 }
+.story-rainwater .pool-cursor { position:absolute; inset:-9px 0 0; border-left:1px solid #2d837c; border-right:1px solid #2d837c; background:#37958916; z-index:3; border-radius:4px 4px 0 0 }
+.story-rainwater .pool-target { position:absolute; top:32px; bottom:-21px; border:2px dashed #4e66a2; border-radius:5px; z-index:4; background:#5468bf09 }
+.story-rainwater .pool-target b { position:absolute; top:-12px; left:50%; margin-left:-7px; background:#475f9e; color:white; border-radius:5px; width:14px; height:15px; font:italic 600 11px/14px Georgia,serif; text-align:center }
+.story-rainwater .pool-measure { position:absolute; z-index:3; height:0; border-top:2px dashed #465e97 }
+.story-rainwater .pool-east { border-color:#207a71 }
+.story-rainwater .pool-new-layer { position:absolute; inset:0 0 auto; background:repeating-linear-gradient(120deg,transparent 0 6px,#ffffff59 6px 9px) }
+.story-rainwater .pool-cache { display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); text-align:center; gap:1px; font-size:10px; font-variant-numeric:tabular-nums; margin-top:2px }
+.story-rainwater .pool-cache span { padding:3px 0; border-radius:3px; background:#edf1ff; color:#375494 }
+.story-rainwater .pool-cache-right span { background:#e3f3ef; color:#236961 }
+.story-rainwater .pool-cache .pool-cache-read { font-weight:700; box-shadow:inset 0 0 0 1px currentColor }
+.story-rainwater .pool-stack { display:flex; justify-content:center; align-items:center; gap:5px; flex-wrap:wrap; font-size:11px; color:#526476 }
+.story-rainwater .pool-stack b { background:#e5ecf7; border-radius:4px; padding:3px 6px }
+.story-rainwater .pool-stack b:last-child { color:white; background:#46639a }
+.story-rainwater .story-metrics { margin-top:10px; gap:10px 16px }
+.story-rainwater .story-metric { min-width:0; gap:3px }
+.story-rainwater .story-metric>span { font-size:10px; color:#596e83 }
+.story-rainwater .story-caption,.story-stairs .story-caption { margin-top:11px; font-size:12px; color:#485e76 }
+
+/* Keep the two legal jumps visible even at 320 px. Color is paired with
+   jump lengths, position labels and the explicit addition below the board. */
+.story-stairs .stride-board { display:grid; grid-template-columns:repeat(var(--visible),minmax(0,1fr)); max-width:min(100%,calc(var(--visible)*94px)); position:relative; overflow:visible; gap:0; padding:70px 0 0; margin:0 auto; min-height:0 }
+.story-stairs .stride-board .story-step { min-width:0; margin-inline:2px; border-radius:7px 7px 2px 2px; padding:6px 1px; gap:4px; text-align:center; line-height:1.1; color:#435a73 }
+.story-stairs .stride-board .step-cost { color:#556878; font-size:10px; overflow-wrap:anywhere; white-space:normal }
+.story-stairs .stride-board .step-number { font-size:11px }
+.story-stairs .stride-board .step-ways { color:inherit; font-size:12px; font-variant-numeric:tabular-nums }
+.story-stairs .stride-board .step-ways[data-digits="long"] { overflow-wrap:anywhere; font-size:10px }
+.story-stairs .stride-board .step-traveler { top:-16px; color:#254b72; line-height:1 }
+.story-stairs .stride-board .stride-now,.story-stairs .stride-term.stride-now { background:#36567e; color:#fff; border-color:#36567e }
+.story-stairs .stride-now .step-cost { color:#fff }
+.story-stairs .stride-board .stride-far,.story-stairs .stride-term.stride-far { background:#e6eefc; border-color:#7896d0; color:#345793 }
+.story-stairs .stride-board .stride-near,.story-stairs .stride-term.stride-near { background:#ddf2eb; border-color:#65afa1; color:#18675e }
+.story-stairs .stride-arc { position:absolute; height:100px; overflow:visible; fill:none; stroke-width:2; stroke-linecap:round; pointer-events:none }
+.story-stairs .stride-hop-1 { stroke:#2c9080 }
+.story-stairs .stride-hop-2 { stroke:#5278bd }
+.story-stairs .stride-equation,.story-stairs .stride-matrix-panel { display:flex; align-items:center; justify-content:center; gap:7px; margin-top:15px; color:#547086; font-size:13px; font-variant-numeric:tabular-nums }
+.story-stairs .stride-term,.story-stairs .stride-power { display:flex; flex-direction:column; gap:4px; align-items:center; border-radius:7px; padding:6px 9px; font-size:12px; min-width:0; overflow-wrap:anywhere; text-align:center }
+.story-stairs .stride-term small { font-size:10px }
+.story-stairs .stride-matrix-panel { gap:16px; flex-wrap:wrap; padding:16px }
+.story-stairs .stride-matrix { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px; padding:5px; border-inline:2px solid #9fb3ca; border-radius:6px }
+.story-stairs .stride-matrix span { min-width:42px; padding:9px; background:#e6eef9; text-align:center; border-radius:4px }
+.story-stairs .stride-matrix .stride-answer { background:#266e66; color:white }
+.story-stairs .stride-power strong { font-size:20px }
+@media(max-width:600px) {
+  .story-rainwater .rain-height,.story-rainwater .rain-water>span { font-size:10px }
+  .story-stairs .stride-board .story-step { margin-inline:1px }
+  .story-stairs .stride-term { padding:6px 4px; font-size:11px }
+  .story-stairs .stride-equation { gap:5px }
+}

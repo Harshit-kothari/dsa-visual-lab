@@ -15,7 +15,7 @@ test('the extension catalog routes every bundled company and curriculum lesson',
   assert.deepEqual(playable.map(row => row.id).sort(), packs.map(pack => pack.id).sort());
   for (const row of playable) assert.equal(matchProblemUrl(`https://leetcode.com/problems/${row.id}/description/`, playable), row.id);
   assert.equal(problemSlugFromUrl('https://leetcode.com/problems/longest-valid-parentheses/description/'), 'longest-valid-parentheses');
-  assert.equal(matchProblemUrl('https://leetcode.com/problems/longest-valid-parentheses/', playable), null);
+  assert.equal(matchProblemUrl('https://leetcode.com/problems/remove-duplicates-from-sorted-array/', playable), null);
   for (const invalid of ['https://evil.example/problems/two-sum/', 'https://leetcode.com/problems/a%2Fb/', 'invalid']) assert.equal(problemSlugFromUrl(invalid), null);
 });
 

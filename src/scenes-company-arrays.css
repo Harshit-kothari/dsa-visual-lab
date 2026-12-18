@@ -1,0 +1,159 @@
+/* Sequence boards share spacing, while every lesson has its own actors.
+   Geometry is moved by motion.js, which also respects reduced motion. */
+.ca-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 auto 12px;
+  color: #324f68;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.ca-row b, .ca-row strong { font-weight: 600 }
+.ca-label, .ca-empty, .ca-explain { color: #627389; line-height: 1.55; font-size: 11px; text-align: center }
+.ca-label { margin: 6px 0 }
+.ca-explain { max-width: 620px; margin: 16px auto 0 }
+.ca-flag {
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: 0;
+  width: 100%;
+  font-size: 10px;
+  font-weight: 650;
+  color: #3d5ea8;
+  line-height: 1.2;
+  white-space: nowrap;
+  z-index: 1;
+}
+.ca-tape, .ca-lane, .ca-swatches, .ca-conveyor, .ca-bays, .ca-dials { padding-top: 17px; row-gap: 21px }
+.ca-amount, .ca-space, .ca-cargo, .ca-reel, .ca-bay, .ca-swatch {
+  display: grid;
+  position: relative;
+  place-items: center;
+  min-width: 40px;
+  white-space: nowrap;
+}
+
+/* Prefix entries and the current interval */
+.ca-tape { column-gap: 2px }
+.ca-amount { padding: 9px 10px 5px; background: #f0f3f7; border-bottom: 2px solid #d2dbe7 }
+.ca-amount.ca-selected { background: #dfebfb; border-color: #6a8dc4 }
+.ca-amount small { font-size: 9px; margin-top: 7px; color: #5f7186 }
+.ca-amount .ca-flag { margin: 0; font-size: 10px; color: #325aa4 }
+.ca-book { min-height: 45px }
+.ca-entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  background: repeating-linear-gradient(#fff 0 18px,#edf0f4 18px 19px);
+  border: 1px solid #d3dbe6;
+  border-left: 3px solid #c5d1e3;
+  border-radius: 4px;
+}
+.ca-entry span { font-size: 11px }
+.ca-entry.ca-hit { background: #e1f5ec; color: #246954; border-color: #80b8a4 }
+.ca-bill, .ca-zones { gap: 8px 20px; font-size: 12px }
+.ca-bill strong, .ca-verdict { color: #276d5d; padding: 6px 12px; border-radius: 20px; background: #e5f4ef }
+
+/* Cars retain their value and travel from the source to the working lane. */
+.ca-lane {
+  width: fit-content;
+  max-width: 100%;
+  padding: 19px 12px 7px;
+  background: #f4f7fa;
+  border-radius: 7px;
+  border-bottom: 2px dashed #c5d1dc;
+}
+.ca-space { min-width: 47px; height: 43px; border: 1px solid #c9d6e1; border-top: 0; border-radius: 0 0 4px 4px; padding: 4px }
+.ca-space.ca-parked { background: #e2f3eb; border-color: #9ecaba }
+.ca-space.ca-past, .ca-residue { color: #697b91; font-size: 11px }
+.ca-car {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 4px 7px;
+  min-width: 33px;
+  margin-top: 4px;
+  background: #bfd7ef;
+  color: #2f5070;
+  font-size: 11px;
+  border-radius: 6px 6px 4px 4px;
+  box-shadow: 0 -6px 0 -3px #a1bfdc;
+}
+.ca-car::before,.ca-car::after { content: ""; position: absolute; bottom: -4px; width: 7px; height: 7px; border-radius: 50%; background: #52677b }
+.ca-car::before { left: 4px }
+.ca-car::after { right: 4px }
+.ca-output .ca-car { color: #234f4a; background: #9bd4c4; box-shadow: 0 -6px 0 -3px #7eb9aa }
+.ca-zero { color: #276d5d; font-weight: 600 }
+
+/* Three paint drops, each labeled so color perception is optional. */
+.ca-ink-0 { --ca-ink: #f2afa7; --ca-edge: #d47166 }
+.ca-ink-1 { --ca-ink: #f2f2ed; --ca-edge: #adb0b7 }
+.ca-ink-2 { --ca-ink: #a6c5f0; --ca-edge: #688bbc }
+.ca-swatch { gap: 5px; padding: 7px 4px 2px; border-bottom: 2px dotted #c6d2df }
+.ca-drop { display: grid; place-items: center; width: 32px; height: 35px; border-radius: 50% 8px 50% 50%; background: var(--ca-ink); border: 1px solid var(--ca-edge); color: #374456; box-shadow: inset 0 -4px 0 #525f7010 }
+.ca-swatch.ca-dry { border-color: #74ae9a; border-bottom-style: solid; color: #286858 }
+.ca-swatch small { font-size: 11px }
+.ca-pots { gap: 14px }
+.ca-pot { display: grid; position: relative; isolation: isolate; place-items: center; width: 64px; height: 52px; border-radius: 3px 3px 12px 12px; border: 1px solid var(--ca-edge); border-top-width: 4px; overflow: hidden; font-size: 12px; font-weight: 600 }
+.ca-fill { position: absolute; bottom: 0; width: 100%; background: var(--ca-ink); z-index: -1 }
+.ca-zone { border-bottom: 2px solid #a8b8cc; padding: 3px 4px }
+.ca-zone:first-child { border-color: #d47166 }
+.ca-zone:last-child { border-color: #688bbc }
+.ca-zone:nth-child(3) { border-bottom-style: dotted }
+
+/* Opposing directions are explicit on each asteroid. */
+.ca-spaceway, .ca-queue, .ca-impact { gap: 12px; min-height: 66px }
+.ca-spaceway {
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 18px;
+  padding: 10px 22px;
+  background: radial-gradient(circle, #d7e2ed 1px, transparent 1.2px) 2px 0 / 21px 23px, #f3f7fb;
+}
+.ca-rock { display: grid; place-items: center; gap: 6px; min-width: 43px; grid-template-rows: 43px auto; font-size: 11px }
+.ca-crater {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 58% 42% 50% 50%;
+  background: radial-gradient(circle at 28% 39%, #3245542e 0 11%, transparent 12%),
+    radial-gradient(circle at 65% 59%, #32455428 0 16%, transparent 17%), #a0bdd8;
+  box-shadow: inset -4px -4px 1px #3f537025;
+}
+.ca-west .ca-crater { background-color: #e7bda3; border-radius: 43% 57% 48% 52% }
+.ca-west { color: #8b4f31 }
+.ca-burst { color: #ae503f; font-size: 24px }
+.ca-impact { width: fit-content; max-width: 100%; padding: 4px 14px; border-radius: 8px; background: #fff3ec }
+
+/* A rear lip catches each arriving crate. */
+.ca-conveyor { width: fit-content; max-width: 100%; border-bottom: 3px double #b7c5d4; padding: 17px 8px 4px; min-height: 52px; gap: 21px 6px }
+.ca-cargo { min-height: 31px; border-radius: 4px; background: #f2f5f8 }
+.ca-crate { min-width: 40px; padding: 6px; border: 1px solid #d1b98c; background: linear-gradient(90deg,#f3e1c0 42%,#e6ce9f 42% 58%,#f3e1c0 58%); color: #644e33; border-radius: 4px; font-size: 12px }
+.ca-dock { border-color: #74ae9a }
+.ca-loaded .ca-crate { background: #d4ede5; border-color: #86bba9; color: #235d50 }
+
+/* Numbered bays stay fixed as the value labels exchange places. */
+.ca-bay { gap: 6px; padding: 6px; border: 1px solid #ccd5e1; border-radius: 6px; background: #f0f4f9 }
+.ca-number { font-size: 10px }
+.ca-key { padding: 8px 10px; background: #fff; border: 1px solid #d3dce6; font-size: 13px; border-radius: 4px; min-width: 36px; box-shadow: 0 2px #d7e0ea }
+.ca-tag { padding: 0; border-color: transparent; background: transparent }
+.ca-check .ca-key { background: #dbe9fb; border-color: #7b9ecf; box-shadow: 0 2px #7b9ecf }
+.ca-checked { background: #e0f1ea; border-color: #add4c5 }
+.ca-lookup { min-height: 26px }
+
+/* Split reels move on exchange, including the exhaustive comparison mode. */
+.ca-dials { width: fit-content; max-width: 100%; margin-bottom: 14px; gap: 21px 5px }
+.ca-reel { padding: 12px 8px; min-height: 53px; background: linear-gradient(#e5ebf4, #f6f8fc 48%, #c9d5e5 50%, #eef2f8 52%, #dce5f1); border: 1px solid #c7d4e2; border-radius: 7px; color: #304f6f; font-size: 17px }
+.ca-cranked { background: linear-gradient(#d1eee5,#ebfaf4 48%,#96c4b3 50%,#e2f4ec 52%,#b2d9ce); border-color: #7db5a3 }
+@media (max-width: 520px) {
+  .ca-row { column-gap: 4px }
+  .ca-space { min-width: 39px; padding: 2px }
+  .ca-lane { padding-left: 5px; padding-right: 5px }
+  .ca-amount, .ca-reel, .ca-swatch { min-width: 33px; padding-inline: 4px }
+  .ca-reel { font-size: 14px; min-height: 43px }
+  .ca-zone { font-size: 11px }
+}

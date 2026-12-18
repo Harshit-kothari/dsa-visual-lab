@@ -1,7 +1,7 @@
 {
   "scope": "Problem-specific semantic renderers are separate from narrative profiles and algorithm coverage.",
-  "semanticScenes": 39,
-  "totalPlayableProblems": 170,
+  "semanticScenes": 175,
+  "totalPlayableProblems": 175,
   "scenes": [
     {
       "problemId": "trapping-rain-water",
@@ -236,139 +236,823 @@
       "kind": "median",
       "title": "Balance the number stream",
       "identity": "Two recorded halves meet at the median"
+    },
+    {
+      "problemId": "contains-duplicate",
+      "kind": "entry-gate",
+      "title": "The repeat turnstile",
+      "identity": "An arriving value meets recorded membership"
+    },
+    {
+      "problemId": "valid-anagram",
+      "kind": "letter-balance",
+      "title": "The letter balance",
+      "identity": "Every letter adds or removes a measured unit"
+    },
+    {
+      "problemId": "two-sum",
+      "kind": "complement-partners",
+      "title": "Find a pair that adds up",
+      "identity": "The values add up to a target. Return their indices."
+    },
+    {
+      "problemId": "group-anagrams",
+      "kind": "signature-mailboxes",
+      "title": "Signature post office",
+      "identity": "Words are filed by a recorded character fingerprint"
+    },
+    {
+      "problemId": "top-k-frequent-elements",
+      "kind": "frequency-podium",
+      "title": "The frequency finalists",
+      "identity": "Observed counts compete for k reserved places"
+    },
+    {
+      "problemId": "product-of-array-except-self",
+      "kind": "product-conveyor",
+      "title": "The bypass conveyor",
+      "identity": "Multiplication travels around one excluded position"
+    },
+    {
+      "problemId": "valid-sudoku",
+      "kind": "sudoku-inspector",
+      "title": "The Sudoku inspection lamp",
+      "identity": "One cell belongs to three independently checked units"
+    },
+    {
+      "problemId": "encode-and-decode-strings",
+      "kind": "payload-parcels",
+      "title": "The self-describing parcel tape",
+      "identity": "Length boundaries keep payload punctuation safe"
+    },
+    {
+      "problemId": "longest-consecutive-sequence",
+      "kind": "integer-bridges",
+      "title": "Bridge the integer islands",
+      "identity": "A recorded run joins adjacent number-line positions"
+    },
+    {
+      "problemId": "valid-palindrome",
+      "kind": "comparison-mirror",
+      "title": "The punctuation mirror",
+      "identity": "Current symmetric characters face one another"
+    },
+    {
+      "problemId": "two-sum-ii-input-array-is-sorted",
+      "kind": "endpoint-balance",
+      "title": "The sorted endpoint balance",
+      "identity": "Ordered weights guide a tested target pair"
+    },
+    {
+      "problemId": "3sum",
+      "kind": "zero-sum-triangle",
+      "title": "The zero-sum triangle",
+      "identity": "Three selected positions meet at one arithmetic center"
+    },
+    {
+      "problemId": "longest-substring-without-repeating-characters",
+      "kind": "uniqueness-glass",
+      "title": "A window with no repeats",
+      "identity": "A moving glass frame maintains a uniqueness ledger"
+    },
+    {
+      "problemId": "longest-repeating-character-replacement",
+      "kind": "replacement-paint",
+      "title": "The repainting allowance",
+      "identity": "The current window trades frequency against a paint budget"
+    },
+    {
+      "problemId": "permutation-in-string",
+      "kind": "permutation-key",
+      "title": "Fit the letter key",
+      "identity": "A fixed pattern tests current text-window inventory"
+    },
+    {
+      "problemId": "minimum-window-substring",
+      "kind": "coverage-measure",
+      "title": "The smallest coverage lens",
+      "identity": "Current missing occurrences control a tightening measurement"
+    },
+    {
+      "problemId": "sliding-window-maximum",
+      "kind": "maximum-observatory",
+      "title": "The skyline observatory",
+      "identity": "A moving deck surveys recorded maximum candidates"
+    },
+    {
+      "problemId": "min-stack",
+      "kind": "minimum-elevator",
+      "title": "The minimum elevator",
+      "identity": "Each stack depth can preserve its own earlier minimum"
+    },
+    {
+      "problemId": "evaluate-reverse-polish-notation",
+      "kind": "postfix-furnace",
+      "title": "The two-input arithmetic furnace",
+      "identity": "Operands are consumed only when their operator is reached"
+    },
+    {
+      "problemId": "generate-parentheses",
+      "kind": "nesting-skyline",
+      "title": "Build a balanced bracket skyline",
+      "identity": "A recorded opening climbs and a closing descends"
+    },
+    {
+      "problemId": "largest-rectangle-in-histogram",
+      "kind": "histogram-surveyor",
+      "title": "The histogram construction survey",
+      "identity": "A recorded rectangle spans only its current supporting bars"
+    },
+    {
+      "problemId": "binary-search",
+      "kind": "search-shutters",
+      "title": "The narrowing search shutters",
+      "identity": "Recorded interval bounds hide the eliminated candidates"
+    },
+    {
+      "problemId": "search-a-2d-matrix",
+      "kind": "matrix-shelves",
+      "title": "An address in the matrix shelves",
+      "identity": "The current flat probe becomes a row and column"
+    },
+    {
+      "problemId": "find-minimum-in-rotated-sorted-array",
+      "kind": "rotated-ridge",
+      "title": "Scouts on a rotated ridge",
+      "identity": "Current endpoint comparisons narrow the pivot region"
+    },
+    {
+      "problemId": "search-in-rotated-sorted-array",
+      "kind": "rotated-compass",
+      "title": "The rotated index compass",
+      "identity": "The target is searched without changing original index order"
+    },
+    {
+      "problemId": "time-based-key-value-store",
+      "kind": "version-archive",
+      "title": "The timestamp archive",
+      "identity": "A query cursor searches only versions already stored"
+    },
+    {
+      "problemId": "median-of-two-sorted-arrays",
+      "kind": "median-partition",
+      "title": "Meet at the median boundary",
+      "identity": "Two recorded cuts balance the left and right sorted trays"
+    },
+    {
+      "problemId": "reverse-linked-list",
+      "kind": "reversal-rail",
+      "title": "Turn the chain arrows around",
+      "identity": "Node identities stay fixed while next links reverse"
+    },
+    {
+      "problemId": "merge-two-sorted-lists",
+      "kind": "two-river-merge",
+      "title": "The two-list confluence",
+      "identity": "Smaller live front nodes join one recorded chain"
+    },
+    {
+      "problemId": "reorder-list",
+      "kind": "alternating-weave",
+      "title": "The first-and-last weaving loom",
+      "identity": "Original alternating levels expose the changing weave links"
+    },
+    {
+      "problemId": "remove-nth-node-from-end-of-list",
+      "kind": "predecessor-bypass",
+      "title": "Bridge around one node",
+      "identity": "A recorded predecessor bypass follows the chosen removal proof"
+    },
+    {
+      "problemId": "copy-list-with-random-pointer",
+      "kind": "identity-copy-lanes",
+      "title": "An identity-safe copy studio",
+      "identity": "Fresh copied identities receive separately translated pointer links"
+    },
+    {
+      "problemId": "add-two-numbers",
+      "kind": "digit-column-addition",
+      "title": "The reversed-digit adding lanes",
+      "identity": "Actual result nodes grow one computed column and carry at a time"
+    },
+    {
+      "problemId": "linked-list-cycle",
+      "kind": "cycle-race-track",
+      "title": "Walk the actual pointer track",
+      "identity": "A circular layout reveals only the loop established by live arrows"
+    },
+    {
+      "problemId": "find-the-duplicate-number",
+      "kind": "duplicate-index-maze",
+      "title": "The value-index evidence maze",
+      "identity": "Cycle links or recorded counts establish the repeated value"
+    },
+    {
+      "problemId": "merge-k-sorted-lists",
+      "kind": "tributary-merge",
+      "title": "The many-list river junction",
+      "identity": "Original tributaries join through actual heap and relinking decisions"
+    },
+    {
+      "problemId": "reverse-nodes-in-k-group",
+      "kind": "group-arrow-workshop",
+      "title": "Reverse a complete group of arrows",
+      "identity": "Static group guides frame only the links actually reversed"
+    },
+    {
+      "problemId": "invert-binary-tree",
+      "kind": "mirror-orchard",
+      "title": "The branching mirror orchard",
+      "identity": "One recorded child swap at a time"
+    },
+    {
+      "problemId": "maximum-depth-of-binary-tree",
+      "kind": "depth-climber",
+      "title": "The depth climber",
+      "identity": "Rungs from recorded heights and layers"
+    },
+    {
+      "problemId": "diameter-of-binary-tree",
+      "kind": "diameter-bridge",
+      "title": "The longest branch bridge",
+      "identity": "Two child trails meet at one turn"
+    },
+    {
+      "problemId": "balanced-binary-tree",
+      "kind": "branch-seesaw",
+      "title": "The branch-height seesaw",
+      "identity": "Every fork must balance"
+    },
+    {
+      "problemId": "same-tree",
+      "kind": "twin-blueprints",
+      "title": "The paired blueprint inspection",
+      "identity": "Shape and value travel together"
+    },
+    {
+      "problemId": "subtree-of-another-tree",
+      "kind": "branch-template",
+      "title": "Fit the complete branch template",
+      "identity": "A template includes every descendant"
+    },
+    {
+      "problemId": "lowest-common-ancestor-of-a-binary-search-tree",
+      "kind": "ancestor-junction",
+      "title": "The shared route junction",
+      "identity": "Two targets split at one ancestor"
+    },
+    {
+      "problemId": "binary-tree-level-order-traversal",
+      "kind": "level-ferry",
+      "title": "The level ferry",
+      "identity": "One depth per crossing"
+    },
+    {
+      "problemId": "binary-tree-right-side-view",
+      "kind": "right-observer",
+      "title": "The far-side observer",
+      "identity": "One visible fruit per depth"
+    },
+    {
+      "problemId": "count-good-nodes-in-binary-tree",
+      "kind": "record-trail",
+      "title": "The ancestor record trail",
+      "identity": "Meet the path high-water mark"
+    },
+    {
+      "problemId": "validate-binary-search-tree",
+      "kind": "bst-checkpoint",
+      "title": "The ancestor passport checkpoint",
+      "identity": "Every inherited border stays strict"
+    },
+    {
+      "problemId": "kth-smallest-element-in-a-bst",
+      "kind": "rank-arrivals",
+      "title": "The ordered arrival desk",
+      "identity": "A ticket for the kth visit"
+    },
+    {
+      "problemId": "construct-binary-tree-from-preorder-and-inorder-traversal",
+      "kind": "assembly-conveyors",
+      "title": "The traversal assembly yard",
+      "identity": "Preorder roots meet the inorder floor plan"
+    },
+    {
+      "problemId": "binary-tree-maximum-path-sum",
+      "kind": "gain-circuit",
+      "title": "The best connected gain circuit",
+      "identity": "One branch rises; two may turn"
+    },
+    {
+      "problemId": "serialize-and-deserialize-binary-tree",
+      "kind": "tree-shipment",
+      "title": "The tree shipping dock",
+      "identity": "Empty-child crates preserve shape"
+    },
+    {
+      "problemId": "subsets",
+      "kind": "choice-closet",
+      "title": "The take-or-leave closet",
+      "identity": "One input hanger per choice"
+    },
+    {
+      "problemId": "subsets-ii",
+      "kind": "duplicate-copy-rack",
+      "title": "The duplicate copy rack",
+      "identity": "Count copies without repeating a basket"
+    },
+    {
+      "problemId": "combination-sum",
+      "kind": "reusable-purse",
+      "title": "The refillable coin fountain",
+      "identity": "A denomination may return to the purse"
+    },
+    {
+      "problemId": "combination-sum-ii",
+      "kind": "voucher-purse",
+      "title": "The single-use voucher book",
+      "identity": "Each occurrence can be punched once"
+    },
+    {
+      "problemId": "permutations",
+      "kind": "seating-plan",
+      "title": "The ordered seating rehearsal",
+      "identity": "Each guest needs a distinct position"
+    },
+    {
+      "problemId": "palindrome-partitioning",
+      "kind": "mirror-cuts",
+      "title": "The mirror-piece cutting table",
+      "identity": "Cut only a proved palindrome piece"
+    },
+    {
+      "problemId": "letter-combinations-of-a-phone-number",
+      "kind": "keypad-garden",
+      "title": "The keypad letter garden",
+      "identity": "Recorded prefixes grow into shoots"
+    },
+    {
+      "problemId": "implement-trie-prefix-tree",
+      "kind": "letter-roads",
+      "title": "The prefix-road junctions",
+      "identity": "Build only the word roads already inserted"
+    },
+    {
+      "problemId": "design-add-and-search-words-data-structure",
+      "kind": "wildcard-gates",
+      "title": "The wildcard corridor gates",
+      "identity": "One dot opens one letter depth"
+    },
+    {
+      "problemId": "kth-largest-element-in-a-stream",
+      "kind": "stream-podium",
+      "title": "The stream cutoff podium",
+      "identity": "Retain the top-k standing boundary"
+    },
+    {
+      "problemId": "last-stone-weight",
+      "kind": "stone-arena",
+      "title": "The stone collision arena",
+      "identity": "Only the next recorded collision changes the quarry"
+    },
+    {
+      "problemId": "k-closest-points-to-origin",
+      "kind": "point-radar",
+      "title": "The origin distance radar",
+      "identity": "Retained echoes on the given point map"
+    },
+    {
+      "problemId": "kth-largest-element-in-an-array",
+      "kind": "rank-sieve",
+      "title": "The rank selection sieve",
+      "identity": "Partition or retain the current candidates"
+    },
+    {
+      "problemId": "pacific-atlantic-water-flow",
+      "kind": "ocean-watershed",
+      "title": "The two-ocean watershed",
+      "identity": "Recorded tides climb back through the land"
+    },
+    {
+      "problemId": "surrounded-regions",
+      "kind": "safe-coast",
+      "title": "The protected border coast",
+      "identity": "Only a recorded escape route keeps a region open"
+    },
+    {
+      "problemId": "walls-and-gates",
+      "kind": "exit-maze",
+      "title": "The nearest-exit corridor",
+      "identity": "Rooms light up with recorded gate distances"
+    },
+    {
+      "problemId": "clone-graph",
+      "kind": "clone-atlas",
+      "title": "The twin graph atlas desks",
+      "identity": "New object identities stay on the copy desk"
+    },
+    {
+      "problemId": "course-schedule",
+      "kind": "prerequisite-gates",
+      "title": "The prerequisite classroom gates",
+      "identity": "Open only the recorded available classrooms"
+    },
+    {
+      "problemId": "course-schedule-ii",
+      "kind": "term-calendar",
+      "title": "The prerequisite term calendar",
+      "identity": "Recorded resolutions build the course order"
+    },
+    {
+      "problemId": "redundant-connection",
+      "kind": "cycle-cable",
+      "title": "The redundant cable inspection",
+      "identity": "An alternate route makes a cable removable"
+    },
+    {
+      "problemId": "number-of-connected-components-in-an-undirected-graph",
+      "kind": "district-map",
+      "title": "The connected district survey",
+      "identity": "Current visits and unions color the map"
+    },
+    {
+      "problemId": "graph-valid-tree",
+      "kind": "network-inspector",
+      "title": "The one-piece network inspection",
+      "identity": "Connectivity and no cycles are separate seals"
+    },
+    {
+      "problemId": "word-ladder",
+      "kind": "word-relay",
+      "title": "The one-letter relay track",
+      "identity": "Only recorded frontier runners advance"
+    },
+    {
+      "problemId": "reconstruct-itinerary",
+      "kind": "flight-map",
+      "title": "The ticket boarding map",
+      "identity": "Current walk and reverse finish order remain separate"
+    },
+    {
+      "problemId": "min-cost-to-connect-all-points",
+      "kind": "cable-crew",
+      "title": "The Manhattan cable crew",
+      "identity": "Commit only the edges the method has chosen"
+    },
+    {
+      "problemId": "network-delay-time",
+      "kind": "signal-clocks",
+      "title": "The network arrival clocks",
+      "identity": "Only recorded arrivals light the receivers"
+    },
+    {
+      "problemId": "swim-in-rising-water",
+      "kind": "rising-route",
+      "title": "The rising-water crossing tank",
+      "identity": "Submerged cells and proved paths are different"
+    },
+    {
+      "problemId": "alien-dictionary",
+      "kind": "alphabet-constraints",
+      "title": "The unknown alphabet constraints",
+      "identity": "Recorded arrows constrain the letter desk"
+    },
+    {
+      "problemId": "cheapest-flights-within-k-stops",
+      "kind": "flight-budget",
+      "title": "The bounded-flight fare board",
+      "identity": "Every fare belongs to its own flight-count row"
+    },
+    {
+      "problemId": "decode-ways",
+      "kind": "telegram",
+      "title": "Decode the number telegram",
+      "identity": "One- and two-digit tokens travel between boundaries"
+    },
+    {
+      "problemId": "maximum-product-subarray",
+      "kind": "vine",
+      "title": "Grow the product vine",
+      "identity": "Negative factors exchange the low and high branches"
+    },
+    {
+      "problemId": "word-break",
+      "kind": "bridges",
+      "title": "Build dictionary bridges",
+      "identity": "Recorded reachable boundaries support the next crossing"
+    },
+    {
+      "problemId": "longest-increasing-subsequence",
+      "kind": "skyline",
+      "title": "Find a rising skyline",
+      "identity": "Skip buildings while keeping every selected height increasing"
+    },
+    {
+      "problemId": "partition-equal-subset-sum",
+      "kind": "scales",
+      "title": "Balance the subset trays",
+      "identity": "Reachable totals approach a half-sum goal"
+    },
+    {
+      "problemId": "longest-common-subsequence",
+      "kind": "stitches",
+      "title": "Stitch two letter ribbons",
+      "identity": "Matching positions offer a stitch; skips preserve order"
+    },
+    {
+      "problemId": "best-time-to-buy-and-sell-stock-with-cooldown",
+      "kind": "cooldown",
+      "title": "Trade through the rest-day market",
+      "identity": "A sale must cross the cooldown booth before another buy"
+    },
+    {
+      "problemId": "interleaving-string",
+      "kind": "loom",
+      "title": "Weave the two-source loom",
+      "identity": "A target shuttle tests the next letter from either source"
+    },
+    {
+      "problemId": "longest-increasing-path-in-a-matrix",
+      "kind": "mountain",
+      "title": "Climb the value mountain",
+      "identity": "Recorded suffix lengths and peeling degrees guide the survey"
+    },
+    {
+      "problemId": "distinct-subsequences",
+      "kind": "film",
+      "title": "Cut a subsequence film",
+      "identity": "Equal source frames still represent distinct choices"
+    },
+    {
+      "problemId": "edit-distance",
+      "kind": "typewriter",
+      "title": "Work the edit typewriter",
+      "identity": "Insert, delete, replace, or keep at the current paper positions"
+    },
+    {
+      "problemId": "burst-balloons",
+      "kind": "balloons",
+      "title": "Plan the balloon pops",
+      "identity": "Current neighbors determine each tested reward"
+    },
+    {
+      "problemId": "regular-expression-matching",
+      "kind": "regex",
+      "title": "Route the pattern railway",
+      "identity": "Star stations offer a repeat loop and a zero-use bypass"
+    },
+    {
+      "problemId": "maximum-subarray",
+      "kind": "gainloss",
+      "title": "Inspect the gain-and-loss strip",
+      "identity": "A contiguous ledger can restart or keep extending"
+    },
+    {
+      "problemId": "merge-triplets-to-form-target-triplet",
+      "kind": "triplets",
+      "title": "Stack the three-color blocks",
+      "identity": "Each coordinate keeps the taller compatible height"
+    },
+    {
+      "problemId": "valid-parenthesis-string",
+      "kind": "uncertainty",
+      "title": "Explore the star’s three doors",
+      "identity": "A flexible token spreads a recorded balance frontier"
+    },
+    {
+      "problemId": "minimum-interval-to-include-each-query",
+      "kind": "umbrellas",
+      "title": "Shelter the query raindrops",
+      "identity": "Find the shortest closed umbrella covering each query"
+    },
+    {
+      "problemId": "rotate-image",
+      "kind": "mosaic",
+      "title": "Turn the numbered mosaic",
+      "identity": "Tile identities move through actual intermediate rotations"
+    },
+    {
+      "problemId": "spiral-matrix",
+      "kind": "spiral",
+      "title": "Peel the spiral shell",
+      "identity": "Only the visited output prefix unwraps from the board"
+    },
+    {
+      "problemId": "set-matrix-zeroes",
+      "kind": "paint",
+      "title": "Paint the zero spill lines",
+      "identity": "Original spills define the rule; recorded writes spread the paint"
+    },
+    {
+      "problemId": "powx-n",
+      "kind": "power",
+      "title": "Run the power workshop",
+      "identity": "Reuse computed half-powers or squared bases"
+    },
+    {
+      "problemId": "multiply-strings",
+      "kind": "multiplication",
+      "title": "Write the multiplication ledger",
+      "identity": "Digit products fill recorded slots and shifted partial rows"
+    },
+    {
+      "problemId": "detect-squares",
+      "kind": "corners",
+      "title": "Test the square-corner plot",
+      "identity": "Candidate geometry meets recorded stored multiplicities"
+    },
+    {
+      "problemId": "single-number",
+      "kind": "cancellation",
+      "title": "Pass the pair-cancellation gate",
+      "identity": "Recorded pairs disappear while a checksum remains"
+    },
+    {
+      "problemId": "number-of-1-bits",
+      "kind": "lightbank",
+      "title": "Count the lit bit bank",
+      "identity": "Recorded clearing and scanning change the working lights"
+    },
+    {
+      "problemId": "counting-bits",
+      "kind": "bitfamily",
+      "title": "Grow the binary count family",
+      "identity": "Known smaller values lend their recorded bit counts"
+    },
+    {
+      "problemId": "reverse-bits",
+      "kind": "bitconveyor",
+      "title": "Reverse the fixed-width conveyor",
+      "identity": "Copied positions and block swaps preserve all32 bit places"
+    },
+    {
+      "problemId": "missing-number",
+      "kind": "parking",
+      "title": "Inspect the numbered parking bays",
+      "identity": "Only processed arrivals occupy a bay"
+    },
+    {
+      "problemId": "sum-of-two-integers",
+      "kind": "circuit",
+      "title": "Follow the carry circuit",
+      "identity": "Recorded XOR and carry buses meet at one-bit gates"
+    },
+    {
+      "problemId": "reverse-integer",
+      "kind": "decimalconveyor",
+      "title": "Reverse the decimal conveyor",
+      "identity": "A popped digit enters the recorded growing magnitude"
+    },
+    {
+      "problemId": "longest-common-prefix",
+      "kind": "prefix-ruler",
+      "title": "Measure the shared beginning",
+      "identity": "Align every word under one ruler"
+    },
+    {
+      "problemId": "decode-string",
+      "kind": "repeat-boxes",
+      "title": "Unpack nested repeat boxes",
+      "identity": "Outer text waits for an inner group to close"
+    },
+    {
+      "problemId": "string-compression",
+      "kind": "run-press",
+      "title": "Press a run into a label",
+      "identity": "A run leaves its character and optional count digits"
+    },
+    {
+      "problemId": "roman-to-integer",
+      "kind": "numeral-stones",
+      "title": "Read the Roman inscription",
+      "identity": "Each stone adds to or subtracts from the total"
+    },
+    {
+      "problemId": "text-justification",
+      "kind": "type-rack",
+      "title": "Set type on a fixed-width page",
+      "identity": "Watch words leave the queue and spaces fill each line"
+    },
+    {
+      "problemId": "integer-to-roman",
+      "kind": "roman-mint",
+      "title": "Mint a Roman numeral",
+      "identity": "Issued tokens build the inscription in order"
+    },
+    {
+      "problemId": "subarray-sum-equals-k",
+      "kind": "sum-ledger",
+      "title": "The running-total ledger",
+      "identity": "Each matching start earns one tally"
+    },
+    {
+      "problemId": "move-zeroes",
+      "kind": "zero-parking",
+      "title": "The zero parking lane",
+      "identity": "Nonzero cars keep their arrival order"
+    },
+    {
+      "problemId": "sort-colors",
+      "kind": "three-paints",
+      "title": "The three paint zones",
+      "identity": "Group color drops into three bands"
+    },
+    {
+      "problemId": "asteroid-collision",
+      "kind": "asteroid-corridor",
+      "title": "The collision corridor",
+      "identity": "Direction decides who meets and mass decides who survives"
+    },
+    {
+      "problemId": "merge-sorted-array",
+      "kind": "merge-dock",
+      "title": "The loading dock",
+      "identity": "Two sorted cargo lines fill one destination"
+    },
+    {
+      "problemId": "first-missing-positive",
+      "kind": "positive-bays",
+      "title": "The numbered bays",
+      "identity": "Find the first positive label without a match"
+    },
+    {
+      "problemId": "next-permutation",
+      "kind": "permutation-reels",
+      "title": "The arrangement odometer",
+      "identity": "Advance one ordering with the smallest possible change"
+    },
+    {
+      "problemId": "find-first-and-last-position-of-element-in-sorted-array",
+      "kind": "range-bookmarks",
+      "title": "Bookmark the target block",
+      "identity": "Two edges enclose all matching books"
+    },
+    {
+      "problemId": "palindrome-number",
+      "kind": "decimal-fold",
+      "title": "Fold the decimal mirror",
+      "identity": "Opposite digits line up across a fold"
+    },
+    {
+      "problemId": "find-peak-element",
+      "kind": "summit-ridge",
+      "title": "Follow the ridge to a summit",
+      "identity": "Compare neighboring elevations to find a local high"
+    },
+    {
+      "problemId": "basic-calculator-ii",
+      "kind": "precedence-tape",
+      "title": "Read the arithmetic tape",
+      "identity": "One signed term stays open for multiplication or division"
+    },
+    {
+      "problemId": "best-time-to-buy-and-sell-stock-ii",
+      "kind": "market-harvest",
+      "title": "Harvest the rising days",
+      "identity": "Follow a trading day across alternative balances or daily gains"
+    },
+    {
+      "problemId": "insert-delete-getrandom-o1",
+      "kind": "draw-bag",
+      "title": "Reach into the draw bag",
+      "identity": "Each member keeps its identity as slots change"
+    },
+    {
+      "problemId": "lfu-cache",
+      "kind": "frequency-apartments",
+      "title": "Climb the frequency apartments",
+      "identity": "Each successful access moves one key up a floor"
+    },
+    {
+      "problemId": "longest-valid-parentheses",
+      "kind": "bracket-bridges",
+      "title": "Build a bracket bridge",
+      "identity": "Find the longest unbroken stretch of pairs"
+    },
+    {
+      "problemId": "maximal-square",
+      "kind": "square-tiles",
+      "title": "Grow a square of tiles",
+      "identity": "A single zero blocks a larger square"
+    },
+    {
+      "problemId": "reverse-words-in-a-string",
+      "kind": "word-train",
+      "title": "Reverse the word train",
+      "identity": "Keep the letters inside each car in order"
+    },
+    {
+      "problemId": "rotate-array",
+      "kind": "rotation-wheel",
+      "title": "Ride the rotation wheel",
+      "identity": "Follow each passenger by its starting seat"
+    },
+    {
+      "problemId": "maximum-profit-in-job-scheduling",
+      "kind": "profit-calendar",
+      "title": "Plan the most profitable day",
+      "identity": "Green jobs make up the best schedule so far"
     }
   ],
-  "traceViewProblems": [
-    "contains-duplicate",
-    "valid-anagram",
-    "two-sum",
-    "group-anagrams",
-    "top-k-frequent-elements",
-    "product-of-array-except-self",
-    "valid-sudoku",
-    "encode-and-decode-strings",
-    "longest-consecutive-sequence",
-    "valid-palindrome",
-    "two-sum-ii-input-array-is-sorted",
-    "3sum",
-    "longest-substring-without-repeating-characters",
-    "longest-repeating-character-replacement",
-    "permutation-in-string",
-    "minimum-window-substring",
-    "sliding-window-maximum",
-    "min-stack",
-    "evaluate-reverse-polish-notation",
-    "generate-parentheses",
-    "largest-rectangle-in-histogram",
-    "binary-search",
-    "search-a-2d-matrix",
-    "find-minimum-in-rotated-sorted-array",
-    "search-in-rotated-sorted-array",
-    "time-based-key-value-store",
-    "median-of-two-sorted-arrays",
-    "reverse-linked-list",
-    "merge-two-sorted-lists",
-    "reorder-list",
-    "remove-nth-node-from-end-of-list",
-    "copy-list-with-random-pointer",
-    "add-two-numbers",
-    "linked-list-cycle",
-    "find-the-duplicate-number",
-    "merge-k-sorted-lists",
-    "reverse-nodes-in-k-group",
-    "invert-binary-tree",
-    "maximum-depth-of-binary-tree",
-    "diameter-of-binary-tree",
-    "balanced-binary-tree",
-    "same-tree",
-    "subtree-of-another-tree",
-    "lowest-common-ancestor-of-a-binary-search-tree",
-    "binary-tree-level-order-traversal",
-    "binary-tree-right-side-view",
-    "count-good-nodes-in-binary-tree",
-    "validate-binary-search-tree",
-    "kth-smallest-element-in-a-bst",
-    "construct-binary-tree-from-preorder-and-inorder-traversal",
-    "binary-tree-maximum-path-sum",
-    "serialize-and-deserialize-binary-tree",
-    "subsets",
-    "subsets-ii",
-    "combination-sum",
-    "combination-sum-ii",
-    "permutations",
-    "palindrome-partitioning",
-    "letter-combinations-of-a-phone-number",
-    "implement-trie-prefix-tree",
-    "design-add-and-search-words-data-structure",
-    "kth-largest-element-in-a-stream",
-    "last-stone-weight",
-    "k-closest-points-to-origin",
-    "kth-largest-element-in-an-array",
-    "pacific-atlantic-water-flow",
-    "surrounded-regions",
-    "walls-and-gates",
-    "clone-graph",
-    "course-schedule",
-    "course-schedule-ii",
-    "redundant-connection",
-    "number-of-connected-components-in-an-undirected-graph",
-    "graph-valid-tree",
-    "word-ladder",
-    "reconstruct-itinerary",
-    "min-cost-to-connect-all-points",
-    "network-delay-time",
-    "swim-in-rising-water",
-    "alien-dictionary",
-    "cheapest-flights-within-k-stops",
-    "decode-ways",
-    "maximum-product-subarray",
-    "word-break",
-    "longest-increasing-subsequence",
-    "partition-equal-subset-sum",
-    "longest-common-subsequence",
-    "best-time-to-buy-and-sell-stock-with-cooldown",
-    "interleaving-string",
-    "longest-increasing-path-in-a-matrix",
-    "distinct-subsequences",
-    "edit-distance",
-    "burst-balloons",
-    "regular-expression-matching",
-    "maximum-subarray",
-    "merge-triplets-to-form-target-triplet",
-    "valid-parenthesis-string",
-    "minimum-interval-to-include-each-query",
-    "rotate-image",
-    "spiral-matrix",
-    "set-matrix-zeroes",
-    "powx-n",
-    "multiply-strings",
-    "detect-squares",
-    "single-number",
-    "number-of-1-bits",
-    "counting-bits",
-    "reverse-bits",
-    "missing-number",
-    "sum-of-two-integers",
-    "reverse-integer",
-    "longest-common-prefix",
-    "decode-string",
-    "subarray-sum-equals-k",
-    "string-compression",
-    "move-zeroes",
-    "sort-colors",
-    "asteroid-collision",
-    "merge-sorted-array",
-    "roman-to-integer",
-    "text-justification",
-    "first-missing-positive",
-    "find-first-and-last-position-of-element-in-sorted-array",
-    "next-permutation",
-    "palindrome-number",
-    "find-peak-element",
-    "integer-to-roman",
-    "basic-calculator-ii",
-    "best-time-to-buy-and-sell-stock-ii",
-    "insert-delete-getrandom-o1",
-    "lfu-cache"
-  ]
+  "traceViewProblems": []
 }

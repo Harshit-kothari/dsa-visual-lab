@@ -1,4 +1,18 @@
-# Validation — version0.4
+# Validation — version 0.5.0
+
+Local build on 18 December 2026, release identifier `29753b1ee8e7fd1e`.
+
+- All 1,101 application tests and 32 Python test groups passed. Each target passed 93 asset hash checks and local module import validation.
+- All 150 NeetCode lessons have a first idea, a unique scene title and goal, an ordered route, an edge case with a known outcome and a related lesson. The routes contain 391 stages. All 542 Python approaches are selectable.
+- Each core approach recorded an intermediate decision for the default and guided edge input. The 542 edge runs were checked in the browser model, Python registry and standalone downloads. Scene tests cover raw and composed frames including the guided inputs at a simulated width of 320 pixels.
+- The full app retains 25 additional playable problems. All 175 lessons together include 592 Python solutions, 525 questions and 346 verified examples. Import verification retained 36,347 entries from 2,350 CSVs. The remaining 3,221 indexed company problems have metadata only.
+- Browser checks during development included a phone-width rainwater run with heights `[4,0,1,0,3]`, total 8, a change of approach, edge playback and restoration of the custom heights. Two Sum showed the original indices, active comparison, Python download, practice questions and growth factors of 16× and 4× when increasing n from 4 to 16. Tested widths included 320, 360 and 390 pixels. Physical phone browsers and router firewall behavior were outside these checks.
+
+## Limits
+
+The player highlights recorded algorithm steps mapped to pseudocode. It does not trace a Python interpreter. Example sizes and recursion are bounded. The 52 growth sliders use relative complexity terms, not benchmarks. The other guided lessons give the actual time and space formulas, including extra input dimensions. Conceptual brute force baselines are distinguished from the runnable approaches in each progression. Saved work is per browser and origin. The Wi-Fi preview needs its host online.
+
+# Historical validation — version 0.4
 
 Completed17 December2026 (Asia/Calcutta). Earlier version0.2 evidence is retained below. The current release is311dd79d146e653b.
 

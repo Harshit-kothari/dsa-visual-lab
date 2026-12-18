@@ -1,7 +1,11 @@
 # Curriculum coverage
 
-Generated 2026-12-17T11:05:13.071Z. Counts come from executable pack exports and the dated source audit, not the navigation catalog.
+Generated 2026-12-18T03:59:45.557Z. Counts come from executable pack exports and the dated source audit, not the navigation catalog.
 
+- 150 lessons explain the first idea and its limits.
+- 391 guided stages connect working approaches.
+- 150 edge cases include a pitfall and an input to replay.
+- 52 lessons include a growth slider for comparable cost formulas. All guided lessons compare time and space.
 - Playable problems: 150/150
 - Local algorithm implementations: 542
 - Reference pages fetched: 150/150

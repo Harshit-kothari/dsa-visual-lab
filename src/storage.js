@@ -1,6 +1,15 @@
 import { validatePackInput } from './trace.js';
 const DB_NAME = 'dsa-visual-lab-v1';
 const STORAGE_KEY = 'dsa-visual-lab-backup-v1';
+// Local Wi-Fi over HTTP can provide getRandomValues without randomUUID.
+export function scenarioId(random = globalThis.crypto) {
+  if (random.randomUUID) return 'scenario:' + random.randomUUID();
+  const bytes = random.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');
+  return 'scenario:' + [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
+}
 export const BACKUP_KIND = 'dsa-visual-lab-backup';
 export const CONTRIBUTION_KIND = 'dsa-visual-lab-contribution';
 let dbPromise;

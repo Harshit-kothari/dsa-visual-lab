@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getPack } from '../src/registry.js';
+import { getPack, packs } from '../src/registry.js';
 import { execute } from '../src/trace.js';
+import { composeScenes } from '../src/render.js';
+import { paths } from '../src/learning.js';
 import { getSceneDefinition, storySceneDefinitions, renderStoryScene } from '../src/scenes.js';
 
 // A deliberately small DOM double: scene tests inspect emitted marks and labels,
@@ -18,9 +20,12 @@ globalThis.document={createElement:tag=>new Element(tag),createElementNS:(_,tag)
 const descendants = root => root.children.flatMap(node=>[node,...descendants(node)]);
 const withClass = (root,name) => descendants(root).filter(node=>node.className.split(' ').includes(name));
 
-test('dedicated scene coverage names actual packs and discloses its finite scope',()=>{
-  assert.equal(storySceneDefinitions.length,39);
-  assert.equal(new Set(storySceneDefinitions.map(d=>d.problemId)).size,39);
+test('every playable lesson has a dedicated scene with its own title and learning goal',()=>{
+  assert.equal(storySceneDefinitions.length,packs.length);
+  assert.equal(new Set(storySceneDefinitions.map(d=>d.problemId)).size,packs.length);
+  assert.deepEqual(storySceneDefinitions.map(d=>d.problemId).sort(),packs.map(row=>row.id).sort());
+  assert.equal(new Set(storySceneDefinitions.map(d=>d.title)).size,packs.length);
+  assert.equal(new Set(storySceneDefinitions.map(d=>d.identity)).size,packs.length);
   assert.ok(new Set(storySceneDefinitions.map(d=>d.kind)).size>=25);
   for(const definition of storySceneDefinitions){assert.ok(getPack(definition.problemId),definition.problemId);assert.deepEqual(getSceneDefinition(definition.problemId),definition);assert.ok(definition.title&&definition.identity);}
   assert.equal(getSceneDefinition('unsupported-company-problem'),null);
@@ -29,11 +34,15 @@ test('dedicated scene coverage names actual packs and discloses its finite scope
 test('every frame of every dedicated-scene approach and known-answer fixture renders without mutation or ambiguous animation keys',()=>{
   for(const definition of storySceneDefinitions){
     const pack=getPack(definition.problemId);
-    for(const approach of pack.approaches)for(const input of [pack.input,...pack.tests.map(t=>t.input)]){
+    const inputs=[pack.input,...pack.tests.map(t=>t.input)];
+    if(paths.has(pack.id)) inputs.push(paths.get(pack.id).edge[0]);
+    for(const approach of pack.approaches)for(const input of inputs){
       const trace=execute(pack,approach.id,input),before=JSON.stringify(trace);
-      for(const [i,frame] of trace.frames.entries()){
+      for(const [i,frame] of [...trace.frames,...composeScenes(trace.frames)].entries()){
         const root=new Element('div'),where=`${pack.id}/${approach.id}/frame ${i}`;
-        assert.equal(renderStoryScene(root,frame,input,{problemId:pack.id,width:640}),true,where);
+        const width=input===paths.get(pack.id)?.edge[0] ? 320 : 640;
+        root.clientWidth=width;
+        assert.equal(renderStoryScene(root,frame,input,{problemId:pack.id,approachId:approach.id,width}),true,where);
         const actors=descendants(root).filter(node=>node.dataset.motionKey),keys=actors.map(n=>n.dataset.motionKey);
         assert.equal(keys.length,new Set(keys).size,`${where}: duplicate keys`);
         for(const actor of actors)assert.ok(['cell','pointer','node','edge','value','window'].includes(actor.dataset.motionRole),where);
@@ -41,6 +50,15 @@ test('every frame of every dedicated-scene approach and known-answer fixture ren
       }
       assert.equal(JSON.stringify(trace),before,`${pack.id}/${approach.id}: immutable trace`);
     }
+  }
+});
+
+test('foundation completion frames retain the recorded working structure rather than restarting the input',()=>{
+  const pack=getPack('reverse-linked-list');
+  for(const approach of pack.approaches){
+    const trace=execute(pack,approach.id,{values:[1,2,3]});
+    assert.deepEqual(trace.frames.at(-1).graph,trace.frames.at(-2).graph);
+    assert.deepEqual(trace.answer,[3,2,1]);
   }
 });
 
@@ -61,7 +79,7 @@ test('water geometry follows every actual emitted pool state for all rainwater a
 });
 
 test('unsupported or incompatible scenes leave the caller free to show the generic execution view',()=>{
-  const root=new Element('div');assert.equal(renderStoryScene(root,{}, {},{problemId:'two-sum'}),false);assert.equal(root.children.length,0);
+  const root=new Element('div');assert.equal(renderStoryScene(root,{}, {},{problemId:'unsupported-company-problem'}),false);assert.equal(root.children.length,0);
   assert.equal(renderStoryScene(root,{}, {},{problemId:'trapping-rain-water'}),false);assert.equal(root.children.length,0);
 });
 

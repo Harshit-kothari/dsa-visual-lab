@@ -41,7 +41,41 @@ const multiply=pack('multiply-strings','Multiply two nonnegative decimal strings
 ],[{input:{num1:'123',num2:'456'},expected:'56088'},{input:{num1:'0',num2:'999'},expected:'0'},{input:{num1:'99',num2:'99'},expected:'9801'}],[['Why are at most m+n output digits required?','The product of an m-digit and n-digit nonnegative integer has no more than m+n digits.'],['Why are partial rows shifted with zeroes?','Each multiplier position represents a different power of ten.'],['Why avoid Number(num1) for the full string?','The inputs may exceed exact floating-point integer precision.']]);
 
 function squareOps(operations){requireValue(Array.isArray(operations)&&operations.length<=30,'operations must contain at most 30 [action,[x,y]] entries.');return operations.map(op=>{requireValue(Array.isArray(op)&&op.length===2&&['add','count'].includes(op[0]),'Each operation is ["add" or "count", [x,y]].');return [op[0],list(op[1],'point',{min:2,max:2,low:-100,high:100})];});}
-function squareRun({operations},e,method){operations=squareOps(operations);const counts=new Map(),out=[];const key=(x,y)=>`${x},${y}`,count=(x,y)=>counts.get(key(x,y))||0;for(const [op,[x,y]]of operations){if(op==='add'){counts.set(key(x,y),count(x,y)+1);out.push(null);F(e,'Store one more copy of this point.',{point:[x,y],multiplicity:count(x,y)},{operationResults:out});continue;}let total=0;for(const [point,multiplicity]of counts){const [a,b]=point.split(',').map(Number);if(method==='diagonal'){if(a===x||b===y||Math.abs(a-x)!==Math.abs(b-y))continue;total+=multiplicity*count(a,y)*count(x,b);F(e,'Use this opposite corner and multiply the available copies of both other corners.',{query:[x,y],diagonal:[a,b],total},{operationResults:out});}else{if(a!==x||b===y)continue;const side=b-y;total+=multiplicity*(count(x+side,y)*count(x+side,b)+count(x-side,y)*count(x-side,b));F(e,'Use a vertical side and test square corners on its left and right.',{query:[x,y],sameColumn:[a,b],total},{operationResults:out});}}out.push(total);}return out;}
+function squareRun({operations}, e, method) {
+  operations = squareOps(operations);
+  const counts = new Map(), out = [];
+  const key = (x,y) => `${x},${y}`, count = (x,y) => counts.get(key(x,y)) || 0;
+  const points = () => [...counts].map(([point, copies]) => [...point.split(',').map(Number), copies]);
+  function show(message, vars) {
+    const arrays = { operationResults: out };
+    e({line: 1, message, vars, arrays, story: {type:'squares',points:points(),query:vars.query || null,diagonal:vars.diagonal || null,sameColumn:vars.sameColumn || null,total:vars.total}});
+  }
+  show('Start with no stored points.', {});
+  for (const [op,[x,y]] of operations) {
+    if (op === 'add') {
+      counts.set(key(x,y), count(x,y)+1); out.push(null);
+      show('Store one more copy of this point.', {point:[x,y],multiplicity:count(x,y)}); continue;
+    }
+    let total = 0;
+    show('Begin a count using only points inserted so far.', {query:[x,y],total});
+    for (const [point,multiplicity] of counts) {
+      const [a,b] = point.split(',').map(Number);
+      if (method === 'diagonal') {
+        if (a === x || b === y || Math.abs(a-x) !== Math.abs(b-y)) continue;
+        total += multiplicity * count(a,y) * count(x,b);
+        show('Test this opposite corner and multiply copies of the other two corners.', {query:[x,y],diagonal:[a,b],total});
+      } else {
+        if (a !== x || b === y) continue;
+        const side = b-y;
+        total += multiplicity * (count(x+side,y)*count(x+side,b) + count(x-side,y)*count(x-side,b));
+        show('Use a vertical side and test square corners on its left and right.', {query:[x,y],sameColumn:[a,b],total});
+      }
+    }
+    out.push(total);
+    show('Finish the current square count.', {query:[x,y],total});
+  }
+  return out;
+}
 const detect=pack('detect-squares','Process point insertions and count axis-aligned squares using a queried corner, including multiplicities of stored points.',{operations:[['add',[3,10]],['add',[11,2]],['add',[3,2]],['count',[11,10]],['count',[14,8]],['add',[11,2]],['count',[11,10]]]},[
  A('diagonals','Enumerate opposite diagonal corners','O(k) per count','O(k)','An axis-aligned square’s diagonal has equal nonzero horizontal and vertical differences.', 'add operations increment a coordinate count|for each possible opposite corner, verify equal side lengths|multiply counts of the three stored corners', (input,e)=>squareRun(input,e,'diagonal')),
  A('vertical-side','Enumerate same-column sides','O(k) per count','O(k)','A stored point in the query’s column fixes a vertical side and two possible square directions.', 'find stored points sharing query.x but not query.y|test the two horizontal directions using the side length|multiply the three stored corner counts',(input,e)=>squareRun(input,e,'side'))

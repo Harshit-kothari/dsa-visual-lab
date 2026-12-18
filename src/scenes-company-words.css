@@ -1,0 +1,108 @@
+/* Shared typography and motion anchors for the six lettering scenes.
+   Playback, seeking and reduced motion use the app's keyed motion layer. */
+.cw-view {
+  --cw-blue: #385a9b;
+  --cw-green: #206658;
+  --cw-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+  width: min(100%, 760px);
+  margin: auto;
+  color: #354960;
+  font-size: 13px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.cw-note, .cw-empty { color: #596a80; font-size: 12px; line-height: 1.6 }
+.cw-readout { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; color: #576a80; font-size: 12px }
+.cw-readout strong { font: 600 15px/1.5 var(--cw-mono); color: var(--cw-green); white-space: pre-wrap }
+.cw-arrow { position: absolute; top: -8px; left: calc(50% - 4px); border-top: 5px solid var(--cw-blue); border-left: 4px solid transparent; border-right: 4px solid transparent }
+.cw-view .cw-kept { color: var(--cw-green); background: #ddf1ea }
+.cw-view .cw-on { color: var(--cw-blue); background: #dce8ff; box-shadow: inset 0 0 0 1px #86a5de }
+
+/* Measuring bar with one tick per code point. */
+.cw-grid {
+  display: grid;
+  grid-template-columns: 30px repeat(var(--cw-columns), minmax(0, 1fr));
+  width: min(100%, calc(var(--cw-columns) * 34px + 30px));
+  margin: auto;
+  row-gap: 3px;
+  align-items: center;
+}
+.cw-index { font: 11px/1.4 var(--cw-mono); color: #586b85; position: relative; border-radius: 3px }
+.cw-index .cw-arrow { top: calc(50% - 4px); left: -2px; border: 4px solid transparent; border-left: 6px solid var(--cw-blue) }
+.cw-track { grid-column: 2 / -1; height: 10px; background: #eef1f5; position: relative; border-radius: 3px }
+.cw-track::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to left,#527d7a 1px,transparent 1px) bottom left / calc(100% / var(--cw-columns)) 5px repeat-x }
+.cw-measure { background: #92cebb; border-radius: 3px; height: 100% }
+.cw-trim { background: #ebbe77 }
+.cw-letter { position: relative; font: 15px/29px var(--cw-mono); min-height: 29px; border-radius: 3px }
+.cw-letter:not(:empty):not(.cw-kept) { background: #f1f4f8 }
+.cw-letter.cw-column { box-shadow: inset 0 0 0 1px #adc1df }
+.cw-scan { position: absolute; inset: 0; border-radius: 4px; border: 2px solid var(--cw-blue); background: #6184d11f }
+
+/* Each suspended context encloses the live decoding box. */
+.cw-tape, .cw-belt, .cw-stamps, .cw-stones, .cw-tray, .cw-queue {
+  display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px 4px; padding: 8px 0 2px
+}
+.cw-symbol, .cw-piece, .cw-stamp { position: relative; display: grid; place-items: center; background: #f0f4f9; border-radius: 5px; font: 15px/30px var(--cw-mono); min-width: 27px }
+.cw-bracket { color: #754aa4; background: #f2ebf9 }
+.cw-nest { width: min(100%, 510px); margin: auto; text-align: left }
+.cw-box { border: 1px solid #cbd7ea; border-radius: 9px; padding: 5px 7px 7px; background: #f3f7fd }
+.cw-box .cw-box { background: #ffffff8c; margin-right: -4px }
+.cw-box-label { display: flex; align-items: baseline; gap: 6px; padding: 1px 5px 6px }
+.cw-nest small { color: #506079; font-size: 11px; flex-shrink: 0 }
+.cw-count { margin-left: auto; color: #4c4788; font: 600 12px/1.5 var(--cw-mono); white-space: nowrap }
+.cw-inside { padding: 10px; background: #e1f2ed; border-radius: 6px; color: var(--cw-green); text-align: center }
+.cw-expanded { display: block; margin-top: 4px; font: 600 16px/1.5 var(--cw-mono) }
+
+/* A feed belt, pressure rollers and the committed output strip. */
+.cw-belt, .cw-stamps { border-bottom: 2px solid #d2dce7; width: fit-content; min-width: min(100%, 210px); margin: auto; max-width: 100%; padding-bottom: 6px }
+.cw-stop { position: absolute; top: 3px; bottom: 3px; right: 0; width: 3px; background: var(--cw-blue) }
+.cw-die { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--cw-blue); background: linear-gradient(90deg, transparent 15%, #e8eef9 50%, transparent 85%) }
+.cw-die strong { padding: 5px 0; width: 100px; font: 600 13px/24px var(--cw-mono) }
+.cw-die::before, .cw-die::after { content: ''; width: 25px; height: 25px; border-radius: 50%; border: 2px solid #9ab3d3; background: radial-gradient(#718eaf 21%,#fff 23%,#ecf3fa 42%,#c0d2e7 45%) }
+.cw-stamps { border-bottom-color: #94c6b7; padding-top: 0 }
+.cw-stamp { background: #dcf2eb; color: var(--cw-green); border-radius: 4px 4px 0 0 }
+.cw-last { position: absolute; bottom: -8px; height: 3px; left: 0; right: 0; background: var(--cw-green) }
+
+/* Chiseled letter stones and the signed arithmetic of one step. */
+.cw-stones { gap: 13px 6px }
+.cw-stone { font: 22px/48px Georgia,serif; width: 38px; background: #f5f3ee; color: #625948; border-radius: 10px 10px 3px 3px; border-bottom: 3px solid #dcd5c6; position: relative }
+.cw-stone.cw-on { border-bottom-color: #7697cf }
+.cw-peek { background: #fff1d5 }
+.cw-next { position: absolute; bottom: -3px; left: 0; right: 0; height: 3px; background: #c59336 }
+.cw-eq { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; font: 17px/1.6 var(--cw-mono) }
+.cw-total { font-size: 22px; color: #243e66 }
+.cw-delta { font-size: 16px; background: #e0f3ec; color: var(--cw-green); border-radius: 5px; padding: 2px 9px }
+.cw-minus { color: #993b4c; background: #f9e4e7 }
+
+/* One monospace unit per printed character, including edge padding. */
+.cw-composing { overflow-x: auto; padding: 0 0 8px }
+.cw-paper { width: calc(var(--cw-width) * 1ch); font: 16px/1.7 var(--cw-mono); font-variant-ligatures: none; margin: auto; background: #fafcff }
+.cw-scale { display: grid; grid-template-columns: repeat(var(--cw-width), 1fr); margin-bottom: 2px }
+.cw-scale span { color: #586984; height: 19px; border-right: 1px solid #bccae0; font: 10px/1.2 var(--cw-mono); min-width: 0; text-align: right; white-space: nowrap; direction: rtl }
+.cw-line { display: flex; white-space: pre; border-bottom: 1px solid #dce4ef; min-height: 28px }
+.cw-line > span { flex-shrink: 0 }
+.cw-live { background: #e3ecfe; color: #284875 }
+.cw-space { background: #dcf1e9; color: #20785e }
+.cw-pad { background: #faf1dd; color: #885d1a }
+.cw-waiting { color: #4f6382; background: #eef3fa; border-radius: 4px; font: 13px/1.6 var(--cw-mono); padding: 2px 6px; max-width: 100% }
+
+/* Minting one denomination or one decimal place at a time. */
+.cw-gauge { width: min(100%, 400px); border-radius: 8px; background: #edf1f5; margin: auto; height: 11px; overflow: hidden }
+.cw-fill { height: 100%; background: #d5a454; border-radius: 8px }
+.cw-tray { padding: 5px 0 12px; gap: 7px; border-bottom: 3px double #d9c59b; margin: auto; width: min(100%, 550px); min-height: 72px }
+.cw-coin { width: 56px; aspect-ratio: 1; display: grid; align-content: center; border-radius: 50%; border: 1px dashed #aebbd0; background: #f5f7fa; color: #606e83 }
+.cw-coin small { font: 10px/1.4 var(--cw-mono) }
+.cw-coin strong { font: 16px/1.2 Georgia,serif }
+.cw-gold { background: linear-gradient(140deg,#fff6d6,#f6dfad); border: 3px double #c89d53; color: #73501b; box-shadow: 0 2px 0 #dfc594 }
+.cw-zero { border-style: solid; color: #476a96 }
+@media (max-width: 520px) {
+  .cw-paper { font-size: 14px }
+  .cw-box { padding: 3px 3px 4px }
+  .cw-box .cw-box { margin-right: -2px }
+  .cw-symbol, .cw-piece, .cw-stamp { font-size: 13px; min-width: 21px; line-height: 24px }
+  .cw-coin { width: 49px }
+  .cw-coin strong { font-size: 14px }
+}

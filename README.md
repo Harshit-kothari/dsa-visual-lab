@@ -1,12 +1,25 @@
 # DSA Visual Lab
 
+[Open the app](https://harshit-kothari.github.io/dsa-visual-lab/) · [GitHub repository](https://github.com/Harshit-kothari/dsa-visual-lab) · [Automated checks](https://github.com/Harshit-kothari/dsa-visual-lab/actions)
+
 See how algorithms solve a problem, one decision at a time. A free, offline-first learning app and Edge/Chrome extension with custom inputs, alternative solutions, reusable saved lessons, and questionnaires.
 
 No API key, AI service, account, database server, npm package installation, or subscription is required. Every animation comes from a real bundled algorithm executing the current input. Teaching inputs are deliberately bounded so exhaustive approaches stay inspectable.
 
+## Start learning
+
+Open [DSA Visual Lab](https://harshit-kothari.github.io/dsa-visual-lab/) on a phone or computer from any network. Try [Two Sum](https://harshit-kothari.github.io/dsa-visual-lab/?problem=two-sum) or [Trapping Rain Water](https://harshit-kothari.github.io/dsa-visual-lab/?problem=trapping-rain-water). Wait for **Offline ready** before disconnecting. Bookmark the page or add it to the home screen. The public website, local preview and extension each use their own browser storage. Move saved work between them with a backup.
+
+**175 interactive problems · 592 Python solutions · 525 practice questions · 346 worked examples**
+
+Start with **NeetCode 150**. Each lesson opens with the problem, a breakdown of its input and output, and a first idea. Follow 391 guided stages across the curriculum or explore all 542 Python approaches in the selector. Each problem includes a replayable edge case, a related pattern and three practice questions.
+
+- [Get the Edge or Chrome extension](https://github.com/Harshit-kothari/dsa-visual-lab/releases/latest/download/dsa-visual-lab-extension.zip). Extract the ZIP, enable developer mode on the browser’s extensions page, then choose **Load unpacked** and select the folder containing `manifest.json`.
+- [Download the source or static website](https://github.com/Harshit-kothari/dsa-visual-lab/releases/latest). To work on the code, clone the repository or extract the source ZIP.
+
 ## Start locally
 
-Install Node.js 20 or later, then from this directory:
+Install Node.js 20+ and Python 3.10+ for development. Start the desktop preview from the project folder.
 
 ```sh
 npm start
@@ -14,11 +27,31 @@ npm start
 
 Open [http://127.0.0.1:4173](http://127.0.0.1:4173). No `npm install` is necessary: this project uses Node and browser standard libraries only. Keep the terminal running while using the local website. The extension does not need the local server.
 
-Choose a problem, switch approaches, edit the fields or JSON, and click **Visualize this input**. Play, step forward/backward, or scrub the timeline. Pointer labels, arrays, matrices, trees/graphs, variable state and pseudocode follow the recorded execution. The actual answer is revealed at the end. Arrow keys and Space work outside form controls.
+## On a phone over the same Wi-Fi
 
-The compact workspace keeps one task visible at a time: **Browse problems** opens the curriculum, **Custom input** expands the input editor, and the **Problem / Visualize / Code / Practice** tabs keep one task visible at a time. Problem statements are independently authored and include verified examples. The Code tab shows the selected Python implementation with expandable imports and helpers. **Copy Python** and **Download .py** include a complete `solve(input_data)` entry point. All 581 approach implementations use only the Python standard library and are checked against the same input/output fixtures as their visual models.
+Connect the computer and phone to the same trusted home network. Run the following in the project folder on the computer.
 
-Animations preserve actor identity between real execution states: pointers travel between indices, windows move, grid cells update, nodes shift and new edges draw in. Height profiles, linked lists, tries and heaps use relevant layouts. Browser reduced-motion preferences are respected. Smooth presentation interpolates positions, never invents intermediate algorithm results.
+```sh
+npm run phone
+```
+
+Open the **exact HTTP link printed in the terminal** in the phone browser. Keep the computer awake and the command running. Press Ctrl+C to stop sharing. The default port is 4176. The link can change when the network assigns a new address. On your phone, `127.0.0.1` points back to the phone.
+
+The server accepts read-only requests from the same private subnet for files in the built site. Anyone on that subnet can open the site. It uses plain HTTP and makes no firewall changes. If it times out, check that both devices can reach each other, that neither uses an isolated guest network, and that your firewall permits Node on your trusted private network. If several adapters qualify, set `DSA_LAN_IP` to the computer’s Wi-Fi IPv4 address before running the command.
+
+Phone sessions use separate local storage. Use **Saved → Export backup** and **Import file** to transfer lessons. Keep the server available for loading lessons over Wi-Fi. Service-worker offline caching needs HTTPS or a browser-trusted local origin such as localhost.
+
+## How to study a problem
+
+Open **Browse problems** or press `/`. The list starts with **NeetCode 150** in curriculum order. Use **All lessons** to include the 25 existing company additions. Press Enter to open the first match.
+
+1. Read **Problem** and predict the answer. Play the example or choose **Start solving**. The first idea explains the direct solution and its limits. Some exhaustive ideas are thought experiments. Playback starts with the simplest included approach and moves toward a more efficient method or an explicit tradeoff.
+2. In **Visualize**, expand **Custom input**, edit the fields or JSON and choose **Visualize input**. Play, use the arrow keys or drag the timeline. **Live logic** highlights the current pseudocode step. **All variables and step history** lets you jump to the next occurrence of a decision.
+3. Move to the next approach with the same input. Try **Play edge case** and then **Restore my input**. Compare time and space under **How the approaches scale**. The slider appears on 52 lessons where the cost expressions can be compared without guessing extra dimensions. The bars show relative growth from size four.
+4. Open **Python** for the selected solution. **Copy Python** and **Download .py** include imports, helpers and `solve(input_data)`. Browsers without clipboard access offer manual selection.
+5. Answer the questions in **Practice** and compare your reasoning with each explanation. Save an example with your notes and answers for later.
+
+The player follows values, pointers, grid cells, tree nodes and edges as the algorithm runs. It respects reduced motion settings. The final result appears at the end of the trace.
 
 ## Run the Python solutions
 
@@ -42,13 +75,21 @@ Python implementations provide the teaching source and a local execution API. Th
 
 ## Creative scenes and company practice
 
-Version 0.3 keeps the player small while adding problem-shaped scenes. Trapping Rain Water starts dry and fills only the water proved by the selected algorithm; prefix/suffix surveys, two pointers, repeated scans and stack basin layers have distinct recorded steps. Other scenes use trading charts, staircases, houses, fuel stops, calendars, chessboards, orange crates, islands, letter trails and more. **Show trace / Show story** switches presentation without rerunning the algorithm. Every existing NeetCode lesson has its own original narrative and prediction prompt; narrative profiles and custom geometric renderers have separate coverage in `docs/SCENE_COVERAGE.json`.
+All 150 NeetCode lessons and 25 additional company lessons have custom scenes. In Trapping Rain Water, a dry cross-section fills one verified column or basin at a time. In LFU Cache, keys climb floors as they are used. Older keys on a tied floor leave first. Use **Show story** to return from the detailed trace without recomputing the example.
 
-**Companies** opens all 470 companies and 3,396 distinct problems from the pinned public company repository. Search locally, choose a source-labelled time window, filter by difficulty or animation availability, and inspect the verbatim source row. The app preserves all 2,350 CSV files and 36,347 rows in one compact, versioned JSON snapshot. It loads the company index when needed; the offline cache includes it. See [data provenance and refresh instructions](docs/COMPANY_DATA.md).
+The newest five lessons add 11 Python approaches. Counts combine the five historical windows and count each company once per problem.
 
-There are now **170 runnable problems and 581 algorithm approaches**: the original 150 plus the 20 previously missing problems shared by the most distinct companies. These include Longest Common Prefix, Decode String, Subarray Sum Equals K, Move Zeroes, Sort Colors, Asteroid Collision, Next Permutation, LFU Cache and more. Statements, source code, questions, custom inputs and saved examples use the same player.
+| Lesson | Companies | What to watch |
+| --- | ---: | --- |
+| Longest Valid Parentheses | 25 | Arches connect pairs and a highlighted strip keeps the longest valid span. |
+| Maximal Square | 25 | The smallest of three neighboring squares limits a growing tile mosaic. |
+| Reverse Words in a String | 25 | Train cars change order while each word keeps its letters. |
+| Rotate Array | 25 | Follow equal values by their original seats as passengers move around a wheel. |
+| Maximum Profit in Job Scheduling | 23 | Compare the profit from taking or skipping each job on a calendar. |
 
-The remaining **3,226 indexed problems are explicitly marked Not animated yet**. The dataset contains metadata, not solutions. **Next animations** ranks pending work by distinct company count, and lets contributors download a problem brief or the whole expansion plan. `docs/EXPANSION.json` records that queue. A catalog entry, narrative profile and implemented semantic renderer are different milestones; none is reported as a working algorithm without a reviewed runner.
+**Companies** opens a snapshot of 470 companies and 3,396 distinct problems. Filter by company, source time window, difficulty and animation availability. The app preserves 36,347 data rows from 2,350 CSVs in a compact local index. The full index loads on demand and is included in the offline cache. See [the data source and refresh instructions](docs/COMPANY_DATA.md).
+
+The remaining **3,221 problems** have searchable metadata and are marked **Not animated yet**. **Next animations** ranks this work and lets contributors download a brief or the entire [expansion plan](docs/EXPANSION.json). The [scene list](docs/SCENE_COVERAGE.json) tracks actual renderers separately.
 
 On a supported problem page, the extension opens a matching runnable lesson. Indexed problems that are still pending open the expansion search with that slug. It never executes downloaded code or requires an AI API.
 
@@ -59,7 +100,7 @@ On a supported problem page, the extension opens a matching runnable lesson. Ind
 - **Saved lessons → Export backup** creates a portable JSON backup of saved scenarios, notes, questionnaire responses, progress and repository settings.
 - **Saved lessons → Import file** accepts backups or passive community contributions. Imports validate before saving; imported scenarios get new IDs and existing progress is preserved. Files contain data only; executable code is never imported.
 - **Contribute → Export saved examples** produces a contribution file containing your saved inputs, notes and responses. Review it before sharing.
-- Enter the GitHub URL of your own published repository in **Contribute** to enable its issue link. This starter has no fictional upstream URL or automatic uploads.
+- **Contribute** opens an issue link for this project’s public GitHub repository. You can enter your fork’s URL instead. Saved examples and notes are exported for you to review and attach; nothing is uploaded automatically.
 
 Device storage can be cleared, evicted or lost with a browser profile. Keep exported backups. The website works offline after its first successful complete service-worker cache; the **Offline ready** badge confirms this. Every released extension includes the whole curriculum and works offline immediately.
 
@@ -68,6 +109,7 @@ Device storage can be cleared, evicted or lost with a browser profile. Keep expo
 ```sh
 npm run check
 npm test
+npm run test:python
 npm run build
 npm run verify:release
 python scripts/zip_release.py
@@ -80,13 +122,13 @@ python scripts/zip_release.py
 
 In Edge, open `edge://extensions`; in Chrome, open `chrome://extensions`. Enable developer mode, choose **Load unpacked**, and select `dist/extension`. Pin the extension if useful. On a NeetCode or LeetCode problem page, click its toolbar action to open the matching bundled visualization. On other pages it opens the library. It uses only temporary `activeTab` permission, with no content-script scraping or access to logged-in submissions.
 
-Browser-store publication is a separate manual step. Edge developer registration is free; Chrome Web Store registration has a one-time fee. The extension itself requires no hosting, API or paid service. This project has not been uploaded to a GitHub account, deployed, or submitted to an extension store automatically.
+The extension works without a server. The ZIP is distributed through GitHub Releases. To update the public website after a release, run **Publish static learning app** on the main branch in GitHub Actions. The workflow checks the curriculum, builds the site and deploys only `dist/web`.
 
 ## Curriculum and coverage
 
 The initial catalog is the 150 problems flagged `neetcode150` in NeetCode's public repository metadata. All 150 public solution pages were audited for numbered approach headings; only the headings, URLs, canonical problem slugs, and retrieval status are stored. Full editorial text and solution code are not scraped into this product. Learning explanations, pseudocode, questions and teaching runners are original project content.
 
-Run `npm run check` to regenerate [the exact coverage ledger](docs/COVERAGE.md). **150 playable problems does not mean that every reference editorial variant has been implemented.** Local algorithm count, reference-heading matches and missing variants are reported separately. Some comparison approaches explicitly relax an original constraint (for example division in Product Except Self); their descriptions say so.
+Run `npm run check` to regenerate [the coverage ledger](docs/COVERAGE.md). The 150 core problems have 542 implementations mapping all 519 audited approach headings. A heading match establishes which variant the lesson covers. Independent algorithm review is still useful. Teaching variants that relax a constraint, such as division in Product Except Self, explain the tradeoff.
 
 NeetCode's live page and public repository may group a few problems differently. This project's inventory follows the dated public metadata snapshot, and retains canonical NeetCode URLs from the page audit. This is an independent project, not affiliated with NeetCode or LeetCode. See [source attribution](THIRD_PARTY_NOTICES.md).
 
@@ -99,10 +141,11 @@ NeetCode's live page and public repository may group a few problems differently.
 - `src/worker.js`: execution off the UI thread; the application terminates runs after eight seconds.
 - `src/render.js`: arrays/pointers, grids, binary trees and graphs, plus explicit variables.
 - `src/scenes.js` and `scenes.css`: semantic problem scenes driven by recorded state.
+- `src/paths-*.js`, `src/learning.js` and `src/lesson-ui.js` define the teaching sequence, decision history, growth comparisons and links between patterns.
 - `src/company-model.js` and `src/company-ui.js`: lazy local company index, filtering and contribution briefs.
 - `src/motion.js`: interruptible keyed motion using browser Web Animations and SVG geometry interpolation.
 - `src/statements.js`: original task descriptions and examples paired with known-answer fixtures for every playable problem.
-- `python/dsa_visual_lab/`: 170 runnable Python problem modules and all 581 approach implementations, with a CLI and standard-library helpers.
+- `python/dsa_visual_lab/`: 592 Python approaches for 175 runnable problems, with a CLI and standard-library helpers.
 - `src/python-code.js` and `data/python-solutions.json`: safely highlighted Python source plus complete standalone downloads. `scripts/generate_python_sources.py` builds dependency-complete snippets from the actual library functions.
 - `src/code.js` and `src/source-index.js`: internal animation-runner source metadata used by developer verification.
 - `src/storage.js`: IndexedDB persistence, labelled fallback storage, schema validation and portable backups.
@@ -114,11 +157,11 @@ No executable community code is fetched at runtime. A new algorithm is reviewed 
 
 ## Verification and contributing
 
-Tests include algorithm fixtures, independent randomized/differential comparisons, invalid inputs, immutable snapshots, production-engine execution, import validation and extension URL routing. Passing tests do not replace independent algorithm or teaching review. The UI uses original pseudocode rather than claiming to trace arbitrary pasted Python/JavaScript code.
+Tests include algorithm fixtures, independent randomized/differential comparisons, invalid inputs, immutable snapshots, production-engine execution, import validation and extension URL routing. Passing tests do not replace independent algorithm or teaching review. The player highlights original pseudocode for the selected approach.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [the detailed implementation plan and hosting costs](docs/IMPLEMENTATION_PLAN.md), and [the storage design](docs/STORAGE.md). Optional AI authoring, account sync and arbitrary-code tracing are future enhancements; the MVP deliberately has no AI dependency.
 
-The earlier version0.2 release passed921 automated tests and representative browser checks, including reload/execution/code display/saving with the preview server stopped. The current version0.4 passed999 application tests and24 Python test groups; its downloaded Python file and full offline workflow were checked in the browser. Details are recorded in docs/VALIDATION.md. See [validation evidence and practical limits](docs/VALIDATION.md) and [design/motion decisions and agent research](docs/DESIGN_AND_MOTION.md).
+See [validation evidence and practical limits](docs/VALIDATION.md) and [design and motion decisions](docs/DESIGN_AND_MOTION.md) for release checks and scope.
 
 To re-audit reference headings (network access required):
 

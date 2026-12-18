@@ -1,5 +1,12 @@
 // Original problem-shaped scenes. Every changing mark comes from the current
 // execution frame; these renderers never solve the rest of the problem ahead.
+import { definitions as foundationScenes } from './scenes-foundations.js';
+import { definitions as structureScenes } from './scenes-structures.js';
+import { definitions as optimizationScenes } from './scenes-optimization.js';
+import { definitions as companyNextScenes } from './scenes-company-next.js';
+import { definitions as companyWords } from './scenes-company-words.js';
+import { definitions as companyArrays } from './scenes-company-arrays.js';
+import { definitions as companyState } from './scenes-company-state.js';
 const NS = 'http://www.w3.org/2000/svg';
 const make = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = String(text); return node; };
 const svg = (tag, attributes = {}, text) => { const node = document.createElementNS(NS, tag); for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, String(value)); if (text !== undefined) node.textContent = String(text); return node; };
@@ -19,36 +26,169 @@ function tokens(host, values, active = [], key = 'token', className = '') { cons
 function squareGrid(host, rows, cols, drawCell, className = '') { const board = make('div', `story-board ${className}`); board.style.gridTemplateColumns = `repeat(${Math.max(1, cols)}, minmax(24px, 1fr))`; board.style.setProperty('--columns', cols); board.style.setProperty('--rows', rows); for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) board.append(drawCell(r, c)); host.append(board); return board; }
 
 function rainwater(host, frame, input) {
-  const height = input.height; if (!Array.isArray(height)) return false;
+  const height = input.height;
+  if (!Array.isArray(height)) return false;
   const story = frame.story?.type === 'rainwater' ? frame.story : {};
-  // arrays.water is a recorded prefix for older traces, never a prediction.
-  const water = Array.isArray(story.water) ? story.water : listFrame(frame, 'water') || [];
-  const settled = Array.isArray(story.settled) ? story.settled : height.map(() => false);
-  const active = new Set(story.active || [story.current].filter(Number.isInteger));
-  const maximum = Math.max(1, ...height), unit = 174 / maximum;
-  const landscape = make('div', 'rain-landscape'); landscape.style.setProperty('--columns', Math.max(1, height.length));
-  height.forEach((h, i) => {
-    const column = make('div', `rain-column${active.has(i) ? ' is-current' : ''}${settled[i] ? ' is-settled' : ''}`);
-    const ground = make('div', 'rain-ground'); ground.style.height = `${h * unit}px`; ground.setAttribute('aria-label', `Column ${i}, ground height ${h}`);
-    ground.append(make('span', 'rain-height', h));
-    const depth = finite(water[i]) ? Math.max(0, water[i]) : 0;
-    const fill = actor(make('div', 'rain-water'), `rain-water:${i}`, 'window', depth);
-    fill.style.bottom = `${h * unit}px`; fill.style.height = `${depth * unit}px`;
-    fill.setAttribute('aria-label', `Column ${i}, ${depth} proved water units`);
-    if (depth > 0) fill.append(make('span', '', depth));
-    if (story.left === i || story.right === i) column.append(actor(make('span', 'rain-pointer', story.left === i && story.right === i ? 'L / R' : story.left === i ? 'L' : 'R'), `rain-pointer:${story.left === i ? 'left' : 'right'}`, 'pointer'));
-    column.append(fill, ground, make('small', 'rain-index', i)); landscape.append(column);
-  });
-  if (finite(story.added) && story.added > 0) {
-    const drops = make('div', 'rain-drops'); drops.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < 7; i++) { const drop = make('i'); drop.style.left = `${12 + i * 12}%`; drop.style.animationDelay = `${i * 30}ms`; drops.append(drop); } landscape.append(drops);
-  }
-  host.append(landscape);
-  const total = finite(story.total) ? story.total : finite(frame.vars?.total) ? frame.vars.total : water.reduce((sum, depth) => sum + (finite(depth) ? depth : 0), 0);
-  metrics(host, [['Water proved', total], ['Added this step', story.added], ['Left boundary', story.leftMax], ['Right boundary', story.rightMax]]);
+  const water = story.water || listFrame(frame, 'water') || [];
   const phase = story.phase || (water.length ? 'settle' : 'setup');
-  const explanations = { setup:'A dry cross-section. Water appears only when this algorithm proves it is trapped.', 'left-scan':'Survey the left retaining walls. No future water is filled during this pass.', 'right-scan':'Survey the right retaining walls before deciding each pool depth.', settle:'The proved column fills above its ground; unproved columns stay dry.', layer:'A horizontal basin layer is now proved, so only that new layer fills.', stack:'The basin fills in the layers established by the current stack operation.', complete:'The completed blue pools contain exactly the computed trapped water.' };
-  caption(host, explanations[phase] || explanations.settle); return true;
+  const { current, left, right, leftMax, rightMax, added } = story;
+  const { width, depth } = frame.vars || {};
+  const active = new Set(story.active || [current].filter(Number.isInteger));
+  const n = height.length, unit = 174 / Math.max(1, ...height);
+  const total = story.total ?? frame.vars?.total ?? water.reduce((sum, v) => sum + (finite(v) ? v : 0), 0);
+  const scanning = phase === 'left-scan' || phase === 'right-scan';
+  // Both the repeated scan and prefix pass use left-scan. Only the former
+  // holds i still and moves a second index j all the way across the map.
+  const j = scanning ? frame.pointers?.height?.scan : undefined;
+  const repeated = Number.isInteger(j);
+  const cursor = repeated ? j : scanning ? current : null;
+  const reverse = phase === 'right-scan';
+  const stack = listFrame(frame, 'stack');
+  const prefix = listFrame(frame, 'leftMax'), suffix = listFrame(frame, 'rightMax');
+
+  const scroll = make('div', 'pool-scroll');
+  const plot = make('div', 'pool-plot');
+  plot.style.setProperty('--columns', Math.max(1, n));
+  // A long custom skyline can scroll without squeezing labels into one another.
+  const digits = String(Math.max(0, ...height)).length;
+  plot.style.minWidth = `${n * Math.max(19, 7 * digits + 5)}px`;
+  const landscape = make('div', 'rain-landscape');
+  if (!n) landscape.append(make('div', 'pool-empty', 'No walls to hold water.'));
+  if (repeated) {
+    const target = actor(make('div', 'pool-target'), 'rain-target', 'pointer', current);
+    target.style.left = `${100 * current / n}%`;
+    target.style.width = `${100 / n}%`;
+    target.dataset.index = String(current);
+    target.setAttribute('aria-label', `Target column i = ${current}`);
+    target.append(make('b', '', 'i'));
+    landscape.append(target);
+  }
+  if (Number.isInteger(cursor) && n) {
+    const sweep = actor(make('div', 'pool-sweep'), 'rain-sweep', 'window', cursor);
+    const from = reverse ? cursor : 0, to = reverse ? n - 1 : cursor;
+    sweep.dataset.from = String(from);
+    sweep.dataset.to = String(to);
+    sweep.style.left = `${100 * from / n}%`;
+    sweep.style.width = `${100 * (to - from + 1) / n}%`;
+    landscape.append(sweep);
+    const inspector = actor(make('span', 'pool-inspector', reverse ? '←' : '→'), 'rain-inspector', 'pointer', cursor);
+    inspector.dataset.index = String(cursor);
+    inspector.style.left = `${100 * (cursor + .5) / n}%`;
+    inspector.setAttribute('aria-label', `Inspect column ${cursor} moving ${reverse ? 'left' : 'right'}`);
+    landscape.append(inspector);
+  }
+
+  height.forEach((h, i) => {
+    const column = make('div', `rain-column${active.has(i) ? ' is-current' : ''}${story.settled?.[i] ? ' is-settled' : ''}`);
+    const ground = make('div', 'rain-ground');
+    ground.style.height = `${h * unit}px`;
+    ground.setAttribute('aria-label', `Column ${i}, ground height ${h}`);
+    const d = finite(water[i]) ? Math.max(0, water[i]) : 0;
+    const fill = actor(make('div', 'rain-water'), `rain-water:${i}`, 'window', d);
+    fill.style.bottom = `${h * unit}px`;
+    fill.style.height = `${d * unit}px`;
+    fill.setAttribute('aria-label', `Column ${i}, ${d} units of water`);
+    if (d * unit >= 17) fill.append(make('span', '', d));
+    if (h * unit >= 20 || !d) ground.append(make('span', h * unit >= 20 ? 'rain-height' : 'rain-height pool-low', h));
+    if (left === i || right === i) {
+      const marker = left === right ? 'LR' : left === i ? 'L' : 'R';
+      column.append(actor(make('span', 'rain-pointer', marker), `rain-pointer:${marker}`, 'pointer', i));
+    }
+    if (i === cursor) column.append(make('span', 'pool-cursor'));
+    if (phase === 'layer' && active.has(i) && depth > 0) {
+      const layer = make('i', 'pool-new-layer');
+      layer.style.height = `${depth * unit}px`;
+      fill.append(layer);
+    }
+    column.append(fill, ground, make('small', 'rain-index', i));
+    landscape.append(column);
+  });
+  // Show only the search regions already covered by the sweep. Before j
+  // reaches i there is no sampled right wall, even though its accumulator is 0.
+  function boundary(side, first, last, level) {
+    if (!n || !finite(level) || first > last) return;
+    const mark = actor(make('i', `pool-measure pool-${side}`), `rain-measure:${side}`, 'window', level);
+    mark.dataset.from = String(first);
+    mark.dataset.to = String(last);
+    mark.style.left = `${100 * first / n}%`;
+    mark.style.width = `${100 * (last - first + 1) / n}%`;
+    mark.style.bottom = `${level * unit}px`;
+    landscape.append(mark);
+  }
+  if (scanning || phase === 'settle') {
+    boundary('west', 0, repeated ? Math.min(current, j) : left ?? current, leftMax);
+    boundary('east', right ?? current, repeated ? j : n - 1, rightMax);
+  }
+  if (added > 0 && active.size) {
+    const drops = make('div', 'rain-drops');
+    drops.setAttribute('aria-hidden', 'true');
+    drops.style.left = `${100 * Math.min(...active) / n}%`;
+    drops.style.right = `${100 * (n - 1 - Math.max(...active)) / n}%`;
+    for (let i = 0; i < 5; i++) {
+      const drop = make('i');
+      drop.style.left = `${12 + i * 19}%`;
+      drop.style.animationDelay = `${i * 38}ms`;
+      drops.append(drop);
+    }
+    landscape.append(drops);
+  }
+  plot.append(landscape);
+  // The suffix array is allocated with zeros. Only the part that has
+  // actually been traversed is a cache; cells to the left remain blank.
+  if (prefix) {
+    for (const [name, values] of [['left', prefix], ['right', suffix]]) {
+      const row = make('div', `pool-cache pool-cache-${name}`);
+      row.setAttribute('aria-label', `Saved maxima from the ${name}`);
+      height.forEach((_, i) => {
+        const ready = finite(values?.[i]) && !(name === 'right' && reverse && i < current);
+        const cell = actor(make('span', i === current && ready ? 'pool-cache-read' : '', ready ? values[i] : '·'),
+          `rain-cache:${name}:${i}`, 'cell', ready ? values[i] : '');
+        row.append(cell);
+      });
+      plot.append(row);
+    }
+  }
+  scroll.append(plot);
+  host.append(scroll);
+  const focus = cursor ?? current;
+  if (Number.isInteger(focus) && scroll.scrollWidth > scroll.clientWidth)
+    scroll.scrollLeft = (focus + .5) * plot.offsetWidth / n - scroll.clientWidth / 2;
+  if (stack && phase !== 'complete') {
+    const ledge = make('div', 'pool-stack');
+    ledge.append(make('span', '', 'Wall stack'));
+    stack.forEach(index => ledge.append(actor(make('b', '', index), `rain-stack:${index}`, 'cell', index)));
+    if (!stack.length) ledge.append(make('span', '', 'Empty'));
+    host.append(ledge);
+  }
+  const detail = repeated ? [['Target i', current], ['Scan j', j], ['Wall visits', current * n + j + 1]] :
+    scanning ? [['Column', current]] : [['Added', added]];
+  metrics(host, [['Water', total], ...detail, ['Left max', leftMax], ['Right max', repeated && j < current ? '—' : rightMax]]);
+
+  let hint = 'Start dry. Water needs a wall on both sides, and spills over the lower one.';
+  if (!n) hint = 'An empty skyline has no basins.';
+  else if (repeated) {
+    const side = j === current ? 'both sides' : j < current ? 'the left side' : 'the right side';
+    hint = `Hold column ${current} fixed. Scan → across the whole map. Height ${height[j]} counts toward ${side}.`;
+    if (j === 0 && current > 0) hint = `Restart at column 0 for target ${current}. Even the earlier walls must be checked again.`;
+  } else if (scanning) {
+    hint = reverse ? '← Save the tallest wall seen from the right in the bottom row. Dots still need a visit.'
+                   : '→ Save the tallest wall seen from the left in the top row. Reuse it for the next column.';
+  } else if (phase === 'settle' && finite(leftMax) && finite(rightMax) && finite(added)) {
+    hint = `Column ${current} holds min(${leftMax}, ${rightMax}) − ${height[current]} = ${added}.`;
+    if (Number.isInteger(left)) hint += ` Move the ${current === left ? 'left' : 'right'} pointer inward.`;
+    else if (prefix) hint += ' Both limits come from the saved rows.';
+  } else if (phase === 'layer') {
+    hint = finite(width) && finite(depth) ? `A horizontal basin layer adds ${depth} high × ${width} wide = ${added} units.`
+                                         : 'Only this horizontal basin layer fills now.';
+  } else if (phase === 'stack') {
+    hint = current === right ? `Keep column ${current} as a possible wall. A taller bar may close a basin.`
+                             : 'With no left wall remaining, water can escape.';
+  } else if (phase === 'complete') {
+    hint = total ? `The blue depths add up to ${total} unit${total === 1 ? '' : 's'} of trapped water.`
+                 : 'No column has a higher wall on both sides. The water drains away.';
+  }
+  caption(host, hint);
+  return true;
 }
 
 function containerTank(host, frame, input) {
@@ -77,13 +217,137 @@ function market(host, frame, input, width) {
 }
 
 function stairs(host, frame, input, definition) {
-  const costMode = definition.problemId === 'min-cost-climbing-stairs', count = costMode ? input.cost?.length : input.n;
+  const costMode = definition.problemId === 'min-cost-climbing-stairs';
+  const count = costMode ? input.cost?.length : input.n;
   if (!Number.isInteger(count)) return false;
-  const current = at(frame,costMode?'dp':'ways','current','position','i','step','index','remaining');
-  const ways = listFrame(frame, 'ways', 'dp'), stair = make('div','story-staircase');
-  for(let i=0;i<=Math.min(count,24);i++) { const step=make('div',`story-step${i===current?' is-current':''}`);step.style.height=`${26+i*6}px`;step.append(make('span','step-number',i)); if(costMode&&i<input.cost.length)step.append(make('small','step-cost',`cost ${input.cost[i]}`)); const recorded=ways&&current!==null&&i<=current?ways[i]:!costMode?frame.vars?.memo?.[i]:undefined; if(recorded!==undefined)step.append(actor(make('strong','step-ways',recorded),`stair-count:${i}`,'value',recorded)); if(i===current)step.append(actor(make('span','step-traveler','●'),'stair-traveler','pointer'));stair.append(step); }
-  host.append(stair);metrics(host,costMode?[['Arrival position',current],['One step back',frame.vars?.oneBack],['Two steps back',frame.vars?.twoBack],['Recorded suffix cost',frame.vars?.cost]]:[['Step being counted',current],['Recorded routes',frame.vars?.ways??frame.vars?.oneBack],['Closed-form estimate',frame.vars?.estimate],['Transition exponent',frame.vars?.exponent]]);
-  caption(host,costMode?'Each tread charges its shown cost. The current landing compares the two legal arrivals.':'A landing receives routes from one step below and two steps below. Counts shown are recorded work.');return true;
+  const vars = frame.vars || {};
+  const done = Object.hasOwn(frame, 'result');
+  const current = at(frame, costMode ? 'dp' : 'ways', 'current', 'position', 'i', 'step', 'index', 'remaining');
+  const suffix = costMode && Number.isInteger(vars.index);
+  const table = listFrame(frame, 'ways', 'dp');
+  // Both rolling algorithms emit *after* shifting the pair. At that point
+  // oneBack is the current total and twoBack belongs to the preceding step.
+  const saved = index => {
+    if (current === null || index < 0 || index > current) return undefined;
+    if (table) return table[index];
+    if (vars.memo) return vars.memo[index];
+    if (index === current) return vars.ways ?? vars.oneBack ?? (suffix ? vars.cost : undefined);
+    if (index === current - 1) return vars.twoBack;
+  };
+
+  if (!costMode && frame.matrix && finite(vars.exponent)) {
+    const row = make('div', 'stride-matrix-panel');
+    const power = make('div', 'stride-power');
+    power.append(make('span', '', 'Exponent'), actor(make('strong', '', vars.exponent), 'stride-exponent', 'value'),
+      make('span', '', vars.exponent % 2 ? 'Odd · multiply' : 'Even · skip'));
+    const matrix = make('div', 'stride-matrix');
+    frame.matrix.forEach((values, r) => values.forEach((v, c) => {
+      matrix.append(actor(make('span', done && !r && !c ? 'stride-answer' : '', v), `stride-matrix:${r}:${c}`, 'cell', v));
+    }));
+    row.append(power, matrix);
+    host.append(row);
+    caption(host, done ? `The top-left entry gives ${frame.result} routes for ${count} steps.` :
+      'The matrix stores a combined jump. Square the jump and halve the exponent to cover more stairs in fewer rounds.');
+    return true;
+  }
+  const focus = current ?? (done ? count : 0);
+  const visible = Math.min(7, count + 1);
+  const start = Math.max(0, Math.min(count + 1 - visible, focus - (suffix ? 2 : 4)));
+  const end = start + visible - 1;
+  const stair = make('div', 'story-staircase stride-board');
+  stair.style.setProperty('--visible', visible);
+  stair.dataset.first = String(start);
+  stair.dataset.last = String(end);
+  const tileHeight = i => (costMode ? 75 : 52) + (i - start) * 13;
+  // A bounded, moving viewport keeps the incoming steps in sight even when
+  // the input contains fifty treads. Hidden treads are never renumbered.
+  const arrivals = current >= 2 && !suffix;
+  for (let i = start; i <= end; i++) {
+    let state = '';
+    if (i === current) state = ' stride-now';
+    else if (arrivals && i === current - 1) state = ' stride-near';
+    else if (arrivals && i === current - 2) state = ' stride-far';
+    const step = actor(make('div', 'story-step' + state), `stride:${i}`, 'cell', i);
+    step.style.height = `${tileHeight(i)}px`;
+    step.dataset.index = String(i);
+    step.append(make('span', 'step-number', i));
+    if (costMode) step.append(make('small', 'step-cost', i === count ? 'top' : `toll ${input.cost[i]}`));
+    const recorded = saved(i);
+    if (finite(recorded)) {
+      const value = actor(make('strong', 'step-ways', recorded), `stair-count:${i}`, 'value', recorded);
+      value.dataset.digits = String(recorded).length > 4 ? 'long' : 'short';
+      value.title = String(recorded);
+      step.append(value);
+    }
+    if (i === current) step.append(actor(make('span', 'step-traveler', '●'), 'stair-traveler', 'pointer', i));
+    stair.append(step);
+  }
+
+  // The arrows explain legal dependencies. Numeric route counts appear only
+  // when the current frame contains the corresponding values.
+  function jump(from, to, span) {
+    if (from < start || to > end) return;
+    const edge = svg('svg', {viewBox:'0 0 100 100', preserveAspectRatio:'none',
+      class:`stride-arc stride-hop-${span}`, role:'img', 'aria-label':`From step ${from} to step ${to}`});
+    edge.style.left = `${(from - start + .5) / visible * 100}%`;
+    edge.style.width = `${span / visible * 100}%`;
+    edge.style.bottom = `${tileHeight(from) + 7}px`;
+    edge.dataset.from = String(from);
+    edge.dataset.to = String(to);
+    const y = 100 - 13 * span;
+    const d = span === 1 ? `M 0 100 Q 51 35 96 ${y}` : `M 0 100 Q 42 -61 99 ${y}`;
+    edge.append(actor(svg('path', {d, 'vector-effect':'non-scaling-stroke'}), `stride-jump:${from}:${to}`, 'edge', span));
+    stair.append(edge);
+  }
+  if (arrivals) {
+    jump(current - 2, current, 2);
+    jump(current - 1, current, 1);
+  } else if (suffix || current === null && !done && !finite(vars.estimate)) {
+    const from = suffix ? current : 0;
+    jump(from, from + 1, 1);
+    jump(from, from + 2, 2);
+  }
+  host.append(stair);
+  if (count + 1 > visible) host.append(label(`Showing positions ${start}–${end} of 0–${count}`));
+
+  let hint;
+  if (costMode) {
+    hint = 'Start on step 0 or 1. Pay the marked toll when leaving a step, then climb one or two positions.';
+    if (suffix) {
+      hint = `From step ${current}, pay ${input.cost[current]} and choose the cheaper continuation. The cost from here is ${vars.cost}.`;
+    } else if (arrivals && table) {
+      hint = `Reach ${current} for min(${table[current-1]} + ${input.cost[current-1]}, ${table[current-2]} + ${input.cost[current-2]}) = ${table[current]}.`;
+    } else if (arrivals) {
+      hint = `The cheaper arrival costs ${saved(current)}. Keep only this cost and the cost at step ${current - 1}.`;
+    }
+    if (done) hint = `The cheapest climb to position ${count} costs ${frame.result}. The top itself is free.`;
+  } else if (finite(vars.estimate)) {
+    hint = done ? `Rounding the estimate gives ${frame.result} routes.` : 'The formula combines two powers, then rounds the estimate to the nearest whole route count.';
+    metrics(host, [['φ', vars.phi?.toFixed(4)], ['ψ', vars.psi?.toFixed(4)], ['Estimate', vars.estimate]]);
+  } else if (arrivals) {
+    const near = saved(current - 1), far = saved(current - 2);
+    const formula = make('div', 'stride-equation');
+    function term(index, value, cls) {
+      const piece = actor(make('span', `stride-term ${cls}`), `stride-term:${cls}`, 'value', value ?? index);
+      piece.append(make('small', '', `Step ${index}`), make('strong', '', finite(value) ? value : `ways(${index})`));
+      return piece;
+    }
+    formula.append(term(current - 2, far, 'stride-far'), make('span', '', '+'), term(current - 1, near, 'stride-near'),
+      make('span', '', '='), term(current, saved(current), 'stride-now'));
+    host.append(formula);
+    hint = vars.memo ? `Cache the count for step ${current}. Whenever another branch asks, reuse it.` :
+      finite(vars.ways) ? `The last jump into ${current} starts at ${current-2} or ${current-1}. This recursive call recomputes its branches.` :
+      finite(vars.oneBack) ? `The pair now holds steps ${current-1} and ${current}. The older count has already been dropped.` :
+      `The longer arc adds every route ending at ${current-2}. The shorter arc adds every route ending at ${current-1}.`;
+  } else if (done) {
+    hint = count === 0 ? 'Staying at the start is one way to climb zero steps.' : `There is one route to step ${count}.`;
+  } else {
+    hint = !count ? 'You are already at the top. Does standing still count as a route?' :
+      count === 1 ? 'Only a single step fits. A double step would overshoot.' :
+      'Start at zero. A short jump climbs one stair, a long jump climbs two. Changing their order creates a different route.';
+  }
+  caption(host, hint);
+  return true;
 }
 
 function houses(host, frame, input, definition) {
@@ -273,8 +537,15 @@ const definitions = [
   ['find-median-from-data-stream','median','Balance the number stream','Two recorded halves meet at the median',medianBalance]
 ];
 
-export const storySceneDefinitions = definitions.map(([problemId,kind,title,identity])=>({problemId,kind,title,identity}));
-const byId = new Map(definitions.map(([problemId,kind,title,identity,render])=>[problemId,{problemId,kind,title,identity,render}]));
+const extensionDefinitions = [
+  ...foundationScenes, ...structureScenes, ...optimizationScenes,
+  ...companyWords, ...companyArrays, ...companyState, ...companyNextScenes
+];
+const contextualScenes = new Set(extensionDefinitions.map(([id]) => id));
+const allDefinitions = [...definitions, ...extensionDefinitions];
+export const storySceneDefinitions = allDefinitions.map(([problemId,kind,title,identity])=>({problemId,kind,title,identity}));
+const byId = new Map(allDefinitions.map(([problemId,kind,title,identity,render])=>[problemId,{problemId,kind,title,identity,render}]));
+if (byId.size !== allDefinitions.length) throw new Error('Duplicate semantic scene definition.');
 export function getSceneDefinition(problemId) { const definition=byId.get(problemId); if(!definition)return null; const {render,...metadata}=definition;return metadata; }
 
 /** Append a supported semantic scene; return false so the generic view can take over. */
@@ -282,7 +553,9 @@ export function renderStoryScene(container, frame, input, context = {}) {
   const definition = byId.get(context.problemId); if(!definition)return false;
   const host = begin(container,definition);
   const width = Math.max(260, Math.min(1000, context.width || container.clientWidth || 700));
-  const rendered = definition.render(host,frame,input,definition.kind==='market'||definition.kind==='fuel'||definition.kind==='balance'||definition.kind==='words'?width:definition,definition);
+  const rendered = contextualScenes.has(definition.problemId)
+    ? definition.render(host,frame,input,{...context,width,definition})
+    : definition.render(host,frame,input,definition.kind==='market'||definition.kind==='fuel'||definition.kind==='balance'||definition.kind==='words'?width:definition,definition);
   if(!rendered){host.remove();return false;}
   return true;
 }

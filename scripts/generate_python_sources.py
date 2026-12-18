@@ -98,7 +98,7 @@ def main():
     implementations = registry()
     if set(implementations) != {row["id"] for row in expected}:
         raise ValueError("Python and playable problem catalogs differ")
-    for group in ("foundations", "structures", "optimization", "company"):
+    for group in ("foundations", "structures", "optimization", "company", "company_next"):
         cases = json.loads((ROOT / f"python/cases-{group}.json").read_text(encoding="utf-8"))
         for pack in cases:
             if set(implementations[pack["id"]]) != {approach["id"] for approach in pack["approaches"]}:
@@ -110,7 +110,7 @@ def main():
             source = bundle(function)
             result["problems"][problem][approach] = {"entryPoint": "solve", **source, "module": function.__module__, "sha256": hashlib.sha256(source["code"].encode()).hexdigest()}
     destination = ROOT / "data/python-solutions.json"
-    destination.write_text(json.dumps(result, ensure_ascii=True, separators=(",", ":")) + "\n", encoding="utf-8")
+    destination.write_text(json.dumps(result, ensure_ascii=True, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     print(f"Bundled Python sources: {len(implementations)} problems / {sum(map(len, implementations.values()))} approaches; {destination.stat().st_size:,} bytes")
 
 

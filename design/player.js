@@ -102,12 +102,15 @@ export function player(host,model,onStep) {
   }
   const label=el('label','model-input'),select=el('select');
   for(const [j,value] of spec.choices.entries())select.add(new Option(String(value),String(j)));
-  select.onchange=()=>{choice=select.selectedIndex;pause();paint();};
+  select.onchange=()=>{choice=select.selectedIndex;context.open=false;pause();paint();};
   label.append(el('span','',spec.control),select);
   top.append(modes,label);
-  const art=el('div','art'),result=el('div','live-result'),context=el('span','example-context');
+  const art=el('div','art'),result=el('div','live-result'),context=el('details','example-context');
   result.setAttribute('aria-live','polite');
-  side.insertBefore(context,story);
+  const original=el('strong'),example=el('p');
+  context.append(el('summary','','Compare with the original · '+spec.choices[0]),original,example);
+  context.ontoggle=()=>{if(context.open)pause();};
+  side.append(context);
   host.replaceChildren(top,card,strip);
   let index=0,timer=null;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -115,23 +118,32 @@ export function player(host,model,onStep) {
     const s=steps[index], animate=motion&&!reduced.matches;
     const phase=phases[index];
     count.textContent='0'+(index+1)+'  /  '+phase;
-    title.textContent=s.label;
-    story.textContent=s.text;
     side.className='explain'+(index===2?' fault':index>=3?' solved':'');
     caption.textContent=model.nodes[s.from]+(s.from===s.to?' · local change':' → '+model.nodes[s.to]);
     for(const button of modes.children)button.setAttribute('aria-pressed',button.textContent===view);
     label.hidden=view!=='Explore';
     const changed=view==='Explore'&&choice!==0;
     context.hidden=!changed;
-    context.textContent='Worked example · '+spec.control+' · '+spec.choices[0];
+    caption.hidden=changed;
+    result.hidden=changed;
+    if(changed){
+      original.textContent=s.label;
+      example.textContent=s.text;
+      title.textContent=spec.control+' · '+spec.choices[choice];
+    }else{
+      context.open=false;
+      title.textContent=s.label;
+      story.textContent=s.text;
+    }
     scene.classList.toggle('exploring',view==='Explore');
     if(view==='Explore'){
       if(scene.firstChild!==art)scene.replaceChildren(art,result);
       const message=renderModel(art,model,index,choice,animate);
-      result.replaceChildren(el('strong','',index===0?'Starting point':index<3?'First design':'Improved design'),el('span','',message));
+      if(changed)story.textContent=message;
+      else result.replaceChildren(el('strong','',index===0?'Starting point':index<3?'First design':'Improved design'),el('span','',message));
       result.dataset.phase=index===2?'limit':index>=3?'fixed':'base';
       if(animate)art.animate([{opacity:.65},{opacity:1}],{duration:250});
-      if(animate)result.animate([{opacity:.55,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:280});
+      if(animate&&!changed)result.animate([{opacity:.55,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:280});
     }else if(view==='Illustration')drawIllustration(scene,model,index,animate);
     else flow(scene,model,index,animate);
     onStep?.(index,animate,changed);

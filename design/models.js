@@ -14,6 +14,7 @@ export function renderModel(host,lesson,step,choice,animate){
   const spec=models[lesson.id],value=spec.choices[choice];
   const g=paper(host,animate);
   const caption=spec.draw(g,value,step,step>=3);
-  g.svg.setAttribute('aria-label',[spec.control,value,lesson.steps[step].label,caption].join('. '));
+  const label=choice===0?lesson.steps[step].label:'Step '+(step+1);
+  g.svg.setAttribute('aria-label',[spec.control,value,label,caption].join('. '));
   return caption;
 }

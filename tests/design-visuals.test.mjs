@@ -34,6 +34,18 @@ test('every lesson has its own model and independent practice problem',()=>{
   }
 });
 
+test('the spoken outcome follows the selected release sample',()=>{
+  const host=new Item('div');
+  const canary=lessons.find(l=>l.id==='canary');
+  const run=failures=>{
+    renderModel(host,canary,4,models.canary.choices.indexOf(failures),false);
+    return host.children[0].attrs['aria-label'];
+  };
+  assert.match(run(8),/Pause and investigate/);
+  assert.match(run(1),/Keep monitoring/);
+  assert.doesNotMatch(run(1),/Pause and investigate/);
+});
+
 test('all model steps and variants replay consistently, including with reduced motion',t=>{
   const host=new Item('div');
   let frames=0;

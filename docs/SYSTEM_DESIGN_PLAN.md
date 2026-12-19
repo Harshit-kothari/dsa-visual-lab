@@ -18,7 +18,7 @@ Use five 45–60 minute sessions per week as a starting pace. Each section has f
 
 ### Practice one decision at a time
 
-Open **How to break this problem down** in a lesson. Define success, name the participants, sketch a simple version, find a counterexample, change one decision and verify the result. Use **Explore** to switch between inputs at the same step. The explanation beside a changed input keeps the original example for comparison. Switch to **Sequence** to trace the original calls.
+Open **How to break this problem down** in a lesson. Define success, name the participants, sketch a simple version, find a counterexample, change one decision and verify the result. Use **Explore** to switch between inputs at the same step. Open **Compare with the original** to see how the worked example differs. Switch to **Sequence** to trace the original calls.
 
 Choose [LLD practice](https://harshit-kothari.github.io/dsa-visual-lab/design.html#practice-lld) or [HLD practice](https://harshit-kothari.github.io/dsa-visual-lab/design.html#practice-hld) to tackle a different problem for every lesson. Put a test case or a calculation into your draft. Open the hint if stuck. Compare your solution with the worked check before marking it solved. You can revisit a draft or return directly to the lesson.
 

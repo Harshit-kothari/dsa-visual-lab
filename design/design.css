@@ -242,7 +242,9 @@ body[data-track=lld] .solid:hover{background:#135248}
 .live-result strong{color:var(--blue);font-size:12px}
 .live-result[data-phase=limit] strong{color:var(--amber)}
 .live-result[data-phase=fixed] strong{color:var(--green)}
-.example-context{font-size:12px;display:block;font-weight:620;color:#566883;margin:8px 0}
+.example-context{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.example-context strong{display:block;margin:9px 0 3px}
+.example-context p{font-size:14px}
 .map-modes{margin:16px 0 4px}
 #challenge textarea{font:inherit;border:1px solid #cdd9e6;border-radius:10px;background:white;display:block;resize:vertical;width:100%;padding:14px;line-height:1.6;margin:14px 0}
 #challenge summary{padding:5px 0}

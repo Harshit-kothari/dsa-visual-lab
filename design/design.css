@@ -221,3 +221,61 @@ body[data-track=lld] .solid:hover{background:#135248}
 .diagram-toggle{font-size:13px;color:var(--blue);min-height:38px;padding:6px}
 .illustration{display:block;width:100%;height:326px;max-width:560px;margin:auto}
 @media(max-width:710px){.illustration{height:auto;max-height:275px}.diagram-mode{margin:-6px 0 0}}
+/* Study and hands-on views */
+.breakdown{margin:-5px 0 22px}
+.breakdown summary{width:fit-content}
+.breakdown ol{padding:5px 18px 5px 36px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.breakdown li{padding:12px 4px;color:#475c78;font-size:14px}
+.breakdown li::marker,.breakdown strong{font-weight:650;color:var(--ink)}
+.breakdown li p{margin:4px 0}
+.breakdown li summary{font-size:13px}
+.segment{display:inline-flex;align-items:center;padding:3px;border-radius:10px;background:#eaf0f7;gap:2px}
+.segment button{padding:6px 10px;min-height:34px;color:var(--muted);font-size:13px}
+.segment [aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 4px #182b4b18}
+.diagram-mode{margin:0 0 12px;flex-wrap:wrap;min-height:44px}
+.model-input{display:flex;align-items:center;gap:9px;font-size:13px;color:#435674;font-weight:600}
+.model-input select{width:auto;max-width:205px;min-height:40px;background:#fff;padding:6px 8px;font-weight:550}
+.exploring{display:flex;flex-direction:column;align-items:stretch;padding:12px 14px 14px;gap:9px}
+.art{margin:auto 0}
+.model-art{display:block;max-width:520px;width:100%;height:auto;max-height:270px;margin:auto;overflow:visible}
+.live-result{padding:11px 13px;border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.45;color:#304767;background:white;display:grid;align-content:center;gap:3px;min-height:88px}
+.live-result strong{color:var(--blue);font-size:12px}
+.live-result[data-phase=limit] strong{color:var(--amber)}
+.live-result[data-phase=fixed] strong{color:var(--green)}
+.example-context{font-size:12px;display:block;font-weight:620;color:#566883;margin:8px 0}
+.map-modes{margin:16px 0 4px}
+#challenge textarea{font:inherit;border:1px solid #cdd9e6;border-radius:10px;background:white;display:block;resize:vertical;width:100%;padding:14px;line-height:1.6;margin:14px 0}
+#challenge summary{padding:5px 0}
+#challenge h2{font-size:18px;font-weight:570;letter-spacing:-.012em;line-height:1.55}
+#challenge small{font-size:12px;text-align:right}
+#challenge .between{flex-wrap:wrap}
+.next-practice{display:block;margin-top:26px}
+.topic-links .problem-link{display:grid;align-content:start;gap:6px}
+.topic-links .problem-link::after{display:none}
+.topic-links .problem-link small:not(.kicker){display:block;color:#435978;font-size:13px}
+#reader.challenge-only :is(.recall,#player,#implementation,#glossary,#experiment,#drill,#breakdown,#goal){display:none}
+#reader.challenge-only #challenge{margin-top:20px}
+@media (max-width:710px){
+  .segment button{min-height:37px;padding-inline:9px;font-size:12px}
+  .diagram-mode{margin:0 0 8px;gap:7px}
+  .model-input{width:100%;justify-content:space-between;gap:5px}
+  .model-input span{font-size:13px;line-height:1.35}
+  .model-input select{font-size:16px;max-width:57%;min-height:38px}
+  .breakdown{margin:0 0 11px}
+  .model-art{max-height:222px}
+  .exploring{padding:10px 10px 9px;gap:4px}
+  .live-result{font-size:13px;min-height:74px;padding:8px 10px}
+  #challenge textarea{font-size:16px}
+  .map-modes{gap:8px}
+  .map-modes .kicker{font-size:10px;letter-spacing:.06em}
+  .controls .transport{min-width:39px}
+  .breakdown summary{min-height:30px}
+  .explain p{line-height:1.5}
+  .reader-tools{gap:6px}
+}
+@media(max-width:370px){.segment button{padding-inline:7px}.model-input select{max-width:52%}}
+#glossary>details:not(:last-child){margin-bottom:14px}
+.reading{margin:10px 0 6px 14px;display:grid;gap:3px}
+.reading small{margin-bottom:9px}
+#player{scroll-margin-block:6px}
+@media(max-width:710px){.model-art{min-height:145px}.controls input{min-height:34px}}

@@ -1,3 +1,4 @@
+import { models, renderModel } from './models.js';
 import { phases } from './course.js';
 import { illustrations, drawIllustration } from './scenes.js';
 
@@ -89,15 +90,25 @@ export function player(host,model,onStep) {
   previous.setAttribute('aria-label','Previous step');next.setAttribute('aria-label','Next step');
   const position=el('small','counter');
   controls.append(previous,play,next,scrub,position,speed);card.append(scene,side,controls);
-  const canSwitch=Object.hasOwn(illustrations,model.id);
-  let visual=canSwitch;
-  const toggle=el('button','diagram-toggle');
-  if(canSwitch){
-    const top=el('div','diagram-mode');
-    top.append(el('small','','Diagram view'),toggle);
-    host.replaceChildren(top,card,strip);
-    toggle.onclick=()=>{visual=!visual;paint();};
-  }else host.replaceChildren(card,strip);
+  const spec=models[model.id];
+  const top=el('div','diagram-mode'),modes=el('div','segment');
+  let view='Explore',choice=0;
+  const labels=['Explore','Sequence'];
+  if(Object.hasOwn(illustrations,model.id))labels.push('Illustration');
+  for(const name of labels){
+    const button=el('button','',name);
+    button.onclick=()=>{view=name;paint();};
+    modes.append(button);
+  }
+  const label=el('label','model-input'),select=el('select');
+  for(const [j,value] of spec.choices.entries())select.add(new Option(String(value),String(j)));
+  select.onchange=()=>{choice=select.selectedIndex;pause();paint();};
+  label.append(el('span','',spec.control),select);
+  top.append(modes,label);
+  const art=el('div','art'),result=el('div','live-result'),context=el('span','example-context');
+  result.setAttribute('aria-live','polite');
+  side.insertBefore(context,story);
+  host.replaceChildren(top,card,strip);
   let index=0,timer=null;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const paint=(motion=true)=>{
@@ -108,10 +119,22 @@ export function player(host,model,onStep) {
     story.textContent=s.text;
     side.className='explain'+(index===2?' fault':index>=3?' solved':'');
     caption.textContent=model.nodes[s.from]+(s.from===s.to?' · local change':' → '+model.nodes[s.to]);
-    toggle.textContent=visual?'Show sequence →':'Show illustration →';
-    if(visual)drawIllustration(scene,model,index,animate);
+    for(const button of modes.children)button.setAttribute('aria-pressed',button.textContent===view);
+    label.hidden=view!=='Explore';
+    const changed=view==='Explore'&&choice!==0;
+    context.hidden=!changed;
+    context.textContent='Worked example · '+spec.control+' · '+spec.choices[0];
+    scene.classList.toggle('exploring',view==='Explore');
+    if(view==='Explore'){
+      if(scene.firstChild!==art)scene.replaceChildren(art,result);
+      const message=renderModel(art,model,index,choice,animate);
+      result.replaceChildren(el('strong','',index===0?'Starting point':index<3?'First design':'Improved design'),el('span','',message));
+      result.dataset.phase=index===2?'limit':index>=3?'fixed':'base';
+      if(animate)art.animate([{opacity:.65},{opacity:1}],{duration:250});
+      if(animate)result.animate([{opacity:.55,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:280});
+    }else if(view==='Illustration')drawIllustration(scene,model,index,animate);
     else flow(scene,model,index,animate);
-    onStep?.(index,animate);
+    onStep?.(index,animate,changed);
     scrub.value=index;position.textContent=(index+1)+' / '+steps.length;
     previous.disabled=index===0;next.disabled=index===steps.length-1;
     [...strip.children].forEach((btn,i)=>{if(i===index)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');});
@@ -122,9 +145,21 @@ export function player(host,model,onStep) {
     clearInterval(timer);timer=null;
     play.textContent=index===steps.length-1?'↻ Replay':'▶ Play';
   }
-  function move(i){index=Math.min(steps.length-1,Math.max(0,i));pause();paint();}
+  // Keep the controls and the drawing together when the learner jumps
+  // between phases. Never reposition the page during automatic playback.
+  function framePlayer(){
+    const area=host.getBoundingClientRect();
+    if(area.top>=-8&&card.getBoundingClientRect().bottom<=innerHeight)return;
+    const target=area.height<=innerHeight-16?host:card;
+    if(target.offsetHeight<=innerHeight)target.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
+  }
+  function move(i,frame=true){
+    index=Math.min(steps.length-1,Math.max(0,i));pause();paint();
+    if(frame)framePlayer();
+  }
   function start(){
-    if(index===steps.length-1)move(0);
+    if(index===steps.length-1)move(0,false);
+    framePlayer();
     play.textContent='Ⅱ Pause';
     timer=setInterval(()=>{index++;paint();},Number(speed.value)*1000);
   }
@@ -137,7 +172,8 @@ export function player(host,model,onStep) {
   previous.onclick=()=>move(index-1);next.onclick=()=>move(index+1);
   play.onclick=()=>timer?pause():start();
   speed.onchange=()=>{if(timer){pause();start();}};
-  scrub.oninput=()=>move(Number(scrub.value));
+  scrub.oninput=()=>move(Number(scrub.value),false);
+  scrub.onchange=framePlayer;
   let width=0;
   const observer=new ResizeObserver(()=>{if(width!==scene.clientWidth){width=scene.clientWidth;paint(false);}});
   observer.observe(scene);

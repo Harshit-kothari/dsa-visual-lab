@@ -35,15 +35,17 @@
         </div>
         <h1 id="title"></h1>
         <p id="goal" class="lead"></p>
+        <details class="breakdown" id="breakdown"><summary>How to break this problem down</summary><ol id="questions"></ol></details>
         <div id="player"></div>
         <div id="experiment" hidden></div>
         <div id="implementation" hidden></div>
-        <div class="study">
+        <div class="study recall">
           <p class="kicker">Check your understanding</p>
           <h2 id="question"></h2>
           <details id="solution"><summary>Reveal answer</summary><p id="answer"></p></details>
           <div class="between"><button id="review" class="light">Mark reviewed</button><a id="next-lesson" class="advance"></a></div>
         </div>
+        <section id="challenge" class="study"></section>
         <section id="glossary" class="study"></section>
         <div id="drill" class="study"></div>
       </article>
@@ -55,7 +57,7 @@
         <p class="lead" id="path-blurb"></p>
         <div class="start"><a class="solid" id="resume"></a><span id="path-progress"></span></div>
       </div>
-      <label for="filter" class="kicker">Search this course</label>
+      <div class="between map-modes"><label for="filter" class="kicker">Search this course</label><div class="segment"><button id="study-mode">Learn</button><button id="practice-mode">Practice</button></div></div>
       <input type="search" id="filter">
       <p class="muted" id="results" role="status"></p>
       <div id="plan"></div>

@@ -1,5 +1,7 @@
+import {deeperExamples} from './deeper.js';
 // Each example is an independent Python program with executable checks.
 export const examples={
+...deeperExamples,
 identity:`class Playlist:
     def __init__(self):
         self.songs = []

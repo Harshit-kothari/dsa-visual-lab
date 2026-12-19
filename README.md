@@ -2,7 +2,9 @@
 
 ## Design Lab
 
-Choose [Low-Level Design](https://harshit-kothari.github.io/dsa-visual-lab/design.html#lld) or [High-Level Design](https://harshit-kothari.github.io/dsa-visual-lab/design.html#hld) from the home page on desktop or mobile. The [study plan](docs/SYSTEM_DESIGN_PLAN.md) covers 28 object design lessons with tested Python examples and 52 architecture lessons. Each has an animated five-step sequence and a recall question. Some also include illustrated views or interactive experiments. Lessons, search and progress work locally. Optional references open separately.
+Choose [Low-Level Design](https://harshit-kothari.github.io/dsa-visual-lab/design.html#lld) or [High-Level Design](https://harshit-kothari.github.io/dsa-visual-lab/design.html#hld) from the home page on desktop or mobile. The [study plan](docs/SYSTEM_DESIGN_PLAN.md) covers 36 object design lessons with tested Python examples and 64 architecture lessons. Each has a five-step interactive diagram. Change one input, trace the first design to its limit, then test the improvement and explain its cost. Switch to Sequence to see which participant makes each call.
+
+Try [LLD practice](https://harshit-kothari.github.io/dsa-visual-lab/design.html#practice-lld) or [HLD practice](https://harshit-kothari.github.io/dsa-visual-lab/design.html#practice-hld) for 100 new situations with hints and worked checks. Your drafts, solved problems and review marks stay in this browser. Lessons and search work locally. Optional references open separately.
 
 Run `node scripts/design_single.mjs` to make `dist/Design-Lab.html`. Open that single file directly in a browser or copy it to another device. It needs no server for playback. External references require a connection. Local review marks are separate from the algorithm backup. The [implementation roadmap](docs/SYSTEM_DESIGN_PLAN.md#product-roadmap) describes future Excalidraw and critique tools.
 

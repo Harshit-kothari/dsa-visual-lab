@@ -14,7 +14,7 @@ export async function filesIn(directory) {
   return result;
 }
 export async function assets() {
-  const runtime = ['index.html', 'styles.css', 'scenes.css', 'companies.css', 'icon.svg', 'app.webmanifest', 'background.js', 'manifest.json', ...await filesIn('src'), ...await filesIn('data')].filter(file => /\.(html|css|svg|webmanifest|js|json)$/.test(file));
+  const runtime = ['index.html', 'design.html', 'styles.css', 'scenes.css', 'companies.css', 'icon.svg', 'app.webmanifest', 'background.js', 'manifest.json', ...await filesIn('src'), ...await filesIn('data'), ...await filesIn('design')].filter(file => /\.(html|css|svg|webmanifest|js|json)$/.test(file));
   return [...runtime, 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'docs/NEETCODE_METADATA_LICENSE.txt'].sort();
 }
 export async function releaseManifest() {

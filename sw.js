@@ -40,7 +40,12 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     if (event.request.mode === 'navigate') {
-      return await cache.match(new URL('./index.html', self.registration.scope).href) || fetch(event.request);
+      const url = new URL(event.request.url);
+      const scope = new URL(self.registration.scope);
+      if (!url.pathname.startsWith(scope.pathname)) return fetch(event.request);
+      url.hash = url.search = '';
+      if (url.pathname === scope.pathname) url.pathname += 'index.html';
+      return await cache.match(url.href) || fetch(event.request);
     }
     return await cache.match(event.request) || fetch(event.request);
   })());

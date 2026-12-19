@@ -26,7 +26,7 @@ const server = http.createServer(async (request, response) => {
     if (!file.startsWith(base + path.sep) || relative.split(/[\\/]/).some(p => p.startsWith('.'))) { response.writeHead(403); return response.end('Forbidden'); }
     let data;
     if (phone) {
-      if (relative === 'index.html') allowed = await publishedFiles();
+      if (relative === 'index.html' || relative === 'design.html') allowed = await publishedFiles();
       if (!allowed.has(relative) || !(await realpath(file)).startsWith(base + path.sep)) {
         response.writeHead(404); return response.end('Not found');
       }

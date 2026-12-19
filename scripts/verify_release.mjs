@@ -3,6 +3,12 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { root } from './assets.mjs';
+import { Script } from 'node:vm';
+const portable = await readFile(path.join(root, 'dist', 'Design-Lab.html'), 'utf8');
+assert.doesNotMatch(portable, /<script[^>]*\bsrc=|href="\.\/design\//);
+const source = portable.match(/<script type="module" id="portable">([\s\S]+?)<\/script>/)?.[1];
+assert.ok(source && portable.includes('href="#lld"') && portable.includes('href="#hld"'));
+new Script(source, {filename:'Design-Lab.html'});
 for (const target of ['web', 'extension']) {
   const directory = path.join(root, 'dist', target);
   const manifest = JSON.parse(await readFile(path.join(directory, 'integrity.json'), 'utf8'));

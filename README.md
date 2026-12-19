@@ -1,5 +1,11 @@
 # DSA Visual Lab
 
+## Design Lab
+
+Choose [Low-Level Design](https://harshit-kothari.github.io/dsa-visual-lab/design.html#lld) or [High-Level Design](https://harshit-kothari.github.io/dsa-visual-lab/design.html#hld) from the home page on desktop or mobile. The [study plan](docs/SYSTEM_DESIGN_PLAN.md) covers 28 object design lessons with tested Python examples and 52 architecture lessons. Each has an animated five-step sequence and a recall question. Some also include illustrated views or interactive experiments. Lessons, search and progress work locally. Optional references open separately.
+
+Run `node scripts/design_single.mjs` to make `dist/Design-Lab.html`. Open that single file directly in a browser or copy it to another device. It needs no server for playback. External references require a connection. Local review marks are separate from the algorithm backup. The [implementation roadmap](docs/SYSTEM_DESIGN_PLAN.md#product-roadmap) describes future Excalidraw and critique tools.
+
 [Open the app](https://harshit-kothari.github.io/dsa-visual-lab/) · [GitHub repository](https://github.com/Harshit-kothari/dsa-visual-lab) · [Automated checks](https://github.com/Harshit-kothari/dsa-visual-lab/actions)
 
 See how algorithms solve a problem, one decision at a time. A free, offline-first learning app and Edge/Chrome extension with custom inputs, alternative solutions, reusable saved lessons, and questionnaires.

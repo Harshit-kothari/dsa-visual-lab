@@ -5,6 +5,7 @@ import { root, releaseManifest } from './assets.mjs';
 import './generate_sources.mjs';
 import './generate_catalog.mjs';
 import './generate_python.mjs';
+import './design_single.mjs';
 const manifest = await releaseManifest();
 for (const target of ['web', 'extension']) {
   const out = path.join(root, 'dist', target); await mkdir(out, { recursive: true });

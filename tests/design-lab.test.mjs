@@ -9,9 +9,9 @@ import { workload, increments, snapshots } from '../design/labs.js';
 import { examples } from '../design/examples.js';
 
 test('all design sections have five coherent diagram steps, practice, and unique routes',()=>{
-  assert.equal(chapters.length,25);
+  assert.equal(chapters.length,32);
   assert.equal(byId.size,lessons.length);
-  assert.ok(lessons.length>=100);
+  assert.ok(lessons.length>=128);
   for(const section of chapters){
     assert.ok(section.lessons.length>=4&&section.drill&&section.scope);
     assert.ok(section.terms.length>=5);
@@ -38,8 +38,8 @@ test('the two design routes are independent and visible on the DSA home page',()
     assert.ok(track.lessons.every(l=>l.section.track===key));
     assert.deepEqual(track.chapters.map(c=>c.week),track.chapters.map((_,i)=>i+1));
   }
-  assert.equal(tracks.lld.lessons.length,36);
-  assert.equal(tracks.hld.lessons.length,64);
+  assert.equal(tracks.lld.lessons.length,52);
+  assert.equal(tracks.hld.lessons.length,76);
   for(const [id,[title,labels,rows]] of Object.entries(snapshots)){
     assert.ok(byId.has(id)&&title);
     assert.equal(rows.length,5);

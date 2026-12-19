@@ -1,3 +1,4 @@
+import { controls as inputControls, ranges } from './inputs.js';
 import { models, renderModel } from './models.js';
 import { phases } from './course.js';
 import { illustrations, drawIllustration } from './scenes.js';
@@ -92,7 +93,8 @@ export function player(host,model,onStep) {
   controls.append(previous,play,next,scrub,position,speed);card.append(scene,side,controls);
   const spec=models[model.id];
   const top=el('div','diagram-mode'),modes=el('div','segment');
-  let view='Explore',choice=0;
+  let view='Explore';
+  const [,,extraName,,,initial]=ranges[model.id];
   const labels=['Explore','Sequence'];
   if(Object.hasOwn(illustrations,model.id))labels.push('Illustration');
   for(const name of labels){
@@ -100,18 +102,39 @@ export function player(host,model,onStep) {
     button.onclick=()=>{view=name;paint();};
     modes.append(button);
   }
-  const label=el('label','model-input'),select=el('select');
-  for(const [j,value] of spec.choices.entries())select.add(new Option(String(value),String(j)));
-  select.onchange=()=>{choice=select.selectedIndex;context.open=false;pause();paint();};
-  label.append(el('span','',spec.control),select);
-  top.append(modes,label);
+  const compare=el('button','compare-button','Compare designs');
+  const pair=el('div','design-pair');
+  compare.setAttribute('aria-expanded','false');
+  pair.hidden=true;
+  compare.onclick=()=>{
+    pause();pair.hidden=!pair.hidden;
+    compare.textContent=pair.hidden?'Compare designs':'Close comparison';
+    compare.setAttribute('aria-expanded',String(!pair.hidden));
+    if(!pair.hidden){compareRuns();pair.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});}
+  };
+  const inputs=inputControls(model.id,spec,el,value=>{
+    current=value;context.open=false;pause();paint();
+  });
+  let current=inputs.initial;
+  top.append(modes,compare);
+  let compared;
+  function compareRuns(){
+    compared=current;
+    pair.replaceChildren();
+    for(const step of [2,4]){
+      const col=el('section'),graphic=el('div');
+      const message=renderModel(graphic,model,step,current,!reduced.matches,true);
+      col.append(el('strong','',step===2?'03 · First design':'05 · After the change'),graphic,el('p','',message));
+      pair.append(col);
+    }
+  }
   const art=el('div','art'),result=el('div','live-result'),context=el('details','example-context');
   result.setAttribute('aria-live','polite');
   const original=el('strong'),example=el('p');
-  context.append(el('summary','','Compare with the original · '+spec.choices[0]),original,example);
+  context.append(el('summary','','Original walkthrough · '+spec.choices[0]+(extraName?' / '+initial:'')),original,example);
   context.ontoggle=()=>{if(context.open)pause();};
   side.append(context);
-  host.replaceChildren(top,card,strip);
+  host.replaceChildren(top,inputs.editor,card,strip,pair);
   let index=0,timer=null;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const paint=(motion=true)=>{
@@ -121,15 +144,19 @@ export function player(host,model,onStep) {
     side.className='explain'+(index===2?' fault':index>=3?' solved':'');
     caption.textContent=model.nodes[s.from]+(s.from===s.to?' · local change':' → '+model.nodes[s.to]);
     for(const button of modes.children)button.setAttribute('aria-pressed',button.textContent===view);
-    label.hidden=view!=='Explore';
-    const changed=view==='Explore'&&choice!==0;
+    const custom=current.value!==spec.choices[0]||current.extra!==initial;
+    inputs.editor.hidden=compare.hidden=view!=='Explore';
+    if(view!=='Explore'){pair.hidden=true;compare.textContent='Compare designs';compare.setAttribute('aria-expanded','false');}
+    else if(!pair.hidden&&compared!==current)compareRuns();
+    const changed=view==='Explore'&&custom;
+    if(custom&&!changed)count.textContent+=' · Original example';
     context.hidden=!changed;
     caption.hidden=changed;
     result.hidden=changed;
     if(changed){
       original.textContent=s.label;
       example.textContent=s.text;
-      title.textContent=spec.control+' · '+spec.choices[choice];
+      title.textContent=spec.control+' · '+current.value+(extraName?' / '+extraName+' · '+current.extra:'');
     }else{
       context.open=false;
       title.textContent=s.label;
@@ -138,7 +165,7 @@ export function player(host,model,onStep) {
     scene.classList.toggle('exploring',view==='Explore');
     if(view==='Explore'){
       if(scene.firstChild!==art)scene.replaceChildren(art,result);
-      const message=renderModel(art,model,index,choice,animate);
+      const message=renderModel(art,model,index,changed?current:0,animate);
       if(changed)story.textContent=message;
       else result.replaceChildren(el('strong','',index===0?'Starting point':index<3?'First design':'Improved design'),el('span','',message));
       result.dataset.phase=index===2?'limit':index>=3?'fixed':'base';

@@ -1,9 +1,10 @@
+import {extraPractice} from './workshops.js';
 import {challenges} from './practice.js';
 import {exercises} from './exercises.js';
 import {el} from './player.js';
 import {models} from './models.js';
 
-export const problems={...challenges,...exercises};
+export const problems={...extraPractice,...challenges,...exercises};
 const key='design-practice-v1';
 let saved={};
 try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}

@@ -1,3 +1,4 @@
+import {ranges,validate} from '../design/inputs.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {tradeoffs} from '../design/tradeoffs.js';
@@ -83,4 +84,60 @@ test('all model steps and variants replay consistently, including with reduced m
   }
   t.diagnostic(frames+' distinct settings and steps checked');
   assert.deepEqual(failures.slice(0,20),[]);
+});
+
+test('every lesson accepts bounded edits that change the simulation and replay cleanly',t=>{
+  assert.deepEqual(Object.keys(ranges).sort(),Object.keys(models).sort());
+  const host=new Item('div');
+  let frames=0;
+  const samples=(lo,hi)=>lo==='text'?['X','W'.repeat(hi)]:[lo,Math.floor((lo+hi)/2),hi];
+  for(const lesson of lessons){
+    const id=lesson.id,spec=models[id],[min,max,name,lo,hi,initial]=ranges[id];
+    assert.ok(min!==null||name,id);
+    const values=new Set([...spec.choices,...(min===null?[]:samples(min,max))]);
+    const others=new Set([initial,...(name?samples(lo,hi):[])]);
+    assert.throws(()=>validate(id,spec,min===null?'invalid':max+1,initial),id);
+    if(name)assert.throws(()=>validate(id,spec,spec.choices[0],lo==='text'?'x'.repeat(hi+1):lo-1),id);
+    const runs=new Map();
+    for(const value of values)for(const extra of others){
+      const input=validate(id,spec,String(value),extra),run=[];
+      for(let step=0;step<5;step++){
+        const key=JSON.stringify([id,input,step]);
+        const caption=renderModel(host,lesson,step,input,true);
+        assert.ok(caption&&typeof caption==='string',key);
+        const result=JSON.stringify(host.children[0].children);
+        assert.doesNotMatch(result+caption,/NaN|undefined|Infinity/,key);
+        assert.equal(renderModel(host,lesson,step,input,false),caption,key);
+        assert.equal(JSON.stringify(host.children[0].children),result,key);
+        for(const {attrs:a} of host.children[0].children){
+          for(const [axis,max,size] of [['x',360,'width'],['y',196,'height']]){
+            const origin=+(a[axis]??a['c'+axis]??a[axis+'1']),radius=+(a.r||0);
+            const end=+(a[axis+'2']??origin)+radius+Number(a[size]||0);
+            assert.ok(origin-radius>=-1&&origin<=max+1&&end>=-1&&end<=max+1,key+' '+axis+' '+end);
+          }
+        }
+        run.push(result);frames++;
+      }
+      runs.set(JSON.stringify([value,extra]),run.join(''));
+    }
+    const changes=(xs,f)=>new Set([...xs].map(f)).size>1;
+    assert.ok([...others].some(b=>changes(values,n=>runs.get(JSON.stringify([n,b])))),id+' primary');
+    if(name)assert.ok([...values].some(n=>changes(others,b=>runs.get(JSON.stringify([n,b])))),id+' secondary');
+  }
+  t.diagnostic(frames+' custom settings and steps');
+});
+
+test('counterexamples and fixes respond to boundary values',()=>{
+  const host=new Item('div');
+  function read(id,value,extra,i){
+    const l=lessons.find(l=>l.id===id);
+    return renderModel(host,l,i,validate(id,models[id],value,extra),false);
+  }
+  assert.match(read('skew',7,7,2),/leave 0 on duty/);
+  assert.match(read('skew',7,7,4),/Operators still on duty · 1/);
+  assert.match(read('wal',80,62,4),/redoes 18/);
+  assert.match(read('fencing',15,15,4),/Reject token 7/);
+  assert.match(read('fencing',14,15,4),/Accept A/);
+  assert.match(read('lru',4,1,4),/evict 2/);
+  assert.match(read('fanout',2,10,2),/19%/);
 });

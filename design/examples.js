@@ -1,6 +1,7 @@
+import {extraExamples} from './workshops.js';
 import {deeperExamples} from './deeper.js';
 // Each example is an independent Python program with executable checks.
-export const examples={
+export const examples={...extraExamples,
 ...deeperExamples,
 identity:`class Playlist:
     def __init__(self):

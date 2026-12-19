@@ -1,5 +1,6 @@
+import {extraCosts} from './workshops.js';
 // An improvement has a cost. Give each choice a boundary the learner can defend.
-export const tradeoffs={
+export const tradeoffs={...extraCosts,
   identity:'Separate lists use more memory. Share immutable track metadata when many playlists contain the same song.',
   encapsulation:'A method protects one wallet instance. Concurrent changes to a shared account also need a storage-level rule.',
   composition:'A replaceable policy adds a call to follow. Keep a simple calculation local until it actually varies.',

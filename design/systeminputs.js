@@ -1,0 +1,32 @@
+// Each range is inclusive. Optional settings vary a second assumption in the
+// worked example. Null endpoints keep the primary field as a category picker.
+export const systeminputs={
+  traffic:[1,1000000,'Requests per worker per second',1,10000,120],
+  stampede:[1,1000000,'Database reads per second',1,1000,100],
+  batches:[1,1000,'Readings each second',1,100000,1000],
+  ring:[0,99,'New node position',48,72,60],
+  observability:[0,5000,'SQL duration (ms)',1,2000,60],
+  budget:[0,1000000],
+  overload:[0,10,'Original requests per second',1,1000,100],
+  restore:[1,1440,'Retained log history (min)',0,1440,1440],
+  'short-links':[1,1000000,'Visits per cache fill',1,1000000,1000000],
+  feed:[1,100000000,'Inbox fan-out cutoff',1,100000000,10000],
+  chat:[0,42,'Latest server sequence',42,999,42],
+  video:[1,1000,'Segment length (s)',1,120,4],
+  sync:[0,23,'Chunk size (MB)',1,24,8],
+  nearby:[1,1000,'Distance across the boundary (m)',20,500,30],
+  jobs:[1,1440,'Browser timeout (s)',1,300,30],
+  collab:[0,70],
+  cdc:[0,9,'Latest source version',9,999,9],
+  windows:[0,60,'Late data allowance (s)',0,60,10],
+  'top-k':[0,1000,'Local favorite plays',1,1000,10],
+  suggest:[null,null,'Current query','text',6,'cat'],
+  baseline:[1,998,'Candidate recall target (%)',0,100,80],
+  leakage:[null,null,'Extra ingestion delay (h)',0,48,0],
+  recommend:[5,10000000,'Shortlist size',5,10000,200],
+  retrieval:[null,null,'Age of purchase (days)',1,90,20],
+  context:[1,30,'Evidence budget (thousand tokens)',1,12,6],
+  'agent-loop':[null,null,'Maximum attempts',1,6,2],
+  approval:[0,100,'Original document version',1,999,7],
+  evaluation:[0,98,'Support threshold (%)',1,100,95]
+};

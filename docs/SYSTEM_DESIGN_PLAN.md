@@ -18,46 +18,55 @@ Use five 45–60 minute sessions per week as a starting pace. Each section has f
 
 ### Practice one decision at a time
 
-Open **How to break this problem down** in a lesson. Define success, name the participants, sketch a simple version, find a counterexample, change one decision and verify the result. Use **Explore** to switch between inputs at the same step. Open **Compare with the original** to see how the worked example differs. Switch to **Sequence** to trace the original calls.
+Open **How to break this problem down** in a lesson. Define success, name the participants, sketch a simple version, find a counterexample, change one decision and verify the result. Use **Explore** to switch between inputs at the same step. Open **Custom input** and type within the displayed bounds. A change pauses playback at the current step. **Compare designs** shows steps 3 and 5 with the same values. Use **Original walkthrough** to review the original explanation. Switch to **Sequence** to trace the original calls.
+
+Try [write skew](https://harshit-kothari.github.io/dsa-visual-lab/design.html#skew) with 7 operators and 7 leave requests. Check who stays after the fix. Then keep 7 operators and allow only 6 requests. Explain why that input hides the failure. For [LRU](https://harshit-kothari.github.io/dsa-visual-lab/design.html#lru), set capacity to 4 and read key 1. Predict which key goes next. Use **Save input** to keep one configuration per lesson in this browser. **Reset** removes it.
 
 Choose [LLD practice](https://harshit-kothari.github.io/dsa-visual-lab/design.html#practice-lld) or [HLD practice](https://harshit-kothari.github.io/dsa-visual-lab/design.html#practice-hld) to tackle a different problem for every lesson. Put a test case or a calculation into your draft. Open the hint if stuck. Compare your solution with the worked check before marking it solved. You can revisit a draft or return directly to the lesson.
 
-## Low-Level Design · 36 lessons
+## Low-Level Design · 52 lessons
 
 | Section | What to build or explain |
 | --- | --- |
 | 1. Python objects | Two playlists with independent state. Defend identity, encapsulation, composition and substitutability. |
 | 2. Principles | Extend a rental quote, convert units, add receipt delivery and handle duplicate callbacks. |
 | 3. Patterns | Copy a template, construct a valid export, publish via a facade and undo an edit. |
-| 4. Testable code | Represent an author and articles, enforce parcel states, inject a fake store and test the exact expiry boundary. |
-| 5. Identity, ownership and transactions | Choose stable keys, freeze an invoice, isolate adapters and protect a multi-write transaction. |
-| 6. Concurrency | [Reorder two increments](https://harshit-kothari.github.io/dsa-visual-lab/design.html#counter). Break a lock cycle, bound a queue and return a permit after a failure. |
-| 7. Refactoring, testing and cancellation | Preserve a shipping threshold during refactoring, order rules, test state changes and cancel a preview safely. |
-| 8. Applied cases | Allocate a parking space, recover a failed vending operation, schedule elevator stops and balance expenses. |
-| 9. Interviews | Model a board game, a recursive directory, logging and inventory alerts. Code one slice and defend the tests. |
+| 4. Creation and lifetime | Compare factories, related product families, singleton scope and the Bridge pattern. |
+| 5. Sharing and wrapping | Wrap a price calculation, lazy-load photos, share map icons and stream a preview. |
+| 6. Coordinating behavior | Coordinate widgets, protect an import workflow, audit mixed content and restore a drawing. |
+| 7. Testable code | Represent an author and articles, enforce parcel states, inject a fake store and test the exact expiry boundary. |
+| 8. Identity, ownership and transactions | Choose stable keys, freeze an invoice, isolate adapters and protect a multi-write transaction. |
+| 9. Concurrency | [Reorder two increments](https://harshit-kothari.github.io/dsa-visual-lab/design.html#counter). Break a lock cycle, bound a queue and return a permit after a failure. |
+| 10. Refactoring, testing and cancellation | Preserve a shipping threshold during refactoring, order rules, test state changes and cancel a preview safely. |
+| 11. Applied cases | Allocate a parking space, recover a failed vending operation, schedule elevator stops and balance expenses. |
+| 12. Stateful components | Evict the least recently used entry, lend library copies, validate rook movement and schedule fairly. |
+| 13. Interviews | Model a board game, a recursive directory, logging and inventory alerts. Code one slice and defend the tests. |
 
 Every LLD lesson contains a small Python 3.10+ example with assertions, tested by the repository test suite. These illustrate one design decision at a time. Run the examples locally to edit them. The browser plays authored diagrams.
 
-## High-Level Design · 64 lessons
+## High-Level Design · 76 lessons
 
 | Section | What to build or explain |
 | --- | --- |
 | 1. Fundamentals | Trace a request, define requirements and estimate latency, throughput and storage. |
 | 2. Networking and APIs | Trace DNS and connection setup, safe retries, live delivery and edge routing. |
-| 3. Service boundaries and API contracts | Compare a modular monolith with a service split, paginate changing data, isolate tenants and handle webhook retries. |
-| 4. SQL | Choose keys and joins, follow an index, protect an atomic transfer and detect a conflicting write. |
-| 5. Storage | Choose models, limit stale reads, separate blobs from metadata and search an inverted index. |
-| 6. Distributed systems | Explain sharding, replica lag, a partition and a three-member consensus group. |
-| 7. Ordering, agreement and overload | Order events with logical clocks, overlap quorums, open a circuit breaker and tune a token bucket. |
-| 8. Workflows | Handle duplicate delivery, a broken event publisher and an uncertain payment. |
-| 9. Scaling | [Change the load](https://harshit-kothari.github.io/dsa-visual-lab/design.html#traffic). Coalesce identical misses, batch writes and add a node to a cache ring. |
-| 10. Operations | Define a reliability objective, read a trace, limit overload and rehearse recovery. |
-| 11. Changing a live system | Migrate a schema, inspect a canary release by version, rehearse failover and estimate network egress. |
-| 12. Interview cases | Explain a short-link service, a feed, chat and video delivery. |
-| 13. Services | Resume an upload, find a nearby courier, restart a report and merge edits. |
-| 14. Data systems | Update a search index from a log, count late events, rank top K and avoid stale suggestions. |
-| 15. Optional ML | Start with a baseline, avoid leakage, rank recommendations and retrieve supporting material. |
-| 16. Optional AI | Budget context, stop a tool loop, validate an approved edit and compare quality on held-out cases. |
+| 3. Inside a request path | Frame a TCP message, balance uneven servers, size connection pools and estimate fan-out latency. |
+| 4. Service boundaries and API contracts | Compare a modular monolith with a service split, paginate changing data, isolate tenants and handle webhook retries. |
+| 5. SQL | Choose keys and joins, follow an index, protect an atomic transfer and detect a conflicting write. |
+| 6. Storage engines | Recover a write-ahead log, compact sorted files, pin a snapshot and select a composite index. |
+| 7. Storage | Choose models, limit stale reads, separate blobs from metadata and search an inverted index. |
+| 8. Distributed systems | Explain sharding, replica lag, a partition and a three-member consensus group. |
+| 9. Ordering, agreement and overload | Order events with logical clocks, overlap quorums, open a circuit breaker and tune a token bucket. |
+| 10. Workflows | Handle duplicate delivery, a broken event publisher and an uncertain payment. |
+| 11. Scaling | [Change the load](https://harshit-kothari.github.io/dsa-visual-lab/design.html#traffic). Coalesce identical misses, batch writes and add a node to a cache ring. |
+| 12. Coordination under pressure | Avoid write skew, fence late writers, size a consumer group and delay scale-down. |
+| 13. Operations | Define a reliability objective, read a trace, limit overload and rehearse recovery. |
+| 14. Changing a live system | Migrate a schema, inspect a canary release by version, rehearse failover and estimate network egress. |
+| 15. Interview cases | Explain a short-link service, a feed, chat and video delivery. |
+| 16. Services | Resume an upload, find a nearby courier, restart a report and merge edits. |
+| 17. Data systems | Update a search index from a log, count late events, rank top K and avoid stale suggestions. |
+| 18. Optional ML | Start with a baseline, avoid leakage, rank recommendations and retrieve supporting material. |
+| 19. Optional AI | Budget context, stop a tool loop, validate an approved edit and compare quality on held-out cases. |
 
 The traffic model adds arrivals before service each second. For a steady run, cumulative arrivals are floor(total × seconds / 10). A burst places all work in the first second. Each worker completes up to the configured rate, limited by available work. Waiting requests equal arrivals minus completions. Outbound payload equals completions times bytes per response. This model assumes independent workers and no queue limit. It generates no real traffic and cannot predict production latency.
 
@@ -81,9 +90,9 @@ The [Resources view](https://harshit-kothari.github.io/dsa-visual-lab/design.htm
 
 ## Product roadmap
 
-Every lesson has its own interactive model and an animated sequence. Input choices let you replay a bounded set of scenarios. The counter and traffic experiments offer additional controls. Drafts, solved problems and review marks stay in this browser and are separate from the DSA backup format.
+Every lesson has its own interactive model and an animated sequence. Every model accepts typed parameters within its teaching limits. Categorical events use a menu alongside an editable detail. The counter and traffic experiments offer additional controls. Drafts, solved problems and review marks stay in this browser and are separate from the DSA backup format.
 
-1. **Free-form experiments.** Extend the preset controls with editable objects, schemas, state transitions and query plans. Keep a repeatable run and a numerical or logical check for each change.
+1. **Free-form experiments.** Extend the bounded inputs with editable objects, schemas, state transitions and query plans. Keep a repeatable run and a numerical or logical check for each change.
 2. **Excalidraw import and mapping.** Start with user-exported drawing files and a local preview. Map boxes to typed components and arrows to calls, responses or events. Ask the learner to resolve ambiguous arrows, units and missing capacities. A drawing alone cannot supply those facts.
 3. **Scenario engine.** Specify requests per user, arrival distribution, payload sizes, service rates, queue bounds, timeouts, replica delays and failure injection. Keep a deterministic event trace for small cases and clearly labeled aggregated estimates for larger ones. Validate conservation of requests and bytes and compare against small known outcomes.
 4. **Design review before playback.** Report missing ownership, conflicting writes, unbounded queues, retry loops, missing deduplication and undefined failure paths as checks with evidence. Let a learner replay a counterexample, apply one edit and compare the same load. Distinguish provable failures from assumptions that require clarification.

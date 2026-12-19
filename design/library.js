@@ -1,3 +1,4 @@
+import {workshops} from './workshops.js';
 import {sections} from './course.js';
 import {foundations} from './foundations.js';
 import {infrastructure} from './infrastructure.js';
@@ -11,7 +12,7 @@ import {architectureUnits} from './architecture.js';
 
 const books = {...foundations,...infrastructure,...systems};
 const catalog = sections.map(section=>({...section,lessons:books[section.id],terms:terms[section.id]}));
-catalog.push(...objectUnits,...architectureUnits,...deeper,...advanced);
+catalog.push(...objectUnits,...architectureUnits,...deeper,...advanced,...workshops);
 
 function track(id,title,description,placeholder,order) {
   const chapters=order.split(' ').map((key,i)=>({
@@ -22,8 +23,8 @@ function track(id,title,description,placeholder,order) {
 }
 
 export const tracks={
-  lld:track('lld','Low-Level Design','Build one working program. Start with Python objects, trace how they cooperate, then test your design against new requirements and competing threads.','Try “lock”, “strategy” or “elevator”','objects principles patterns craft boundaries threads quality lld workshop'),
-  hld:track('hld','High-Level Design','Follow a request across machines. Measure traffic, choose storage, then replay a failure and decide how to recover. Finish with complete designs and optional AI systems.','Try “cache”, “quorum” or “chat”','basics network interfaces sql storage distributed coordination events scale operations evolution systems services dataflow ml agents')
+  lld:track('lld','Low-Level Design','Build one working program. Start with Python objects, trace how they cooperate, then test your design against new requirements and competing threads.','Try “lock”, “strategy” or “elevator”','objects principles patterns creation wrappers behavior craft boundaries threads quality lld casebook workshop'),
+  hld:track('hld','High-Level Design','Follow a request across machines. Measure traffic, choose storage, then replay a failure and decide how to recover. Finish with complete designs and optional AI systems.','Try “cache”, “quorum” or “chat”','basics network transport interfaces sql engines storage distributed coordination events scale resilience operations evolution systems services dataflow ml agents')
 };
 export const chapters=Object.values(tracks).flatMap(t=>t.chapters);
 export const lessons=Object.values(tracks).flatMap(t=>t.lessons);
@@ -93,6 +94,16 @@ export const resources = [
     ['AWS · Timeouts, retries and jitter','https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/','Count how retries multiply across layers.'],
     ['Google SRE · Canary releases','https://sre.google/workbook/canarying-releases/','Compare errors in candidate and control groups separately.']
   ]],
+  ['Storage, networking and coordination',[
+    ['PostgreSQL · WAL','https://www.postgresql.org/docs/current/wal-intro.html','Trace a commit before the data page reaches disk.'],
+    ['PostgreSQL · Composite indexes','https://www.postgresql.org/docs/current/indexes-multicolumn.html','Explain which predicates constrain an index scan.'],
+    ['RocksDB · Compaction','https://github.com/facebook/rocksdb/wiki/Compaction','Compare the costs of merging files and looking up keys.'],
+    ['TCP · RFC 9293','https://www.rfc-editor.org/rfc/rfc9293.html','Explain why applications need a message format.'],
+    ['Google SRE · Load balancing','https://sre.google/sre-book/load-balancing-datacenter/','Compare routing strategies when servers have different capacities.'],
+    ['Kafka · Design','https://kafka.apache.org/41/design/design/','Trace events across partitions and consumers.'],
+    ['Kubernetes · Autoscaling','https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/','Review stabilization windows and scaling policies.'],
+    ['Kleppmann · Fencing tokens','https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html','Trace a paused writer after its lease has expired.']
+  ]],
   ['Machine learning extension',[
     ['Hello Interview · ML design','https://www.hellointerview.com/learn/ml-system-design/in-a-hurry/introduction','Compare model objectives, offline metrics and deployment decisions.'],
     ['Hello Interview · Agentic systems','https://www.hellointerview.com/learn/agentic-system-design/in-a-hurry/introduction','Review tool choice, permissions and evaluation.'],
@@ -105,6 +116,13 @@ export const resources = [
 
 // Match readings by name so changing the order of the library stays safe.
 const readingLists={
+  creation:['Design pattern catalog','Python · Classes'],
+  wrappers:['Design pattern catalog','PyCon · Design patterns in Python'],
+  behavior:['PyCon · Design patterns in Python','Design pattern catalog'],
+  casebook:['Hypothesis · Stateful tests','NeetCode · LLD practice'],
+  transport:['TCP · RFC 9293','Google SRE · Load balancing'],
+  engines:['PostgreSQL · WAL','PostgreSQL · Composite indexes','PostgreSQL · Isolation','RocksDB · Compaction'],
+  resilience:['PostgreSQL · Isolation','Kafka · Design','Kleppmann · Fencing tokens','Kubernetes · Autoscaling'],
   objects:['MIT · Python objects (video)','Python · Classes'],
   principles:['AlgoMaster · Low-level design','Design pattern catalog'],
   patterns:['PyCon · Design patterns in Python','NeetCode · LLD practice'],

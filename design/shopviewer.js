@@ -84,7 +84,9 @@ export function codePane(program,run,s,key,pause,live=null){
   const watch=el('div','py-watch');
   let current=0;
   head.append(meta,btn('Full code',()=>openSource(box,program,n,live?[indices[current]]:indices,pause)),btn('Save .py',()=>download(program,n)));
-  box.append(head,list);
+  const edit=el('a','py-open','Edit & run this stage →');
+  edit.href='#shop-code-'+n;
+  box.append(head,list,edit);
   if(live){
     const active=run.ticks[t-1].events.find(e=>e.id===id);
     const hint=active.incoming?'Tap a line to inspect it.':'No arrivals here. Only batch bookkeeping runs.';

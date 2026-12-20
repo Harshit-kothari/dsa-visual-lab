@@ -15,7 +15,7 @@ export async function filesIn(directory) {
 }
 export async function assets() {
   const runtime = ['index.html', 'design.html', 'styles.css', 'scenes.css', 'companies.css', 'icon.svg', 'app.webmanifest', 'background.js', 'manifest.json', ...await filesIn('src'), ...await filesIn('data'), ...await filesIn('design')].filter(file => /\.(html|css|svg|webmanifest|js|json)$/.test(file));
-  return [...runtime, 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'docs/NEETCODE_METADATA_LICENSE.txt'].sort();
+  return [...runtime, 'design/python.gz','design/PYTHON-LICENSE.txt','LICENSE', 'THIRD_PARTY_NOTICES.md', 'docs/NEETCODE_METADATA_LICENSE.txt'].sort();
 }
 export async function releaseManifest() {
   const files = await assets(), integrity = {};

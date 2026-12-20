@@ -188,7 +188,7 @@ function play(host,i){
   intro.append(el('summary','','Start with the basics · '+concepts[i][0]),el('p','',concepts[i][1]));
   host.append(header,el('div','kicker','Paper & Pine   /   '+bands[Math.floor(i/4)]),el('h1','',stage.title),el('p','shop-goal',stage.goal),intro);
   const views=el('div','bp-links');
-  for(const [mode,title] of [['lld','LLD classes'],['hld','HLD architecture'],['flow','Request flow']])views.append(link(title+' ↗','shop-'+mode+'-'+(i+1)));
+  for(const [mode,title] of [['lld','LLD classes'],['hld','HLD architecture'],['flow','Request flow'],['code','Edit & run Python']])views.append(link(title+' ↗','shop-'+mode+'-'+(i+1)));
   host.append(views);
   const form=el('div','shop-inputs'),error=el('small','shop-invalid');
   error.setAttribute('role','status');
@@ -275,7 +275,7 @@ function play(host,i){
 }
 export function project(host,part){
   host.replaceChildren();
-  const match=/^shop-(lld|hld|flow)(?:-([1-9]|1[0-2]))?$/.exec(part);
+  const match=/^shop-(lld|hld|flow|code)(?:-([1-9]|1[0-2]))?$/.exec(part);
   if(match)return studio(host,match[1],Number(match[2]||12),config);
   if(part==='shop-launch')report(host);
   else{

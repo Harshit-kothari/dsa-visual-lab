@@ -6,5 +6,5 @@
   "permissions": ["activeTab"],
   "action": { "default_title": "Visualize this DSA problem" },
   "background": { "service_worker": "background.js", "type": "module" },
-  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; worker-src 'self'" }
+  "content_security_policy": { "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; worker-src 'self'" }
 }

@@ -2,11 +2,17 @@
 
 ## Projects
 
+Open the [Python workshop](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-code-12) on a phone or desktop. **Edit & run Python** is available at all 12 stages. Change Python settings or method bodies, then press **Run Python**. Tap a request, select a second or switch **By request** to **By line** to see calls and local values. **Find in editor** selects the exact line. Drafts stay on this device, separately for each stage.
+
+Try **Crash on commit** in [stage 6](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-code-6). Run the draft, examine the transaction and use **Apply & run**. Compare the payment count with the previous run. In stage 12 try reducing `WORKERS` to one. What happens to the queue if you raise it to five? Fix suggestions assume the original capacity rules. Check the new trace if you change those formulas.
+
+The editor runs bundled CPython inside a fresh WebAssembly worker. It adds about 4.7 MB to the offline app and uses no server or API. The runner calls `simulate()` once. Keep the ten returned rows, counter names and `emit` checkpoints for replay. Use `print` inside the function for console output. The simulation groups requests into one-second batches. Guest memory is capped at 64 MiB, execution at 12 seconds and tracing at 4,500 events. The guest has a read-only Python library, no network, no host filesystem and no package installation. Save a copy before replacing a draft. See [runtime credits](THIRD_PARTY_NOTICES.md).
+
 Every store stage has its own runnable Python 3.10+ model. Select a class in **LLD classes** to inspect its definition or a component in **HLD architecture** to see its request handler. **Changes since stage…** lists changes to the settings, classes and call sites. **Full code** opens that stage’s source. **Save .py** includes the current inputs, so you can run the downloaded file locally with `python store_stage_12.py` for stage 12.
 
 In **Request flow**, tap **Play flow** or step by line to watch the Python statements and the resulting variable values. The ten-second overview shows a representative second beside the code. Pick a particular second to synchronize all counts. Select **Workers** on the default workload and raise the worker count to five. Compare the Python setting and peak queue, then try a burst. For an architectural change, limit origin reads in stage 7 and try the stage 8 cache.
 
-Playback uses a bundled deterministic JavaScript model. Tests run the generated programs under CPython and compare statement order, displayed locals, per-component counts and per-second outcomes. The numbered stage downloads are batch simulations. The separate launch-report download collects the 12 coding exercises.
+The original Request flow and diagram views use a bundled JavaScript model. The editor replays your actual Python run separately. Tests run the generated programs under CPython and compare statement order, displayed locals, per-component counts and per-second outcomes. The numbered stage downloads are batch simulations. The separate launch-report download collects the 12 coding exercises.
 
 Play the store’s [class diagrams](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-lld-1) and [logical architecture](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-hld-1) through all 12 stages. Green marks additions and changes. Tap a component to inspect it. In [Request flow](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-flow), try 10,000 steady visits, then switch to **All at once**. Select a second or a component, step through the calls, and apply the suggested capacity change. What fails next? **Follow 1 buyer** sets one visit and 100% checkout share.
 
@@ -14,7 +20,7 @@ Traffic controls persist while the page is open and are separate from the lesson
 
 [Build an online store](https://harshit-kothari.github.io/dsa-visual-lab/design.html#projects). Start with a notebook’s price, design a cart and checkout, then test stock races, cache load, queues, sharding, outages and bandwidth costs. The 12 stages share editable inputs. Change a price, revisit the cart, and follow a purchase through the [launch report](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-launch). Try a crash just before commit. Which writes survive?
 
-Each stage has five animated steps and a Python expression to complete. Guided checks compare the three supported expressions with bundled models tested against Python. Your drafts and progress stay on this device. The browser never runs submitted Python. Download `my_shop.py` to edit the complete simulation, fill unfinished placeholders and run `python my_shop.py` with Python 3.10+. The reference download includes the solutions and executable tests. All payments and production loads are simulated.
+Each stage has five animated steps and a Python expression to complete. Guided checks compare the three supported expressions with bundled models tested against Python. Your drafts and progress stay on this device. Download `my_shop.py` to edit the complete simulation, fill unfinished placeholders and run `python my_shop.py` with Python 3.10+. The reference download includes the solutions and executable tests. All payments and production loads are simulated.
 
 ## Design Lab
 

@@ -1,5 +1,13 @@
 # Source attribution
 
+## Python workshop
+
+The offline workshop includes a modified distribution of CPython 3.14.11, copyright the Python Software Foundation and contributors. See [the distributed Python license](design/PYTHON-LICENSE.txt) and the [upstream WASI build](https://github.com/brettcannon/cpython-wasi-build/releases/tag/v3.14.11). The release archive is `python-3.14.11-wasi_sdk-24.zip` with SHA-256 `b14b2a33a64ab8b48cc21ab0fcc87d6164de8b60edb174d75a031ccea5112a81`.
+
+The packaging script removes WebAssembly custom sections, limits guest linear memory to 64 MiB, and packages the command module with a read-only zip of the supplied Python library sources. To reproduce the bundle, place the archive in `dist/` and run `python scripts/pack_store_python.py`. The normal build uses the checked-in bundle.
+
+## Problem catalog
+
 The problem catalog (`data/catalog.json`) is derived from the `neetcode150` entries in NeetCode's public `.problemSiteData.json`:
 
 https://github.com/neetcode-gh/leetcode/blob/main/.problemSiteData.json

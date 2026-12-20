@@ -6,6 +6,7 @@ import {number,condition,explanation,suggestion,loadSummary} from './shopdiagnos
 import {eventForClass,storeProgram} from './shopprogram.js';
 import {codePane,fixReport} from './shopviewer.js';
 import {remedies} from './shopwatch.js';
+import {editor} from './shopeditor.js';
 
 const div=(cls,text)=>el('div',cls,text);
 const button=(text,fn,cls='light')=>{
@@ -74,7 +75,7 @@ function scoreboard(n,totals){
 let scenario=demand();
 export function studio(host,mode,n,config){
   const s=calculate(config);
-  let run,timer,step=0,second=0,undo,expanded=false,program;
+  let run,timer,step=0,second=0,undo,expanded=false,program,dispose;
   const shell=div('bp'),top=div('shop-top'),lesson=link('',''),tabs=div('bp-tabs'),steps=div('bp-steps');
   const select=el('select');select.setAttribute('aria-label','Store stage');
   stages.forEach((stage,i)=>{
@@ -85,7 +86,7 @@ export function studio(host,mode,n,config){
   const prev=button('←',()=>change(mode,n-1)),next=button('→',()=>change(mode,n+1));
   prev.setAttribute('aria-label','Previous stage');next.setAttribute('aria-label','Next stage');
   top.append(link('← Project map','projects'),lesson);
-  for(const [key,title] of [['lld','LLD classes'],['hld','HLD architecture'],['flow','Request flow']]){
+  for(const [key,title] of [['lld','LLD classes'],['hld','HLD architecture'],['flow','Request flow'],['code','Edit & run Python']]){
     const b=button(title,()=>change(key,n),'');b.dataset.mode=key;tabs.append(b);
   }
   const body=div('bp-body');
@@ -102,6 +103,7 @@ export function studio(host,mode,n,config){
     render();
   }
   function render(){
+    dispose?.();dispose=null;
     select.value=n;prev.disabled=n===1;next.disabled=n===12;
     lesson.href='#shop-'+stages[n-1].id;lesson.textContent='Stage '+n+' lesson & Python →';
     for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
@@ -109,7 +111,8 @@ export function studio(host,mode,n,config){
     run=simulate(n,s,scenario);
     program=storeProgram(run,s);
     if(undo?.fix)step=run.events.findIndex(e=>e.id===(undo.fix==='race'?'inventory':undo.fix));
-    if(mode==='flow')traffic();
+    if(mode==='code')dispose=editor(body,program,run,s);
+    else if(mode==='flow')traffic();
     else overview();
   }
   function overview(){
@@ -364,5 +367,5 @@ export function studio(host,mode,n,config){
   }
   render();
   document.addEventListener('visibilitychange',pause);
-  return ()=>{pause();document.removeEventListener('visibilitychange',pause);};
+  return ()=>{pause();dispose?.();document.removeEventListener('visibilitychange',pause);};
 }

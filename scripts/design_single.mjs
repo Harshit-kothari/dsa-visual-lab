@@ -26,7 +26,12 @@ async function bundle(name) {
 await bundle('app');
 const style=await read('design/design.css');
 const icon=data('image/svg+xml',await read('icon.svg'));
+const worker=await read('design/pyworker.js');
+const pythonLicense=await read('design/PYTHON-LICENSE.txt');
+const pythonNotice=(await read('THIRD_PARTY_NOTICES.md')).split('## Problem catalog')[0];
+const runtime=(await readFile(path.join(root,'design/python.gz'))).toString('base64');
 const standalone=(await read('design.html'))
+  .replace('</body>',()=>'<script type="text/plain" id="python-license">'+pythonNotice+pythonLicense+'</script><script type="text/plain" id="store-worker">'+worker+'</script><script type="text/plain" id="store-runtime">'+runtime+'</script></body>')
   .replaceAll('./icon.svg',icon)
   .replace('href="./index.html"', 'href="https://harshit-kothari.github.io/dsa-visual-lab/"')
   .replace('<link rel="stylesheet" href="./design/design.css">',()=>'<style>'+style+'</style>')

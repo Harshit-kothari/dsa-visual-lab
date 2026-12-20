@@ -2,15 +2,16 @@ import {nodeNames} from './shopplans.js';
 import {remedies} from './shopwatch.js';
 
 const outcome={inventory:'sold out',workers:'waiting',race:'at risk',suggest:'without suggestions',images:'without photos',history:'to replay'};
+export const componentName=id=>Object.hasOwn(nodeNames,id)?nodeNames[id]:id;
 export function summarize(result,run,s){
-  const {events,rows,frames,error}=result,items=[],totals={},issues=[];
+  const {events,rows,frames,error}=result,items=[],totals=Object.create(null),issues=[];
   let problem=null;
   const fail=(msg,line=0)=>{problem??={msg,line};};
-  for(const [t,id,input,ok,start,end] of events){
-    if(!Object.hasOwn(nodeNames,id)||!run.by[id]||t<1||t>10)continue;
-    const base=run.ticks[t-1].events.find(e=>e.id===id);
-    const item={t,id,input,ok,lost:input-ok,start,end,label:outcome[id]||'rejected',base};
-    if(ok>input)fail(nodeNames[id]+' processed more work than arrived. Check the capacity clamp.',frames[start]?.[2]);
+  for(const [i,[t,id,input,ok,start,end]] of events.entries()){
+    if(t<1||t>10)continue;
+    const base=run.ticks[t-1].events.find(e=>e.id===id)||{incoming:0,ok:0,lost:0,added:true};
+    const item={t,id,input,ok,lost:input-ok,start,end,label:Object.hasOwn(outcome,id)?outcome[id]:'rejected',base,via:result.routes[i]};
+    if(ok>input)fail(componentName(id)+' processed more work than arrived. Check the capacity clamp.',frames[start]?.[2]);
     items.push(item);
     const agg=totals[id]??={input:0,ok:0,lost:0,peak:0,worst:0};
     if(id==='workers'||id==='api'){
@@ -25,12 +26,12 @@ export function summarize(result,run,s){
   const stats={visits:sum('arrivals'),paid:sum('paid'),rejected:sum('rejected'),browsed:sum('browsed'),declined:sum('declined'),waiting:rows.at(-1)?.queued||0,fulfilled:sum('fulfilled')};
   if(totals.workers)totals.workers.lost=stats.waiting;
   if(!error){
-    if(items.length!==run.events.length*10||rows.length!==10)fail('Keep every emit checkpoint and the ten recorded seconds.');
+    if(!items.length||rows.length!==10)fail('Keep the emit checkpoints and ten recorded seconds.');
     for(const row of rows){
       const t=row.second,bucket=items.filter(o=>o.t===t);
       const at=id=>bucket.find(o=>o.id===id);
       const line=id=>frames[at(id)?.start]?.[2];
-      if(run.events.some(e=>!at(e.id)))fail('Missing checkpoint in second '+t+'. Restore the emit calls for this stage.');
+      if(!bucket.length)fail('Missing checkpoints in second '+t+'. Keep at least one emit call per second.');
       if(row.paid+row.browsed+row.declined+row.rejected!==row.arrivals)
         fail('Second '+t+' does not balance. Every arrival must browse, pay, sell out or be rejected.',line('response'));
       if(run.stage>=9&&row.queued+row.fulfilled!==(rows[t-2]?.queued||0)+row.paid)
@@ -39,6 +40,13 @@ export function summarize(result,run,s){
     }
   }
   const quote=frames.find(f=>f[1]==='quote'&&/^due = \d+$/.test(f[4]));
+  if(error&&result.halt){
+    const [t,id,start,end]=result.halt;
+    items.push({t,id,start,end,halt:error[1],input:0,ok:0,lost:0,base:{incoming:0,ok:0,lost:0}});
+  }else if(problem){
+    const item=items.find(o=>o.start<o.end&&frames[o.start][2]===problem.line);
+    if(item)item.invalid=problem.msg;
+  }
   if(quote)stats.due=Number(quote[4].slice(6));
   const reference={...run.total,visits:run.d.visitors,due:s.due};
   return {items,issues,totals,stats,reference,problem};

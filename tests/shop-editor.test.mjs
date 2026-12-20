@@ -6,6 +6,7 @@ import {runWasi} from '../design/pyworker.js';
 import {runnerScript,decodeRun} from '../design/shoprunner.js';
 import {repair,summarize,restoreLine} from '../design/shopresults.js';
 import {calculate} from '../design/shop.js';
+import {runtimeModel} from '../design/shoplive.js';
 import {simulate} from '../design/shopflow.js';
 import {storeProgram} from '../design/shopprogram.js';
 
@@ -23,6 +24,11 @@ test('the bundled CPython worker reproduces every original stage and checkpoint'
     const run=simulate(n,shop),p=storeProgram(run,shop),result=execute(p.source);
     assert.equal(result.error,undefined);
     const report=summarize(result,run,shop);
+    const model=runtimeModel(result,report);
+    assert.equal(model.seconds.size,10);
+    assert.equal(model.seconds.get(1).length,run.events.length);
+    assert.ok(model.classes.has('Product'));
+    assert.ok(model.classes.get('Catalog').hits.length);
     assert.equal(report.problem,null);
     assert.equal(report.stats.waiting,run.total.waiting);
     assert.equal(report.stats.rejected,run.total.rejected);
@@ -64,11 +70,49 @@ test('exceptions report exact edited line numbers and keep completed checkpoints
   assert.equal(fix.source,source.replace('WEB = 2','WEB = 8'));
   assert.equal(restoreLine('# New line\n'+bad,source,result.error[0]),null);
   assert.equal(result.events.at(-1)[1],'queue');
+  assert.equal(result.halt[1],'workers');
+  assert.ok(summarize(result,original,shop).items.at(-1).halt);
   assert.match(execute(source.replace('def simulate():','def simulate(')).error[1],/SyntaxError/);
   assert.match(execute(source.replace('ready = waiting + jobs','ready = waiting + missing')).error[1],/NameError/);
   const broken=execute(source.replace('waiting = ready - done','waiting = 0'));
   assert.match(summarize(broken,original,shop).problem.msg,/labels/);
   assert.throws(()=>runnerScript('x'.repeat(60001)));
+});
+test('live diagrams track renamed and added classes, calls, settings and extra checkpoints',()=>{
+  const draft=source.replaceAll('LabelWorker','Printer').replace('WORKERS = 3','WORKERS = 6')
+    .replace('def simulate():','class Audit:\n    count: int = 0\n    def check(self, jobs):\n        self.count = jobs\n        return jobs\n\ndef simulate():')
+    .replace('self.seen.add(batch_id)','Audit().check(count)\n        self.seen.add(batch_id)')
+    .replace('capacity = WEB * 1000','emit("throttle", visits, visits, via="browser")\n        capacity = WEB * 1000');
+  const result=execute(draft),report=summarize(result,original,shop);
+  assert.equal(result.error,undefined);
+  assert.equal(report.problem,null);
+  const model=runtimeModel(result,report);
+  assert.equal(model.classes.has('LabelWorker'),false);
+  assert.ok(model.classes.has('Printer'));
+  assert.ok(model.classes.get('Audit').methods.includes('check(jobs)'));
+  assert.ok(model.classes.get('Audit').fields.includes('count · int'));
+  const edge=model.links.find(e=>e.a==='Printer'&&e.b==='Audit');
+  assert.ok(edge.frames.length);
+  assert.equal(result.frames[edge.frames.at(-1)][5],'Audit');
+  const bucket=model.seconds.get(1);
+  assert.equal(bucket[1].id,'throttle');
+  assert.match(result.lines[result.frames[bucket[1].start][2]-1],/emit\("throttle"/);
+  assert.equal(bucket[1].parent,0);
+  assert.match(bucket.at(-1).detail,/6 workers.*240/);
+  assert.equal(bucket.at(-1).lost,0);
+  assert.equal(bucket.at(-1).frameHits.has('Audit'),true);
+});
+test('live map retains the failing class and last active line and removes bypassed checkpoints',()=>{
+  const bad=execute(source.replace('self.seen.add(batch_id)','raise ValueError("label jam")'));
+  const model=runtimeModel(bad,summarize(bad,original,shop));
+  const failed=model.seconds.get(1).at(-1);
+  assert.equal(failed.id,'workers');
+  assert.match(failed.halt,/label jam/);
+  assert.ok(failed.frameHits.has('LabelWorker'));
+  const bypass=execute(source.replace('emit("images", fetched, photos)','pass'));
+  const report=summarize(bypass,original,shop);
+  assert.equal(report.problem,null);
+  assert.equal(runtimeModel(bypass,report).seconds.get(1).some(e=>e.id==='images'),false);
 });
 test('Python has no JS bridge or host files, uses a bounded trace and starts fresh',()=>{
   assert.notEqual(command('import js').exit,0);

@@ -2,6 +2,10 @@
 
 ## Projects
 
+**Run Python** rebuilds the live LLD and HLD diagrams from your stage program. The editor, request flow and both diagram tabs share the selected second, checkpoint and line. Choose **Start** then **Play** to replay from the first visit, or tap a highlighted fault. Select a class to jump to a recorded call. **Show original lesson** switches back to the reference model. An edit clears the outdated run. Drafts survive reloads, and running again restores the live diagrams.
+
+The LLD view reads top-level class definitions, fields, methods, references and observed calls. The HLD view draws recorded checkpoints for each second. It uses the standard store branches and otherwise follows execution order. Add `emit("audit", paid, paid, via="provider")` after the provider checkpoint to draw an extra branch. Give each step a short unique name and use an earlier checkpoint for `via`. A Python exception shows the interrupted step using the next literal checkpoint in the loop when available. Syntax errors have no request trace.
+
 Open the [Python workshop](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-code-12) on a phone or desktop. **Edit & run Python** is available at all 12 stages. Change Python settings or method bodies, then press **Run Python**. Tap a request, select a second or switch **By request** to **By line** to see calls and local values. **Find in editor** selects the exact line. Drafts stay on this device, separately for each stage.
 
 Try **Crash on commit** in [stage 6](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-code-6). Run the draft, examine the transaction and use **Apply & run**. Compare the payment count with the previous run. In stage 12 try reducing `WORKERS` to one. What happens to the queue if you raise it to five? Fix suggestions assume the original capacity rules. Check the new trace if you change those formulas.

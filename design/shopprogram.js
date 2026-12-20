@@ -250,7 +250,8 @@ def simulate():
   add(`    for t in range(1, 11):
         events = {}
 
-        def emit(name, incoming, ok):
+        def emit(name, incoming, ok, via=None):
+            # Optional via names the upstream checkpoint on the live map.
             events[name] = [incoming, ok]`);
   call('browser','visits, visits',`start = ((t - 1) * VISITS + 9) // 10
 end = (t * VISITS + 9) // 10

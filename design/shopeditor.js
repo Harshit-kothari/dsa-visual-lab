@@ -1,9 +1,9 @@
 import {el} from './player.js';
-import {nodeNames} from './shopplans.js';
 import {number} from './shopdiagnosis.js';
 import {remedies} from './shopwatch.js';
 import {executeDraft} from './shoprunner.js';
-import {summarize,errorHelp,repair,restoreLine} from './shopresults.js';
+import {summarize,errorHelp,repair,restoreLine,componentName} from './shopresults.js';
+import {liveRuns,runtimeModel,liveDiagram} from './shoplive.js';
 
 const div=(c,t)=>el('div',c,t);
 function btn(title,fn,c='light'){
@@ -36,19 +36,22 @@ function totals(panel,report,run,previous){
   panel.append(grid,div('ed-caption',previous?'Changes vs your previous run':'Changes vs the original stage with the current traffic settings'));
 }
 
-export function editor(host,program,run,s){
+export function editor(host,program,run,s,view='code',openEditor){
   const n=run.stage,key='paper-pine-code-v1-'+n;
   let stop=null,timer=null,last=null,backup=null,paused=null;
   const intro=div('ed-intro'),grid=div('ed-grid'),left=div('ed-left'),right=div('ed-right');
   const bar=div('ed-bar'),code=el('textarea','ed-code'),gutter=el('pre','ed-gutter'),surface=div('ed-surface');
   const controls=div('ed-actions'),info=div('ed-caption'),status=div('ed-status'),jump=select('Jump to Python code');
+  const wide=view!=='code';
+  if(wide){left.hidden=true;grid.classList.add('live-wide');}
   const runButton=btn('Run Python',launch,'solid'),cancel=btn('Stop',()=>{abort();status.textContent='Stopped. Your edits are saved for this session.';});
   const undo=btn('Undo replacement',()=>{const old=backup;backup=null;replace(old,false);});
   const focus=btn('Find in editor',()=>locate(1));
   const [example,replacement]=experiments[n-1];
   let initial=saved.get(key);
   try{initial??=localStorage.getItem(key);}catch{}
-  code.value=initial??program.source;
+  const prior=liveRuns.get(n);
+  code.value=prior?.report.source??initial??program.source;
   code.wrap='off';code.spellcheck=false;code.autocapitalize='off';code.autocomplete='off';
   code.setAttribute('autocorrect','off');code.setAttribute('aria-label','Stage '+n+' Python source');
   code.maxLength=60000;
@@ -61,6 +64,12 @@ export function editor(host,program,run,s){
   };
   code.onscroll=()=>{gutter.scrollTop=code.scrollTop;};
   function locate(line){
+    pause();
+    if(wide){
+      const snapshot=liveRuns.get(n);
+      if(snapshot)snapshot.focusLine=line;
+      openEditor();return;
+    }
     const lines=code.value.split('\n');
     const i=Math.max(0,Math.min(line-1,lines.length-1));
     const pos=lines.slice(0,i).reduce((v,l)=>v+l.length+1,0);
@@ -76,7 +85,7 @@ export function editor(host,program,run,s){
     option(jump,'Settings',1);
     for(const [i,line] of lines.entries()){
       const hit=/^(?:class |def )([a-zA-Z_]+)|^ +emit\("([a-z]+)"/.exec(line);
-      if(hit)option(jump,(i+1)+' · '+(hit[1]||nodeNames[hit[2]]||hit[2]),i+1);
+      if(hit)option(jump,(i+1)+' · '+(hit[1]||componentName(hit[2])),i+1);
     }
     info.textContent=code.value===program.source?'Original stage · follows Request flow settings':'Personal draft · settings come from this code';
     undo.hidden=backup===null;
@@ -90,6 +99,7 @@ export function editor(host,program,run,s){
   }
   function changed(){
     abort();right.replaceChildren();
+    liveRuns.delete(n);
     saved.set(key,code.value);update();
     status.textContent='Edited · run again to refresh the trace.';
     try{
@@ -107,12 +117,22 @@ export function editor(host,program,run,s){
     runButton.disabled=true;cancel.hidden=false;
     status.textContent='Running Python locally…';
     right.replaceChildren();
+    if(wide)right.append(div('ed-caption',status.textContent));
     stop=executeDraft(source,(err,result)=>{
       abort();
-      if(err){status.textContent=err.message;return;}
+      if(err){status.textContent=err.message;right.replaceChildren(div('ed-fault',err.message));return;}
       const report=summarize(result,run,s);
       report.source=source;
       const fault=result.error|| (report.problem?[report.problem.line,report.problem.msg]:null);
+      const snapshot={result,report,fault,previous:last,model:runtimeModel(result,report),map:view==='lld'?'lld':'hld'};
+      liveRuns.set(n,snapshot);
+      present(snapshot);
+      right.scrollIntoView({block:'start'});
+    });
+  }
+  function present(snapshot){
+      const {result,report,fault,previous}=snapshot,source=report.source;
+      last=previous;
       right.replaceChildren();
       if(fault){
         const [line,msg]=fault;
@@ -136,11 +156,10 @@ export function editor(host,program,run,s){
         const output=el('details','ed-console');
         output.append(el('summary','','Console output'),el('pre','',result.output));right.append(output);
       }
-      if(report.items.length)replay(result,report,source,last,fault);
+      if(report.items.length)replay(result,report,source,last,fault,snapshot);
       else if(!fault)right.append(div('ed-fault','No request events. Restore the emit calls to visualize the request path.'));
+      else right.append(div('ed-caption','No request reached a checkpoint. Fix the code and run again to build the diagrams.'));
       if(!fault)last=report;
-      right.scrollIntoView({block:'start'});
-    });
   }
   jump.onchange=()=>{if(jump.value)locate(+jump.value);jump.value='';};
   code.oninput=changed;
@@ -160,29 +179,34 @@ export function editor(host,program,run,s){
   controls.append(runButton,cancel,experiment,btn('Reset to stage',()=>replace(program.source)),undo);
   cancel.hidden=true;status.setAttribute('role','status');
   const help=el('details','ed-help');
-  help.append(el('summary','','How to edit and run'),el('p','','Change settings, methods or request logic. Press Ctrl + Enter to run. Escape leaves the editor. Keep simulate(), its ten seconds, the emit checkpoints and the returned counters. The runner calls simulate() once. Use print inside it for console output.'),
+  help.append(el('summary','','How to edit and run'),el('p','','Change settings, methods or request logic. Press Ctrl + Enter to run. Escape leaves the editor. Keep simulate(), its ten seconds, the emit helper and the returned counters. The runner calls simulate() once. Use print inside it for console output.'),
+    el('p','','LLD reads top-level classes and follows their calls. HLD draws the checkpoints reached each second. Add emit("audit", paid, paid, via="provider") after payment for a new branch. Without via, the map uses standard store branches or execution order.'),
     el('p','','Runs stay on this device in a disposable Python worker. The runtime has a read-only library, no network or file access to your device, a 64 MiB memory ceiling, a 12-second deadline and a 4,500-event trace limit. Drafts are saved per stage in this browser. Reset loads the latest traffic settings. Only run code you understand.'));
   surface.append(gutter,code);
   left.append(intro,info,bar,surface,controls,status,help);
   update();
   right.append(el('h2','','Trace your changes'),el('p','','Start with Run Python. Then try “'+example+'” and run again. Compare how many requests make it through each step.'),
-    div('ed-tip','The diagrams show the original design. This replay follows your edited program, including the methods it calls.'));
+    div('ed-tip','Run Python to update the class and architecture diagrams. Select a node to inspect its code or replay a failure.'));
   grid.append(left,right);host.append(grid);
+  if(prior){
+    present(prior);
+    if(prior.focusLine&&!wide){const line=prior.focusLine;delete prior.focusLine;locate(line);}
+  }
 
-  function replay(result,report,source,previous,fault){
+  function replay(result,report,source,previous,fault,snapshot){
     const {items,issues}=report;
     const marked=items.find(o=>o.lost>0&&o.lost!==o.base.lost);
     const changedStep=items.find(o=>o.input!==o.base.incoming||o.ok!==o.base.ok);
     const altered=items.find(o=>previous&&previous.items.some(p=>p.id===o.id&&p.t===o.t&&(p.ok!==o.ok||p.input!==o.input)));
     const priceChange=report.stats.due!==(previous?.stats.due??report.reference.due)&&items.find(o=>o.id==='quote');
-    const start=fault?items.at(-1):altered||priceChange||marked||changedStep||issues[0]||items[0];
-    let index=items.indexOf(start),at=0,byLine=false;
-    const tools=div('ed-actions'),scrub=el('input'),scene=div('ed-scene'),strip=div('ed-strip'),rail=div('ed-rail');
+    const start=fault?items.find(o=>o.invalid)||items.at(-1):altered||priceChange||marked||changedStep||issues[0]||items[0];
+    let index=snapshot.index??items.indexOf(start),at=snapshot.at??(start.halt?Math.max(0,start.end-start.start-1):0),byLine=snapshot.byLine??!!start.halt;
+    const tools=div('ed-actions'),scrub=el('input'),scene=div('ed-scene'),strip=div('ed-strip');
     const seconds=select('Replay second'),steps=select('Replay component'),selectors=div('ed-select');
     for(const t of new Set(items.map(o=>o.t)))option(seconds,'Second '+t,t);
     const prev=btn('←',()=>advance(-1)),next=btn('→',()=>advance(1));
     prev.setAttribute('aria-label','Previous trace step');next.setAttribute('aria-label','Next trace step');
-    const mode=btn('By request',()=>{pause();byLine=!byLine;mode.textContent=byLine?'By line':'By request';paint();});
+    const mode=btn(byLine?'By line':'By request',()=>{pause();byLine=!byLine;mode.textContent=byLine?'By line':'By request';paint();});
     const play=btn('Play',()=>{
       if(timer){pause();return;}
       if(next.disabled){index=0;at=0;paint();}
@@ -190,7 +214,10 @@ export function editor(host,program,run,s){
       timer=setInterval(()=>{if(next.disabled)pause();else advance(1,true);},byLine?900:1650);
     },'solid');
     paused=play;
-    const choose=i=>{pause();index=i;at=0;paint();};
+    const choose=(i,offset=0,lineMode=byLine)=>{
+      pause();index=i;at=offset;byLine=lineMode;
+      mode.textContent=byLine?'By line':'By request';paint();
+    };
     seconds.onchange=()=>{
       const bucket=items.filter(o=>o.t===+seconds.value);
       choose(items.indexOf(bucket.find(o=>o.id===items[index].id)||bucket[0]));
@@ -199,10 +226,23 @@ export function editor(host,program,run,s){
     scrub.type='range';scrub.min=0;scrub.max=items.length-1;scrub.setAttribute('aria-label','Seek request');scrub.oninput=()=>choose(+scrub.value);
     tools.append(btn('Start',()=>choose(0)),prev,play,next,mode);
     selectors.append(seconds,steps);
-    for(const item of issues)strip.append(btn(nodeNames[item.id]+' · '+item.t+'s',()=>choose(items.indexOf(item))));
+    for(const item of issues)strip.append(btn(componentName(item.id)+' · '+item.t+'s',()=>choose(items.indexOf(item))));
     if(issues.length)right.append(div('ed-caption','Inspect a bottleneck or degraded step'),strip);
-    if(fault)right.append(div('ed-caption','Partial trace through the last completed checkpoint'));
-    right.append(selectors,tools,scrub,rail,scene);
+    if(fault)right.append(div('ed-caption','The trace includes completed checkpoints and the detected fault.'));
+    const slot=div('live-slot'),mapBar=div('live-tools');
+    let graph;
+    function show(kind){
+      snapshot.map=kind;
+      graph=liveDiagram(snapshot.model,snapshot,kind,choose,locate);
+      slot.replaceChildren(mapBar,graph.box);
+      for(const b of mapBar.children)b.setAttribute('aria-pressed',String(b.dataset.kind===kind));
+    }
+    for(const [kind,title] of [['hld','HLD flow'],['lld','LLD calls']]){
+      const b=btn(title,()=>{show(kind);paint();});b.dataset.kind=kind;mapBar.append(b);
+    }
+    mapBar.hidden=view==='lld'||view==='hld';
+    right.append(selectors,tools,scrub,slot,scene);
+    show(view==='lld'?'lld':view==='hld'?'hld':snapshot.map);
     function advance(direction,auto=false){
       if(!auto)pause();
       const o=items[index];
@@ -215,37 +255,31 @@ export function editor(host,program,run,s){
     }
     function paint(){
       const o=items[index],frames=result.frames.slice(o.start,o.end);
-      seconds.value=o.t;steps.replaceChildren();rail.replaceChildren();
+      Object.assign(snapshot,{index,at,byLine});
+      graph.paint(index,at,byLine);
+      seconds.value=o.t;steps.replaceChildren();
       items.forEach((entry,i)=>{
         if(entry.t!==o.t)return;
-        option(steps,nodeNames[entry.id],i);
-        const point=btn(nodeNames[entry.id],()=>choose(i),entry.lost?'ed-bad':'');
-        point.append(el('small','',number(entry.ok)+' / '+number(entry.input)));
-        point.setAttribute('aria-pressed',String(i===index));
-        rail.append(point);
+        option(steps,componentName(entry.id),i);
       });
-      const selected=rail.querySelector('[aria-pressed=true]');
-      rail.scrollLeft=selected.offsetLeft+(selected.offsetWidth-rail.clientWidth)/2;
       steps.value=index;scrub.value=index;
       prev.disabled=index===0&&(!byLine||at===0);
       next.disabled=index===items.length-1&&(!byLine||at>=frames.length-1);
       const head=div('ed-caption','Checkpoint '+(index+1)+' of '+items.length+' · second '+o.t);
-      const path=div('ed-path'+(o.lost?' ed-hit':''));
-      for(const [name,value] of [['In',o.input],[nodeNames[o.id],o.ok],['Through',o.ok]]){
-        const item=div('');item.append(el('strong','',name),el('span','',number(value)));path.append(item);
-      }
       const split=div('ed-split'),good=el('i');
       good.style.width=(o.input?100*Math.max(0,Math.min(1,o.ok/o.input)):0)+'%';split.append(good);
       if(!o.input)split.hidden=true;
       const baseline=previous?.items.find(p=>p.id===o.id&&p.t===o.t);
-      const delta=div('ed-caption',(baseline?'Prior run':'Stage original')+' · '+number(baseline?.ok??o.base.ok)+' through → '+number(o.ok)+' now');
+      const delta=div('ed-caption',!baseline&&o.base.added?'New checkpoint · '+number(o.ok)+' through':(baseline?'Prior run':'Stage original')+' · '+number(baseline?.ok??o.base.ok)+' through → '+number(o.ok)+' now');
       const title=el('strong','',o.lost<0?'More output than input':o.lost?number(o.lost)+' '+o.label:o.input?'All passed':'No incoming work');
-      scene.replaceChildren(head,path,split,title,delta);
+      scene.replaceChildren(head);
+      if(o.halt||o.invalid)scene.append(div('ed-fault',o.halt||o.invalid));
+      else scene.append(split,title,delta);
       const frame=frames[at];
       if(frame){
         const [, ,line,fn,value]=frame;
         const box=div('py-box'),codeHead=div('py-head');
-        codeHead.append(el('strong','',fn+'() · '+(at+1)+' / '+frames.length));
+        codeHead.append(el('strong','',(frame[5]?frame[5]+'.':'')+fn+'() · '+(at+1)+' / '+frames.length));
         focus.onclick=()=>{pause();locate(line);};
         focus.className='py-button';codeHead.append(focus);
         const listing=div('py-list');
@@ -261,7 +295,7 @@ export function editor(host,program,run,s){
         box.append(codeHead,listing,watch);scene.append(box);
         listing.scrollTop=Math.max(0,listing.children[at-first].offsetTop-listing.clientHeight/2);
       }
-      if(o.lost>0&&remedies[o.id]){
+      if(o.lost>0&&Object.hasOwn(remedies,o.id)){
         const aid=div('ed-tip',remedies[o.id]),fix=repair(source,report,o.id);
         aid.prepend(el('strong','','Original design rule · '));
         if(fix){

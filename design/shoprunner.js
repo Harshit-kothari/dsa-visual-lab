@@ -3,9 +3,9 @@
 // to the caller. Group actual statements at the existing emit checkpoints.
 export function runnerScript(source){
   if(!source.trim()||source.length>60000)throw Error('Enter a program between 1 and 60,000 characters.');
-  return `import sys, json, io, types
+  return `import sys, json, io, types, ast
 source = `+JSON.stringify(source)+`
-result = {"frames": [], "events": [], "rows": []}
+result = {"frames": [], "events": [], "rows": [], "classes": [], "links": [], "constructors": [], "routes": [], "settings": {}}
 frames = result["frames"]
 output = io.StringIO()
 real_out = sys.stdout
@@ -15,6 +15,47 @@ cursor = 0
 second = 0
 count = 0
 filename = "store.py"
+class_names = set()
+checkpoints = []
+
+def describe(tree):
+    # Read syntax without invoking descriptors or instantiating user classes.
+    definitions = {c.name: c for c in tree.body if isinstance(c, ast.ClassDef)}
+    if len(definitions) > 64:
+        raise ValueError("Keep the diagram to 64 top-level classes.")
+    class_names.update(definitions)
+    for name, c in definitions.items():
+        fields, methods, edges = {}, [], {}
+        for member in c.body:
+            if isinstance(member, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                args = [a.arg for a in member.args.posonlyargs + member.args.args + member.args.kwonlyargs if a.arg not in ("self","cls")]
+                methods.append([member.name, ", ".join(args)[:100], member.lineno])
+            elif isinstance(member, ast.AnnAssign) and isinstance(member.target, ast.Name):
+                fields[member.target.id] = ast.unparse(member.annotation)[:60]
+            elif isinstance(member, ast.Assign):
+                for target in member.targets:
+                    if isinstance(target, ast.Name):
+                        fields[target.id] = ""
+        for node in ast.walk(c):
+            if isinstance(node, ast.Attribute) and isinstance(node.ctx, ast.Store) and isinstance(node.value, ast.Name) and node.value.id == "self":
+                fields.setdefault(node.attr, "")
+            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load) and node.id in definitions and node.id != name:
+                edges[node.id] = "extends" if node in c.bases else "uses"
+        result["classes"].append([name,c.lineno,c.end_lineno,list(fields.items())[:60],methods[:60]])
+        result["links"].extend([name,target,role] for target,role in edges.items())
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name):
+            continue
+        if node.func.id in definitions:
+            result["constructors"].append([node.lineno,node.func.id])
+        if node.func.id == "emit" and node.args and isinstance(node.args[0], ast.Constant) and type(node.args[0].value) is str:
+            checkpoints.append((node.lineno,node.args[0].value))
+
+def owner(frame):
+    if frame is None:
+        return ""
+    name = frame.f_code.co_qualname.partition(".")[0]
+    return name if name in class_names else ""
 
 def primitive(x):
     if type(x) in (int, bool, float, str, type(None)):
@@ -27,17 +68,26 @@ def watch(f, action, arg):
         return None
     fn = f.f_code.co_name
     loc = f.f_locals
-    if fn == "emit":
+    if fn == "emit" and f.f_code.co_qualname == "simulate.<locals>.emit":
         if action == "call":
             name, incoming, ok = (loc[k] for k in ("name", "incoming", "ok"))
+            via = loc.get("via")
+            if type(name) is not str or not 1 <= len(name) <= 48 or (via is not None and (type(via) is not str or len(via)>48)):
+                raise ValueError("Use short checkpoint names (1 to 48 characters).")
             if type(name) is not str or any(type(x) is not int or not 0 <= x <= 10**12 for x in (incoming, ok)):
                 raise ValueError("emit expects a name and nonnegative integer counts up to 10**12")
             if len(result["events"]) >= 250:
                 raise ValueError("Keep the simulation to ten seconds.")
+            # A new checkpoint can follow another emit with no intervening
+            # computation. Keep that call itself available for line seeking.
+            if cursor == len(frames):
+                caller = f.f_back
+                frames.append([second, name, caller.f_lineno, caller.f_code.co_name[:45], str(ok) + " through", owner(caller), ""])
             for frame in frames[cursor:]:
                 frame[1] = name
                 frame[0] = second
             result["events"].append([second, name, incoming, ok, cursor, len(frames)])
+            result["routes"].append(via or "")
             cursor = len(frames)
         return None
     if action not in ("line", "return"):
@@ -69,13 +119,16 @@ def watch(f, action, arg):
         text = lines[f.f_lineno-1].strip()
         if not (fn == "simulate" and (text.startswith(("def emit(", "events = ", "for t in ", "trace.append(", "paid=paid,", "fulfilled=done,", "declined=", "return trace", "emit(")) or not text)):
             pending[f] = (current, len(frames))
-            frames.append([second, "", f.f_lineno, fn[:45], ""])
+            frames.append([second, "", f.f_lineno, fn[:45], "", owner(f), owner(f.f_back)])
     return watch
 
 def main():
+    tree = ast.parse(source, filename)
+    describe(tree)
     mod = types.ModuleType("edit_store")
     sys.modules[mod.__name__] = mod
-    exec(compile(source, filename, "exec"), mod.__dict__)
+    exec(compile(tree, filename, "exec"), mod.__dict__)
+    result["settings"] = {k:v for k,v in vars(mod).items() if k.isupper() and type(v) in (int,bool) and abs(v) <= 10**12}
     if not callable(getattr(mod, "simulate", None)):
         raise ValueError("Keep the simulate() entry point.")
     sys.settrace(watch)
@@ -98,12 +151,18 @@ try:
 except BaseException as err:
     sys.settrace(None)
     line = getattr(err, "lineno", None)
+    site = None
     tb = err.__traceback__
     while tb:
         if tb.tb_frame.f_code.co_filename == filename:
             line = tb.tb_lineno
+            if tb.tb_frame.f_code.co_name == "simulate":
+                site = line
         tb = tb.tb_next
     result["error"] = [line or 0, type(err).__name__ + " · " + str(err)[:250]]
+    if site and type(second) is int and 1 <= second <= 10:
+        target = next((name for pos,name in sorted(checkpoints) if pos >= site), "simulate")
+        result["halt"] = [second,target[:48],cursor,len(frames)]
 result["output"] = output.getvalue()[:3500]
 real_out.write(json.dumps(result, ensure_ascii=True))
 `;
@@ -115,11 +174,20 @@ export function decodeRun(raw,source){
   try{data=JSON.parse(raw.stdout);}catch{throw Error('Keep the standard output stream intact so the replay can read its trace.');}
   const {events,rows,frames,error,output}=data;
   const integer=n=>Number.isSafeInteger(n)&&n>=0&&n<=1e12;
+  const text=v=>typeof v==='string'&&v.length<=256;
+  const list=(a,limit,test)=>Array.isArray(a)&&a.length<=limit&&a.every(v=>Array.isArray(v)&&test(v));
+  if(!list(data.classes,64,c=>text(c[0])&&integer(c[1])&&integer(c[2])&&
+      list(c[3],60,a=>text(a[0])&&text(a[1]))&&list(c[4],60,m=>text(m[0])&&text(m[1])&&integer(m[2])))||
+    !list(data.links,4096,e=>e.every(text)&&e.length===3)||!list(data.constructors,10000,a=>integer(a[0])&&text(a[1]))||
+    !Array.isArray(data.routes)||data.routes.length!==events?.length||!data.routes.every(text)||
+    !data.settings||typeof data.settings!=='object'||!Object.values(data.settings).every(v=>typeof v==='boolean'||Number.isSafeInteger(v))||
+    (data.halt&&(!Array.isArray(data.halt)||!text(data.halt[1])||![data.halt[0],data.halt[2],data.halt[3]].every(integer)||data.halt[3]>frames?.length)))
+    throw Error('The Python diagram data is incomplete. Check the stage definitions.');
   if(!Array.isArray(events)||events.length>250||!Array.isArray(rows)||rows.length>10||
     !Array.isArray(frames)||frames.length>4500||typeof output!=='string'||
     (error&&(!Array.isArray(error)||!integer(error[0])||typeof error[1]!=='string'))||
     !events.every(e=>Array.isArray(e)&&e.length===6&&typeof e[1]==='string'&&[e[0],...e.slice(2)].every(integer)&&e[4]<=e[5]&&e[5]<=frames.length)||
-    !frames.every(f=>Array.isArray(f)&&integer(f[0])&&integer(f[2])&&[f[1],f[3],f[4]].every(x=>typeof x==='string'))||
+    !frames.every(f=>Array.isArray(f)&&integer(f[0])&&integer(f[2])&&[f[1],f[3],f[4],f[5],f[6]].every(text))||
     !rows.every(r=>r&&['second','arrivals','paid','rejected','browsed','fulfilled','queued','declined'].every(k=>integer(r[k]))))
     throw Error('The trace format changed. Keep the original counters, emit calls and return value.');
   data.lines=source.split('\n');

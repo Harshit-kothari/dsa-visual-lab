@@ -7,6 +7,7 @@ import {eventForClass,storeProgram} from './shopprogram.js';
 import {codePane,fixReport} from './shopviewer.js';
 import {remedies} from './shopwatch.js';
 import {editor} from './shopeditor.js';
+import {liveRuns} from './shoplive.js';
 
 const div=(cls,text)=>el('div',cls,text);
 const button=(text,fn,cls='light')=>{
@@ -102,7 +103,7 @@ export function studio(host,mode,n,config){
     try{history.replaceState(history.state,'','#shop-'+mode+'-'+n);}catch{}
     render();
   }
-  function render(){
+  function render(reference=false){
     dispose?.();dispose=null;
     select.value=n;prev.disabled=n===1;next.disabled=n===12;
     lesson.href='#shop-'+stages[n-1].id;lesson.textContent='Stage '+n+' lesson & Python →';
@@ -111,7 +112,14 @@ export function studio(host,mode,n,config){
     run=simulate(n,s,scenario);
     program=storeProgram(run,s);
     if(undo?.fix)step=run.events.findIndex(e=>e.id===(undo.fix==='race'?'inventory':undo.fix));
-    if(mode==='code')dispose=editor(body,program,run,s);
+    const snapshot=liveRuns.get(n);
+    if(snapshot&&mode!=='code'){
+      const bar=div('live-switch');
+      bar.append(el('strong','',reference?'Original lesson':'Your Python run · stage '+n),
+        button(reference?'Show my run':'Show original lesson',()=>{pause();render(!reference);}));
+      body.append(bar);
+    }
+    if(mode==='code'||snapshot&&!reference)dispose=editor(body,program,run,s,mode,()=>change('code',n));
     else if(mode==='flow')traffic();
     else overview();
   }

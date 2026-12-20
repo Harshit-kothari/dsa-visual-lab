@@ -58,7 +58,7 @@ function map(host){
     });
     grid.append(col);
   }
-  host.append(head,link('Explore class diagrams, architecture & traffic →','shop-flow','project-entry'),grid,link('Launch report and Python downloads →','shop-launch','project-entry'),el('p','shop-note','Open any stage. Inputs, answers and progress stay in this browser. The store runs on simulated orders and never charges a card.'));
+  host.append(head,link('Trace Python, diagrams & traffic →','shop-flow','project-entry'),grid,link('Launch report and Python downloads →','shop-launch','project-entry'),el('p','shop-note','Open any stage. Inputs, answers and progress stay in this browser. The store runs on simulated orders and never charges a card.'));
 }
 function downloads(host){
   function download(reference){

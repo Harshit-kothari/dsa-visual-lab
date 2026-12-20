@@ -2,6 +2,12 @@
 
 ## Projects
 
+Every store stage has its own runnable Python 3.10+ model. Select a class in **LLD classes** to inspect its definition or a component in **HLD architecture** to see its request handler. **Changes since stage…** lists changes to the settings, classes and call sites. **Full code** opens that stage’s source. **Save .py** includes the current inputs, so you can run the downloaded file locally with `python store_stage_12.py` for stage 12.
+
+In **Request flow**, tap **Play flow** or step by line to watch the Python statements and the resulting variable values. The ten-second overview shows a representative second beside the code. Pick a particular second to synchronize all counts. Select **Workers** on the default workload and raise the worker count to five. Compare the Python setting and peak queue, then try a burst. For an architectural change, limit origin reads in stage 7 and try the stage 8 cache.
+
+Playback uses a bundled deterministic JavaScript model. Tests run the generated programs under CPython and compare statement order, displayed locals, per-component counts and per-second outcomes. The numbered stage downloads are batch simulations. The separate launch-report download collects the 12 coding exercises.
+
 Play the store’s [class diagrams](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-lld-1) and [logical architecture](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-hld-1) through all 12 stages. Green marks additions and changes. Tap a component to inspect it. In [Request flow](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-flow), try 10,000 steady visits, then switch to **All at once**. Select a second or a component, step through the calls, and apply the suggested capacity change. What fails next? **Follow 1 buyer** sets one visit and 100% checkout share.
 
 Traffic controls persist while the page is open and are separate from the lesson inputs. A ten-second deterministic model tracks visits, rejected requests, stock declines, receipts and outstanding label jobs. The rates are teaching assumptions. A stage comparison shares the same traffic and starts with fresh inventory.

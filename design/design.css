@@ -511,3 +511,64 @@ body:has(#projects:not([hidden])){--blue:#126957}
 @media(prefers-reduced-motion:reduce){
   .bp .bp-node,.bp .bp-route i,.bp .bp-focus button,.bp .bp-split div,.bp .bp-active span:after{animation:none;transition:none}
 }
+
+/* Python code and execution cursor */
+.py-box,.py-dialog{--py-bg:#13253a;--py-text:#ecf4ff;--py-mint:#8af1c7;--py-dim:#aec0d6}
+.py-box{margin:10px 0;border-radius:12px;background:var(--py-bg);color:var(--py-text);overflow:hidden;text-align:left}
+.py-head,.py-watch,.py-nav,.py-pair{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.py-head{padding:5px 8px 5px 12px;border-bottom:1px solid #ffffff24;font-size:12px}
+.py-head strong{margin-right:auto;overflow-wrap:anywhere}
+.bp .py-head button{font-weight:550;background:#ffffff12;color:var(--py-text);font-size:12px;padding:7px;white-space:nowrap;margin:0}
+.py-list{padding:7px 0;overflow:auto;min-width:0}
+.bp .py-line{display:grid;grid-template-columns:3.2em minmax(0,1fr);padding:2px 8px 2px 0;min-width:0;width:100%;margin:0;border-radius:0;align-items:baseline;font:12px/1.55 Consolas,"Liberation Mono",monospace;text-align:left;color:var(--py-text)}
+.py-src{white-space:pre-wrap;overflow-wrap:anywhere}
+.py-num{color:#92a9c1;text-align:right;padding-right:1em;user-select:none;font-size:11px}
+.py-key{color:#d2b1ff}.py-literal{color:#ffd997}.py-comment{color:var(--py-dim)}
+.py-box button.py-line:hover,.bp .py-head button:hover{background:#ffffff20}
+.bp .py-line:focus-visible{outline-offset:-2px}
+.bp .py-line.py-selected{background:#225064;color:white;box-shadow:inset 3px 0 var(--py-mint)}
+.py-selected .py-num{color:var(--py-mint)}
+.py-watch{justify-content:flex-start;gap:12px;padding:8px 12px;color:var(--py-mint);background:#0c1e2f;overflow-wrap:anywhere;font-size:13px}
+.py-watch span{font-size:11px;color:var(--py-dim)}
+.bp .py-help{font-size:12px;line-height:1.45}
+.bp .py-box .py-help,.py-dialog .py-help{color:var(--py-dim);padding:6px 12px;margin:0}
+.bp .py-nav{margin-bottom:10px;font-size:12px;color:var(--muted)}
+.bp .py-nav button{min-height:32px;padding:5px 10px}
+.bp .py-diff{border-top:1px solid #ffffff26;padding:8px 12px;font-size:12px}
+.bp .py-diff summary{color:var(--py-mint);font-size:12px}
+.py-diff strong{display:block;margin:10px 0 4px}
+.py-patch code{display:block;font:12px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.py-patch .py-add{color:#92f1c8}.py-patch .py-remove{color:#ffb296}
+.py-diff[open]{max-height:275px;overflow-y:auto}
+.py-dialog{width:min(90vw,800px);max-width:none;max-height:90dvh;background:var(--py-bg);color:var(--py-text);border:0;padding:0;border-radius:14px}
+.py-dialog[open]{display:flex;flex-direction:column}
+.py-dialog::backdrop{background:#0b1c34ae}
+.py-dialog .py-list{position:relative;overscroll-behavior:contain}
+.py-dialog .py-line{font-size:13px}
+.bp .py-report,.bp .py-remedy{font-size:13px;background:#e9f6f0;border-radius:10px;padding:10px 12px;margin:8px 0}
+.bp .py-report .py-patch{padding:5px 0}
+.py-report .py-add,.py-report .py-pair strong{color:#006453}
+.py-report .py-remove{color:#9f3925}
+.py-report button{margin-top:8px}
+.py-pair{justify-content:flex-start;font-size:16px;gap:10px}
+.py-pair span{font-size:13px}
+.bp-info:has(.py-box) input[type=range]{margin:7px 0}
+.bp-info:has(.py-box) .bp-path{margin:6px 0;padding:10px 6px}
+.bp-detail:has(.py-box){padding:10px;background:var(--faint)}
+@media(min-width:801px){
+  .bp-grid:has(.py-box){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .bp-info:has(.py-box){max-height:calc(100dvh - 26px);overflow-y:auto}
+  .py-trace .bp-graph{overflow-y:auto;max-height:calc(100dvh - 26px)}
+}
+@media(max-width:420px){
+  .bp-detail:has(.py-box){padding:8px 0;background:white}
+  .bp .py-line{font-size:12px;grid-template-columns:2.6em minmax(0,1fr);padding-block:4px}
+  .bp .py-num{font-size:10px;padding-right:8px}
+  .bp .py-head{gap:4px;padding-inline:7px}
+  .bp .py-head button{padding:8px 5px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .bp .py-line{transition:background-color .22s ease,box-shadow .22s ease}
+  .py-report,.py-watch code{animation:bp-arrive .4s ease-out}
+  .py-trace .bp-graph{scroll-behavior:smooth}
+}

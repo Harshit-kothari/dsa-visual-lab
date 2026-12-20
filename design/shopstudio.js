@@ -3,6 +3,9 @@ import {stages,calculate} from './shop.js';
 import {evolution,classes,architecture,nodeNames} from './shopplans.js';
 import {limits,demand,simulate,fixFor} from './shopflow.js';
 import {number,condition,explanation,suggestion,loadSummary} from './shopdiagnosis.js';
+import {eventForClass,storeProgram} from './shopprogram.js';
+import {codePane,fixReport} from './shopviewer.js';
+import {remedies} from './shopwatch.js';
 
 const div=(cls,text)=>el('div',cls,text);
 const button=(text,fn,cls='light')=>{
@@ -71,7 +74,7 @@ function scoreboard(n,totals){
 let scenario=demand();
 export function studio(host,mode,n,config){
   const s=calculate(config);
-  let run,timer,step=0,second=0,undo,expanded=false;
+  let run,timer,step=0,second=0,undo,expanded=false,program;
   const shell=div('bp'),top=div('shop-top'),lesson=link('',''),tabs=div('bp-tabs'),steps=div('bp-steps');
   const select=el('select');select.setAttribute('aria-label','Store stage');
   stages.forEach((stage,i)=>{
@@ -92,9 +95,9 @@ export function studio(host,mode,n,config){
     clearInterval(timer);timer=null;
     for(const b of shell.querySelectorAll('[data-play]'))b.textContent=b.dataset.play;
   }
-  function change(view,stage,auto=false){
+  function change(view,stage,auto=false,comparison=null){
     if(!auto)pause();
-    mode=view;n=stage;step=second=0;undo=null;
+    mode=view;n=stage;step=second=0;undo=comparison;
     try{history.replaceState(history.state,'','#shop-'+mode+'-'+n);}catch{}
     render();
   }
@@ -104,6 +107,8 @@ export function studio(host,mode,n,config){
     for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
     body.replaceChildren();
     run=simulate(n,s,scenario);
+    program=storeProgram(run,s);
+    if(undo?.fix)step=run.events.findIndex(e=>e.id===(undo.fix==='race'?'inventory':undo.fix));
     if(mode==='flow')traffic();
     else overview();
   }
@@ -127,16 +132,16 @@ export function studio(host,mode,n,config){
       if(detail.getBoundingClientRect().bottom<0)detail.scrollIntoView({block:'center'});
     });
     function inspect(item){
+      aside.scrollTop=0;
       for(const [key,b] of nodes)b.setAttribute('aria-pressed',String(key===(item.id||item.name)));
       detail.replaceChildren(el('strong','',item.name+' · stage '+item.born),el('p','',item.detail));
-      if(item.id){
-        const e=run.by[item.id];
-        detail.append(el('p','',number(e.incoming)+' in · '+number(e.ok)+' through · '+(condition(e)||'OK')),
-          button('Replay this step →',()=>{
-            change('flow',n);seekById(item.id);
-            body.querySelector('.bp-info').scrollIntoView({block:'center'});
-          }));
-      }
+      const id=item.id||eventForClass[item.name],e=run.by[id];
+      if(item.id)detail.append(el('p','',number(e.incoming)+' in · '+number(e.ok)+' through · '+(condition(e)||'OK')));
+      detail.append(codePane(program,run,s,item.id||item.name,pause).box,
+        button('Trace '+nodeNames[id]+' in Python →',()=>{
+          change('flow',n);seekById(id);
+          body.querySelector('.bp-info').scrollIntoView({block:'start'});
+        }));
     }
     const head=div('bp-head');
     head.append(el('div','kicker','Stage '+n+' / 12'),play);
@@ -147,7 +152,7 @@ export function studio(host,mode,n,config){
     }
     aside.append(head,el('h2','',title),el('p','',lld?objects:system),
       div('bp-changes','New or changed this stage'),focus,detail,
-      el('p','bp-muted',lld?'Select a class to inspect it. Read each box as name, field and method. ◆ means ownership, 0..* means zero or more. This is a proposed object model for the Python exercises.':
+      el('p','bp-muted',lld?'Select a class to see its Python definition. Boxes show name, field and method. ◆ means ownership, 0..* means zero or more. The Python model groups identical orders into one batch.':
       'Select a component to trace it. Counts cover '+number(scenario.visitors)+' visits in 10 seconds. Boxes show responsibilities that can share one process. Side calls return to the main path.'));
     inspect(added[0]);
     grid.append(aside,graph);body.append(grid);
@@ -195,11 +200,12 @@ export function studio(host,mode,n,config){
       el('p','','Checkout share rounds down across successful pages. Set it to 100% to follow a single buyer. Before stage 4 all successful visits count as browsing. Stages 5–6 flag potential double promises but reconcile real stock before payment. Unpaid orders release holds.'),
       el('p','','This experiment has its own traffic, stock and capacity settings. It uses the lesson’s '+s.qty+' books per cart, $'+(s.due/100).toFixed(2)+' quote, '+s.method+' adapter, outage duration and '+s.small+' KB photos. Photo misses follow catalog misses. No retries or latency distributions are modeled.'));
     body.append(inputs,result,note);
-    function edit(patch,typing=false,restore=false){
+    function edit(patch,typing=false,restore=false,fix=null){
       pause();
-      undo=restore?null:{scenario,total:run.total};
+      undo=restore?null:{scenario,run,fix};
       scenario=demand({...scenario,...patch});run=simulate(n,s,scenario);
-      second=0;step=run.issues.length?run.events.indexOf(run.issues[0]):0;
+      program=storeProgram(run,s);
+      second=0;step=fix?run.events.findIndex(e=>e.id===fix):run.issues.length?run.events.indexOf(run.issues[0]):0;
       sync(typing);
     }
     function sync(typing=false){
@@ -215,7 +221,7 @@ export function studio(host,mode,n,config){
     function summary(){
       const first=run.issues[0];
       const banner=button((first?'First issue · ':'')+loadSummary(run),()=>{
-        if(first){second=first.first;step=run.events.indexOf(first);summary();}
+        if(first){second=first.first;step=run.events.indexOf(first);summary();focusTrace();}
       },'bp-banner '+(first?tone(first):''));
       banner.disabled=!first;
       const totals=scoreboard(n,run.total),timeline=div('bp-time'),chart=div('bp-bars');
@@ -235,41 +241,78 @@ export function studio(host,mode,n,config){
         '10 s totals · Pick a second to inspect it. Red marks rejections.'+(n>=9?' Bar height tracks waiting labels.':'')));
       const compare=div('bp-compare');
       if(undo){
-        const old=undo.total;
+        const old=undo.run.total;
         compare.append(el('span','','Before · '+number(old.rejected)+' rejected'+(n>=4?' / '+number(old.paid)+' paid':'')+(n>=9?' / '+number(old.waiting)+' waiting':'')),
-          button('Undo',()=>edit(undo.scenario,false,true)));
+          button('Undo',()=>{
+            const {run:prior,fix}=undo;
+            if(prior.stage!==n)change('flow',prior.stage);
+            else edit(undo.scenario,false,true);
+            if(fix)seekById(fix);
+          }));
       }
       result.replaceChildren(totals,compare,banner,timeline);
       trace();
     }
+    function focusTrace(){
+      const panel=result.querySelector('.bp-info');
+      panel.scrollTop=0;
+      panel.scrollIntoView({block:'start'});
+    }
     function trace(){
       pause();
+      let line=0,pane;
       const events=second?run.ticks[second-1].events:run.events;
-      const grid=div('bp-grid'),aside=div('bp-info'),card=div('bp-card'),transport=div('bp-transport');
+      const grid=div('bp-grid py-trace'),aside=div('bp-info'),card=div('bp-card'),transport=div('bp-transport');
       const {graph,nodes}=diagram(architecture(run),n,events,item=>{
         seekById(item.id);
-        if(aside.getBoundingClientRect().bottom<0)aside.scrollIntoView({block:'start'});
+        if(aside.getBoundingClientRect().top<0)focusTrace();
       });
       const back=button('←',()=>seek(step-1)),forward=button('→',()=>seek(step+1));
       back.setAttribute('aria-label','Previous request step');forward.setAttribute('aria-label','Next request step');
       const play=button('Play flow',()=>{
         if(timer){pause();return;}
-        if(step===events.length-1)step=0;
-        play.textContent='Pause';paint();
-        timer=setInterval(()=>{step++;paint();if(step===events.length-1)pause();},2800);
+        focusTrace();
+        if(step===events.length-1&&line===pane.length-1){step=0;paint();}
+        play.textContent='Pause';
+        timer=setInterval(()=>{
+          if(line+1<pane.length)mark(line+1);
+          else if(step+1<events.length){step++;paint();}
+          else pause();
+        },1050);
       },'solid');
       play.dataset.play='Play flow';
       const seekBar=el('input');Object.assign(seekBar,{type:'range',min:1,max:events.length});
       seekBar.setAttribute('aria-label','Request step');seekBar.oninput=()=>seek(+seekBar.value-1);
       transport.append(button('Restart',()=>seek(0)),back,play,forward);
-      aside.append(transport,seekBar,card);
+      const lineNav=div('py-nav'),lineCount=el('span');
+      const priorLine=button('← Line',()=>move(-1)),nextLine=button('Line →',()=>move(1));
+      lineNav.append(priorLine,lineCount,nextLine);
+      aside.append(transport,seekBar,lineNav,card);
       grid.append(aside,graph);result.append(grid);
       seekById=id=>seek(events.findIndex(e=>e.id===id));
       function seek(i){pause();step=i;paint();}
+      function mark(i){
+        line=i;pane.mark(i);
+        priorLine.disabled=step===0&&i===0;
+        nextLine.disabled=step===events.length-1&&i===pane.length-1;
+        lineCount.textContent='Line '+(i+1)+' / '+pane.length;
+      }
+      function move(direction){
+        pause();
+        if(line+direction<0){step--;paint();mark(pane.length-1);}
+        else if(line+direction>=pane.length){step++;paint();}
+        else mark(line+direction);
+      }
       function paint(){
         const e=events[step],status=condition(e);
+        aside.scrollTop=0;
         back.disabled=step===0;forward.disabled=step===events.length-1;seekBar.value=step+1;
         for(const [id,b] of nodes)b.setAttribute('aria-pressed',String(id===e.id));
+        const target=nodes.get(e.id);
+        if(graph.scrollHeight>graph.clientHeight){
+          const top=target.getBoundingClientRect().top-graph.getBoundingClientRect().top;
+          if(top<10||top+target.offsetHeight>graph.clientHeight-10)graph.scrollTop+=top-graph.clientHeight/2+target.offsetHeight/2;
+        }
         for(const line of graph.querySelectorAll('[data-to]')){
           line.classList.toggle('bp-active',line.dataset.to===e.id&&e.incoming>0);
         }
@@ -278,7 +321,9 @@ export function studio(host,mode,n,config){
         path.append(el('strong','',source(e.id,n)),route,el('strong','',nodeNames[e.id]));
         const verdict=div('bp-verdict '+tone(e),number(e.ok)+' through'+(e.lost?' · '+number(e.lost)+' '+status.toLowerCase():status?' · '+status:''));
         const header=div('kicker',(second?'Second '+second:'All 10 seconds')+' / Step '+(step+1)+' of '+events.length);
-        card.replaceChildren(header,path,verdict,el('p','',explanation(run,e,s)));
+        pane=codePane(program,run,s,e.id,pause,{event:e,second,seek:i=>{pause();mark(i);}});
+        mark(0);
+        card.replaceChildren(header,path,verdict,pane.box,el('p','',explanation(run,e,s)));
         if(e.lost){
           const outcomes={reject:'Error returned',decline:'Sold out',queue:'Carry over',risk:'Recheck stock',optional:'Fallback'};
           const split=div('bp-split '+tone(e)),bar=div('');
@@ -286,14 +331,29 @@ export function studio(host,mode,n,config){
           split.append(bar);
           verdict.after(split,div('bp-loss','↳ '+outcomes[e.kind]+' · '+number(e.lost)+' of '+number(e.incoming)));
         }
+        if(undo?.fix&&(undo.fix===e.id||undo.fix==='race'&&e.id==='inventory')){
+          const report=fixReport(undo.run,run,undo.fix,program,s);
+          header.after(report);
+          const next=run.issues.find(issue=>issue.id!==undo.fix);
+          if(next)report.append(button('Trace next issue · '+nodeNames[next.id],()=>{seekById(next.id);focusTrace();}));
+        }
         if(e.lost||status==='Recovered'){
-          if(e.id==='race')card.append(button('Try atomic stock at stage 7',()=>change('flow',7)));
-          else card.append(button(suggestion(run,e),()=>edit(fixFor(run,e.id)),'light bp-fix'));
+          card.append(el('p','py-remedy',remedies[e.id]));
+          const upgrade=stage=>{
+            change('flow',stage,false,{run,scenario,fix:e.id});
+            body.querySelector('.bp-info').scrollIntoView({block:'start'});
+          };
+          if(e.id==='race')card.append(button('Try atomic stock at stage 7',()=>upgrade(7)));
+          else card.append(button(suggestion(run,e),()=>{
+            edit(fixFor(run,e.id),false,false,e.id);
+            focusTrace();
+          },'light bp-fix'));
+          if(e.id==='catalog'&&n<8)card.append(button('Try the stage 8 cache',()=>upgrade(8)));
         }
         if(run.issues.length){
           const links=div('bp-issues');
           for(const issue of run.issues)links.append(button(nodeNames[issue.id]+' · '+issue.first+'s',()=>{
-            second=issue.first;step=run.events.indexOf(issue);summary();
+            second=issue.first;step=run.events.indexOf(issue);summary();focusTrace();
           },'light '+tone(issue)));
           card.append(links);
         }

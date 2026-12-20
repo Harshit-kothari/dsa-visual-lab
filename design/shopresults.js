@@ -10,7 +10,7 @@ export function summarize(result,run,s){
   for(const [i,[t,id,input,ok,start,end]] of events.entries()){
     if(t<1||t>10)continue;
     const base=run.ticks[t-1].events.find(e=>e.id===id)||{incoming:0,ok:0,lost:0,added:true};
-    const item={t,id,input,ok,lost:input-ok,start,end,label:Object.hasOwn(outcome,id)?outcome[id]:'rejected',base,via:result.routes[i]};
+    const item={t,id,input,ok,lost:input-ok,start,end,label:Object.hasOwn(outcome,id)?outcome[id]:id.endsWith('.copy')?'copies dropped':'rejected',base,via:result.routes[i]};
     if(ok>input)fail(componentName(id)+' processed more work than arrived. Check the capacity clamp.',frames[start]?.[2]);
     items.push(item);
     const agg=totals[id]??={input:0,ok:0,lost:0,peak:0,worst:0};

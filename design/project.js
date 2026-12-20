@@ -1,5 +1,6 @@
 import {el} from './player.js';
-import {studio} from './shopstudio.js';
+import {studio,currentLoad} from './shopstudio.js';
+import {canvas} from './canvas.js';
 import {byId} from './library.js';
 import {stages,defaults,calculate,fields,valid,concepts,checkout} from './shop.js';
 import {cover,drawShop,drawCheckout} from './shopart.js';
@@ -58,7 +59,9 @@ function map(host){
     });
     grid.append(col);
   }
-  host.append(head,link('Trace Python, diagrams & traffic →','shop-flow','project-entry'),grid,link('Launch report and Python downloads →','shop-launch','project-entry'),el('p','shop-note','Open any stage. Inputs, answers and progress stay in this browser. The store runs on simulated orders and never charges a card.'));
+  const routes=el('div','board-routes');
+  routes.append(link('01 · Edit store diagrams →','shop-build-hld-12'),link('02 · URL shortener →','shop-build-hld-links'),link('03 · Notification delivery →','shop-build-hld-mail'));
+  host.append(routes,head,link('Trace Python, diagrams & traffic →','shop-flow','project-entry'),grid,link('Launch report and Python downloads →','shop-launch','project-entry'),el('p','shop-note','Open any stage. Inputs, answers and progress stay in this browser. The store runs on simulated orders and never charges a card.'));
 }
 function downloads(host){
   function download(reference){
@@ -275,6 +278,8 @@ function play(host,i){
 }
 export function project(host,part){
   host.replaceChildren();
+  const board=/^shop-build-(lld|hld)-([1-9]|1[0-2]|links|mail)$/.exec(part);
+  if(board)return canvas(host,board[1],Number(board[2])||board[2],calculate(config),currentLoad());
   const match=/^shop-(lld|hld|flow|code)(?:-([1-9]|1[0-2]))?$/.exec(part);
   if(match)return studio(host,match[1],Number(match[2]||12),config);
   if(part==='shop-launch')report(host);

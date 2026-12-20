@@ -9,6 +9,7 @@ import {calculate} from '../design/shop.js';
 import {runtimeModel} from '../design/shoplive.js';
 import {simulate} from '../design/shopflow.js';
 import {storeProgram} from '../design/shopprogram.js';
+import {freshBoard,buildBoard} from '../design/blueprint.js';
 
 const raw=gunzipSync(readFileSync(new URL('../design/python.gz',import.meta.url)));
 const end=4+raw.readUInt32LE(0);
@@ -18,6 +19,64 @@ const execute=source=>decodeRun(command(runnerScript(source)),source);
 const shop=calculate({});
 const original=simulate(12,shop);
 const source=storeProgram(original,shop).source;
+
+const gate=(after,i=1,patch={})=>({id:'x'+i,name:'Gate'+i,after,limit:100,replicas:1,method:'allow',type:'gate',...patch});
+function diagram(id,extra=[],d={},names={}){
+  const b=freshBoard(id);
+  const graph=buildBoard(id,shop,{d:{...b.d,...d},extra,names});
+  const data=execute(graph.source);
+  assert.equal(data.error,undefined,JSON.stringify(data.error));
+  assert.deepEqual(data.events.filter(e=>e[0]===1).map(e=>e[1]),graph.rows.filter(o=>!o.extra||o.root).map(o=>o.event));
+  if(typeof id==='number')assert.equal(summarize(data,simulate(id,shop,d),shop).problem,null);
+  return data;
+}
+test('unmodified diagrams preserve every stage program byte for byte',()=>{
+  for(let n=1;n<=12;n++)assert.equal(buildBoard(n,shop,freshBoard(n)).source,storeProgram(simulate(n,shop),shop).source);
+});
+test('rewiring changes the actual Python calls and outcomes without leaking holds',()=>{
+  const first=diagram(12,[gate('api')],{},{Inventory:'Warehouse'});
+  assert.ok(first.classes.some(c=>c[0]==='Warehouse'));
+  assert.equal(first.rows[0].paid,20);
+  assert.equal(first.rows[0].rejected,900);
+  assert.equal(first.routes[2],'api');
+  assert.equal(first.routes[3],'Gate1');
+  for(const after of ['cart','quote','inventory','store','commit']){
+    const second=diagram(12,[gate(after)]);
+    assert.equal(second.rows[0].paid,100);
+    assert.equal(second.rows[0].rejected,100);
+    assert.equal(second.rows.at(-1).stock,100000-1000*shop.qty);
+  }
+  const copy=diagram(12,[gate('inventory',1,{type:'mirror',limit:0})]);
+  assert.equal(summarize(copy,original,shop).issues[0].label,'copies dropped');
+  assert.equal(copy.rows[0].paid,200);
+  assert.equal(copy.rows[0].rejected,0);
+  assert.equal(diagram(2,[gate('cart')]).rows[0].browsed,900);
+  assert.equal(diagram(3,[gate('quote')]).rows[0].browsed,900);
+});
+test('diagram constraints enforce valid Python, bounded chains and safe connections',()=>{
+  const b=freshBoard(12);
+  const invalid=extra=>assert.throws(()=>buildBoard(12,shop,{...b,extra}));
+  invalid([gate('x2'),gate('x1',2)]);
+  invalid([gate('api'),gate('api',2)]);
+  invalid([gate('provider')]);
+  invalid([gate('api',1,{method:'pass'})]);
+  invalid([gate('api',1,{name:'Invalid()'})]);
+  invalid([gate('api',1,{limit:-3})]);
+  invalid([gate('api',1,{name:'Inventory'})]);
+  invalid([gate('api',1,{type:'mirror'}),gate('x1',2)]);
+  assert.equal(diagram(12,[gate('')]).events.length,original.events.length*10);
+  const chain=['browser','api','catalog','cart','quote','inventory','store','commit'].map((k,i)=>gate(k,i+1,{limit:900}));
+  assert.equal(diagram(12,chain).rows[0].paid,180);
+  assert.equal(diagram(12,[gate('browser'),gate('x1',2,{type:'filter',limit:25})],{burst:true}).rows[0].paid,5);
+});
+test('URL and notification projects model cache hits, bursts and queue draining',()=>{
+  assert.equal(diagram('links').rows[0].rejected,800);
+  assert.equal(diagram('links',[],{hit:80}).rows[0].rejected,0);
+  assert.equal(diagram('links',[gate('catalog')]).rows[0].browsed,100);
+  assert.equal(diagram('mail').rows.at(-1).queued,8800);
+  assert.equal(diagram('mail',[],{workers:25,burst:true,web:10}).rows.at(-1).queued,0);
+  assert.equal(diagram('mail',[gate('api')]).rows[0].fulfilled,100);
+});
 
 test('the bundled CPython worker reproduces every original stage and checkpoint',()=>{
   for(let n=1;n<=12;n++){

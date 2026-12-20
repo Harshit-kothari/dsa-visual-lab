@@ -74,6 +74,7 @@ function scoreboard(n,totals){
   return strip;
 }
 let scenario=demand();
+export function currentLoad(){return {...scenario};}
 export function studio(host,mode,n,config){
   const s=calculate(config);
   let run,timer,step=0,second=0,undo,expanded=false,program,dispose;
@@ -86,7 +87,8 @@ export function studio(host,mode,n,config){
   select.onchange=()=>change(mode,+select.value);
   const prev=button('←',()=>change(mode,n-1)),next=button('→',()=>change(mode,n+1));
   prev.setAttribute('aria-label','Previous stage');next.setAttribute('aria-label','Next stage');
-  top.append(link('← Project map','projects'),lesson);
+  const editLink=link('Edit diagram →','');
+  top.append(link('← Project map','projects'),lesson,editLink);
   for(const [key,title] of [['lld','LLD classes'],['hld','HLD architecture'],['flow','Request flow'],['code','Edit & run Python']]){
     const b=button(title,()=>change(key,n),'');b.dataset.mode=key;tabs.append(b);
   }
@@ -106,6 +108,7 @@ export function studio(host,mode,n,config){
   function render(reference=false){
     dispose?.();dispose=null;
     select.value=n;prev.disabled=n===1;next.disabled=n===12;
+    editLink.href='#shop-build-'+(mode==='lld'?'lld':'hld')+'-'+n;
     lesson.href='#shop-'+stages[n-1].id;lesson.textContent='Stage '+n+' lesson & Python →';
     for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
     body.replaceChildren();

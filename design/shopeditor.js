@@ -1,4 +1,5 @@
 import {el} from './player.js';
+import {boardPrograms} from './blueprint.js';
 import {number} from './shopdiagnosis.js';
 import {remedies} from './shopwatch.js';
 import {executeDraft} from './shoprunner.js';
@@ -177,6 +178,12 @@ export function editor(host,program,run,s,view='code',openEditor){
     replace(lines.join('\n'));locate(at+1);
   });
   controls.append(runButton,cancel,experiment,btn('Reset to stage',()=>replace(program.source)),undo);
+  const diagram=boardPrograms.get(n);
+  if(diagram)controls.append(btn('Load diagram Python',()=>{
+    if(code.value===diagram)return;
+    if(code.value!==program.source&&!confirm('Replace this stage’s Python draft with the diagram code? Undo replacement is available until you leave this editor.'))return;
+    replace(diagram);
+  }));
   cancel.hidden=true;status.setAttribute('role','status');
   const help=el('details','ed-help');
   help.append(el('summary','','How to edit and run'),el('p','','Change settings, methods or request logic. Press Ctrl + Enter to run. Escape leaves the editor. Keep simulate(), its ten seconds, the emit helper and the returned counters. The runner calls simulate() once. Use print inside it for console output.'),

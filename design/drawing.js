@@ -3,7 +3,11 @@
 export function scenario(control,choices,draw){
   return {control,choices,draw};
 }
-export const blue='#365db5',green='#137664',red='#b74c22',ink='#243952',grey='#718198';
+export const blue='#365db5';
+export const green='#137664';
+export const red='#b74c22';
+export const ink='#243952';
+export const grey='#718198';
 export const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
 export function paper(host,animate){
   function add(parent,tag,attrs){

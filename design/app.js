@@ -1,4 +1,5 @@
 import { tradeoffs } from './tradeoffs.js';
+import { project } from './project.js';
 import { tracks, byId, resources, readingList } from './library.js';
 import { player, el } from './player.js';
 import { experiment } from './labs.js';
@@ -201,8 +202,8 @@ function route(){
   const page=practicing?part.slice(9):part;
   const current=byId.get(practiceOnly?part.slice(4):part);
   active=current?tracks[current.section.track]:Object.hasOwn(tracks,page)?tracks[page]:null;
-  const view=current?'reader':active?'roadmap':part==='sources'?'sources':'home';
-  for(const id of ['reader','roadmap','sources','home']) $(id).hidden=id!==view;
+  const view=part==='projects'||part.startsWith('shop-')?'projects':current?'reader':active?'roadmap':part==='sources'?'sources':'home';
+  for(const id of ['reader','roadmap','sources','home','projects']) $(id).hidden=id!==view;
   document.body.dataset.track=active?.id||'';
   for(const a of document.querySelectorAll('.mast nav a,.mast .dsa')){
     if(a.hash==='#'+(active?.id||view))a.setAttribute('aria-current','page');
@@ -211,6 +212,7 @@ function route(){
   if(view==='reader')renderLesson(current,practiceOnly);
   if(view==='roadmap')overview();
   if(view==='home')home();
+  if(view==='projects')cleanup=project($('projects'),part);
   document.title=(practiceOnly||practicing?'Practice · ':'')+(current?.title||active?.title||$(view).querySelector('h1').textContent)+' · Design Lab';
   window.scrollTo(0,0);
 }

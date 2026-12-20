@@ -1,5 +1,11 @@
 # DSA Visual Lab
 
+## Projects
+
+[Build an online store](https://harshit-kothari.github.io/dsa-visual-lab/design.html#projects). Start with a notebook’s price, design a cart and checkout, then test stock races, cache load, queues, sharding, outages and bandwidth costs. The 12 stages share editable inputs. Change a price, revisit the cart, and follow a purchase through the [launch report](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-launch). Try a crash just before commit. Which writes survive?
+
+Each stage has five animated steps and a Python expression to complete. Guided checks compare the three supported expressions with bundled models tested against Python. Your drafts and progress stay on this device. The browser never runs submitted Python. Download `my_shop.py` to edit the complete simulation, fill unfinished placeholders and run `python my_shop.py` with Python 3.10+. The reference download includes the solutions and executable tests. All payments and production loads are simulated.
+
 ## Design Lab
 
 Choose [Low-Level Design](https://harshit-kothari.github.io/dsa-visual-lab/design.html#lld) or [High-Level Design](https://harshit-kothari.github.io/dsa-visual-lab/design.html#hld) from the home page on desktop or mobile. The [study plan](docs/SYSTEM_DESIGN_PLAN.md) covers 52 object design lessons with tested Python examples and 76 architecture lessons. Each has a five-step interactive diagram. Choose **Custom input** to type a value and replay all five steps. **Compare designs** shows the failure and the fix for the same input. **Save input** keeps one setup per lesson in this browser. Switch to Sequence to see which participant makes each call.

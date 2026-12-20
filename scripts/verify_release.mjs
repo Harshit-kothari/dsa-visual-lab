@@ -9,6 +9,13 @@ assert.doesNotMatch(portable, /<script[^>]*\bsrc=|href="\.\/design\//);
 const source = portable.match(/<script type="module" id="portable">([\s\S]+?)<\/script>/)?.[1];
 assert.ok(source && portable.includes('href="#lld"') && portable.includes('href="#hld"'));
 new Script(source, {filename:'Design-Lab.html'});
+// The single-file bundler needs a separate declaration for each exported symbol.
+for (const match of source.matchAll(/const \{([^{}]+)\}=modules\.(\w+);/g)) {
+  const key='modules.'+match[2]+'=(()=>{';
+  const mod=source.slice(source.indexOf(key)+key.length).split('\n})();')[0];
+  const names=mod.match(/\nreturn \{([\w,]+)\};$/)?.[1].split(',')||[];
+  for(const member of match[1].split(','))assert.ok(names.includes(member.split(':')[0].trim()),'Missing portable export '+match[2]+' '+member);
+}
 for (const target of ['web', 'extension']) {
   const directory = path.join(root, 'dist', target);
   const manifest = JSON.parse(await readFile(path.join(directory, 'integrity.json'), 'utf8'));

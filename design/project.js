@@ -1,4 +1,5 @@
 import {el} from './player.js';
+import {studio} from './shopstudio.js';
 import {byId} from './library.js';
 import {stages,defaults,calculate,fields,valid,concepts,checkout} from './shop.js';
 import {cover,drawShop,drawCheckout} from './shopart.js';
@@ -57,7 +58,7 @@ function map(host){
     });
     grid.append(col);
   }
-  host.append(head,grid,link('Launch report and Python downloads →','shop-launch','project-entry'),el('p','shop-note','Open any stage. Inputs, answers and progress stay in this browser. The store runs on simulated orders and never charges a card.'));
+  host.append(head,link('Explore class diagrams, architecture & traffic →','shop-flow','project-entry'),grid,link('Launch report and Python downloads →','shop-launch','project-entry'),el('p','shop-note','Open any stage. Inputs, answers and progress stay in this browser. The store runs on simulated orders and never charges a card.'));
 }
 function downloads(host){
   function download(reference){
@@ -96,6 +97,7 @@ function rehearsal(host,s){
 function report(host){
   const s=calculate(config);
   host.append(link('← Project map','projects'),el('h1','','Launch report'),progress());
+  host.append(link('Stress test the complete store →','shop-flow','project-entry'));
   rehearsal(host,s);
   host.append(el('h2','shop-sub','Your saved setup'),
     el('p','','These estimates use your shared inputs and the corrected designs. The flash sale starts with fresh stock. The traffic and fulfillment tests run independently of the single purchase.'));
@@ -185,6 +187,9 @@ function play(host,i){
   const intro=el('details','shop-intro');
   intro.append(el('summary','','Start with the basics · '+concepts[i][0]),el('p','',concepts[i][1]));
   host.append(header,el('div','kicker','Paper & Pine   /   '+bands[Math.floor(i/4)]),el('h1','',stage.title),el('p','shop-goal',stage.goal),intro);
+  const views=el('div','bp-links');
+  for(const [mode,title] of [['lld','LLD classes'],['hld','HLD architecture'],['flow','Request flow']])views.append(link(title+' ↗','shop-'+mode+'-'+(i+1)));
+  host.append(views);
   const form=el('div','shop-inputs'),error=el('small','shop-invalid');
   error.setAttribute('role','status');
   const inputs={};
@@ -270,6 +275,8 @@ function play(host,i){
 }
 export function project(host,part){
   host.replaceChildren();
+  const match=/^shop-(lld|hld|flow)(?:-([1-9]|1[0-2]))?$/.exec(part);
+  if(match)return studio(host,match[1],Number(match[2]||12),config);
   if(part==='shop-launch')report(host);
   else{
     const i=stages.findIndex(s=>part==='shop-'+s.id);

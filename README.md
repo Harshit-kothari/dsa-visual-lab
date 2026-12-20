@@ -2,6 +2,10 @@
 
 ## Projects
 
+Play the store’s [class diagrams](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-lld-1) and [logical architecture](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-hld-1) through all 12 stages. Green marks additions and changes. Tap a component to inspect it. In [Request flow](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-flow), try 10,000 steady visits, then switch to **All at once**. Select a second or a component, step through the calls, and apply the suggested capacity change. What fails next? **Follow 1 buyer** sets one visit and 100% checkout share.
+
+Traffic controls persist while the page is open and are separate from the lesson inputs. A ten-second deterministic model tracks visits, rejected requests, stock declines, receipts and outstanding label jobs. The rates are teaching assumptions. A stage comparison shares the same traffic and starts with fresh inventory.
+
 [Build an online store](https://harshit-kothari.github.io/dsa-visual-lab/design.html#projects). Start with a notebook’s price, design a cart and checkout, then test stock races, cache load, queues, sharding, outages and bandwidth costs. The 12 stages share editable inputs. Change a price, revisit the cart, and follow a purchase through the [launch report](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-launch). Try a crash just before commit. Which writes survive?
 
 Each stage has five animated steps and a Python expression to complete. Guided checks compare the three supported expressions with bundled models tested against Python. Your drafts and progress stay on this device. The browser never runs submitted Python. Download `my_shop.py` to edit the complete simulation, fill unfinished placeholders and run `python my_shop.py` with Python 3.10+. The reference download includes the solutions and executable tests. All payments and production loads are simulated.

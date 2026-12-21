@@ -1,5 +1,7 @@
 import {el} from './player.js';
 import {chapters,chatStep} from './chat.js';
+import {chatDemo} from './chatdemo.js';
+import {deviceState} from './chatstate.js';
 
 const div=(c,t)=>el('div',c,t);
 const number=n=>n.toLocaleString('en-US');
@@ -21,20 +23,30 @@ export function chatView(p,actions){
   lesson.append(el('summary','','Design decisions & failure modes'),lld,hld,why);
   const focus=el('p','chat-focus');
   intro.append(progress,el('h1','',p.title),steps,el('p','bd-intro',p.goal),focus,lesson);
+  const demo=(n===8||n===12)?chatDemo(n):null;
+  if(demo)intro.append(demo.box);
+  const devices=n>=8?deviceState(p,actions.seek):null;
   const scene=div('chat-scene'),sender=div('chat-bubble','Mira · Meet at six?'),route=div('chat-hop'),recipient=div('chat-bubble','Jo · Waiting');
   scene.append(sender,route,recipient);
   const fix=button('',()=>{},'solid'),guide=div('chat-guide');
   const history=div('chat-history'),metric=el('select'),bars=div('chat-bars'),reading=el('strong'),head=div('chat-metric');
   const metrics={delivered:'Delivered',queued:'Waiting',rejected:'Rejected',dropped:'Lost',duplicates:'Extra sends'};
+  if(n>=11)Object.assign(metrics,{read:'Read position',seen:'Reported read'});
+  if(n>=12)metrics.sealed='Still sealed';
+  function measure(row,k){
+    if(k==='read'||k==='seen')return plotted.events.find(e=>e[0]===row.second&&e[1]===k)?.[3]||0;
+    if(k==='sealed')return plotted.meters[plotted.events.findIndex(e=>e[0]===row.second&&e[1]==='unlock')]?.[1]||0;
+    return row[k];
+  }
   metric.setAttribute('aria-label','Chart metric');
   for(const [key,title] of Object.entries(metrics))metric.append(new Option(title,key));
   head.append(metric,reading);history.append(head,bars);
   let plotted,second;
   function plot(){
-    const k=metric.value,peak=Math.max(1,...plotted.rows.map(r=>r[k]));
+    const k=metric.value,peak=Math.max(1,...plotted.rows.map(r=>measure(r,k)));
     bars.replaceChildren();
     for(const r of plotted.rows){
-      const count=r[k],target=plotted.events.findLastIndex(e=>e[0]===r.second);
+      const count=measure(r,k),target=plotted.events.findLastIndex(e=>e[0]===r.second);
       const cell=button('',()=>actions.seek(target),'chat-bar');
       cell.title='Second '+r.second+' · '+number(count)+' '+metrics[k].toLowerCase();
       cell.setAttribute('aria-label',cell.title);
@@ -46,7 +58,7 @@ export function chatView(p,actions){
   }
   function mark(){
     for(const [i,b] of [...bars.children].entries())b.setAttribute('aria-pressed',String(i+1===second));
-    reading.textContent='Sec '+second+' · '+number(plotted.rows[second-1][metric.value]);
+    reading.textContent='Sec '+second+' · '+number(measure(plotted.rows[second-1],metric.value));
   }
   metric.onchange=plot;
   fix.hidden=true;
@@ -113,40 +125,42 @@ export function chatView(p,actions){
     focus.textContent=(view==='lld'?'LLD · '+p.lld:'HLD · '+p.hld);
     lld.hidden=view==='lld';hld.hidden=view==='hld';
     if(!running){
+      if(devices)devices.box.hidden=true;
       fix.hidden=true;route.textContent=manual?'Python draft':'Ready to send';recipient.textContent='Jo · Waiting';
       sender.textContent='Mira · Meet at six?';scene.className='chat-scene';
     }
   }
   function show(data,index,row){
+    devices?.paint(data,index);
     const [t,key,input,ok]=data.events[index],loss=input-ok;
     second=t;
     if(plotted!==data){
       if(!plotted){
-        metric.value=['dropped','rejected','duplicates','queued'].find(k=>data.rows.some(r=>r[k]))||'delivered';
+        metric.value=n===12?'sealed':n===11?'seen':['dropped','rejected','duplicates','queued'].find(k=>data.rows.some(r=>r[k]))||'delivered';
       }
       plotted=data;plot();
     }else mark();
-    const {tip,label,patch}=chatStep(p,data,index,row);
+    const {tip,label,patch,caption:custom}=chatStep(p,data,index,row);
     const batch=data.rows[t-1],at=k=>data.events.findIndex(e=>e[0]===t&&e[1]===k);
     sender.textContent='Mira · '+number(batch.arrivals)+' sent';
     route.textContent=row.label;
     const arrived=at('inbox')>=0&&index>=at('inbox');
-    recipient.textContent=arrived?number(batch.delivered)+' delivered':loss>0?number(loss)+' '+label:'In transit';
+    recipient.textContent=key==='seen'?'Read #'+number(ok):arrived?number(batch.delivered)+' delivered':loss>0?number(loss)+' '+label:'In transit';
     scene.className='chat-scene '+(loss>0?'chat-fail':arrived?'chat-arrived':'chat-active');
     const caption=key==='receipt'?number(input)+' retried → '+number(ok)+' suppressed':
       key==='room'?number(input)+' messages → '+number(ok)+' jobs':number(input)+' in → '+number(ok)+' through';
-    guide.textContent=tip;
+    guide.textContent=(data.notes[index]?data.notes[index]+'. ':'')+tip;
     fix.hidden=true;
     if(patch){
       const [k,value]=Object.entries(patch)[0];
-      const title=({dedup:'Enable deduplication',offline:'Bring Jo online'})[k]||p.limits[k][0]+' → '+number(value);
+      const title=({dedup:'Enable deduplication',offline:'Bring Jo online',monotonic:'Keep highest read position'})[k]||p.limits[k][0]+' → '+number(value);
       if(manual)guide.textContent+=' Try '+k.toUpperCase()+' = '+(value===true?'True':value)+' in the draft.';
       else{
         fix.textContent=title+' · Rerun';fix.hidden=false;
         fix.onclick=()=>actions.experiment(patch,false,{t,key,loss});
       }
     }
-    return row.label+' · '+caption+(loss>0?' · '+number(loss)+' '+label:'');
+    return row.label+' · '+(custom||caption)+(loss>0&&!custom?' · '+number(loss)+' '+label:'');
   }
-  return {intro,scene,fix,guide,history,next,load,editor,edit,text,mode,update,show,locate};
+  return {intro,scene,fix,guide,history,next,load,editor,edit,text,mode,update,show,locate,devices,dispose:()=>demo?.dispose()};
 }

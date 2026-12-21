@@ -1,5 +1,6 @@
 // Build plain Python with the same source indexes used by the diagram editor.
 // The class definitions grow with each design decision.
+import {deviceProgram} from './chatdevices.js';
 export function chatProgram(project,d){
   const {n}=project;
   const lines=[],calls={},blocks={},settings={},owners={};
@@ -27,6 +28,10 @@ export function chatProgram(project,d){
 
     def accept(self, count):
         return min(count, self.instances * 1000)`);
+  if(n>=8){
+    deviceProgram(n,{model,call,add});
+    return {lines,calls,settings,blocks,owners};
+  }
   if(n===1)model('direct','DirectSocket',`    offline_seconds: int
 
     def push(self, second, messages):

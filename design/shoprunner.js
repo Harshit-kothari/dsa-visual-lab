@@ -9,6 +9,8 @@ export function runnerScript(source,kind='store'){
 source = `+JSON.stringify(source)+`
 result = {"frames": [], "events": [], "rows": [], "classes": [], "links": [], "constructors": [], "routes": [], "settings": {}}
 frames = result["frames"]
+result["notes"] = []
+result["meters"] = []
 output = io.StringIO()
 real_out = sys.stdout
 sys.stdout = sys.stderr = output
@@ -90,6 +92,10 @@ def watch(f, action, arg):
                 frame[0] = second
             result["events"].append([second, name, incoming, ok, cursor, len(frames)])
             result["routes"].append(via or "")
+            note = loc.get("note")
+            result["notes"].append(note[:180] if type(note) is str else "")
+            meters = loc.get("meters")
+            result["meters"].append(meters if type(meters) is list and len(meters) <= 12 and all(type(x) is int and 0 <= x <= 10**12 for x in meters) else [])
             cursor = len(frames)
         return None
     if action not in ("line", "return"):
@@ -182,6 +188,8 @@ export function decodeRun(raw,source,kind='store'){
       list(c[3],60,a=>text(a[0])&&text(a[1]))&&list(c[4],60,m=>text(m[0])&&text(m[1])&&integer(m[2])))||
     !list(data.links,4096,e=>e.every(text)&&e.length===3)||!list(data.constructors,10000,a=>integer(a[0])&&text(a[1]))||
     !Array.isArray(data.routes)||data.routes.length!==events?.length||!data.routes.every(text)||
+    !Array.isArray(data.notes)||data.notes.length!==events?.length||!data.notes.every(text)||
+    !list(data.meters,250,m=>m.length<=12&&m.every(integer))||data.meters.length!==events?.length||
     !data.settings||typeof data.settings!=='object'||!Object.values(data.settings).every(v=>typeof v==='boolean'||Number.isSafeInteger(v))||
     (data.halt&&(!Array.isArray(data.halt)||!text(data.halt[1])||![data.halt[0],data.halt[2],data.halt[3]].every(integer)||data.halt[3]>frames?.length)))
     throw Error('The Python diagram data is incomplete. Check the stage definitions.');

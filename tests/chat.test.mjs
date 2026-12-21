@@ -7,6 +7,8 @@ import {runnerScript,decodeRun} from '../design/shoprunner.js';
 import {freshBoard,buildBoard} from '../design/blueprint.js';
 import {chapters,chatStep,chatSummary} from '../design/chat.js';
 import {checkMessages,chatTrace} from '../design/chattrace.js';
+import {devicePair} from '../design/chatcrypto.js';
+import {webcrypto} from 'node:crypto';
 
 const raw=gunzipSync(readFileSync(new URL('../design/python.gz',import.meta.url)));
 const end=4+raw.readUInt32LE(0);
@@ -96,4 +98,66 @@ test('chat form rejects invalid capacity, non-boolean flags and executable param
     Object.assign(state.d,bad);
     assert.throws(()=>buildBoard('chat7',null,state));
   }
+});
+
+const preset=n=>simulate(n,chapters[n-1].preset);
+const checkpoint=(run,t,key)=>run.result.events.findIndex(e=>e[0]===t&&e[1]===key);
+const meter=(run,t,key)=>run.result.meters[checkpoint(run,t,key)];
+const event=(run,t,key)=>run.result.events[checkpoint(run,t,key)].slice(2,4);
+test('socket reconnect starts a new session and drains buffered frames once',()=>{
+  const run=preset(8);
+  assert.deepEqual(run.result.rows.slice(2,5).map(r=>[r.queued,r.delivered]),[[10,0],[20,0],[0,30]]);
+  assert.deepEqual(meter(run,5,'socket'),[2,20]);
+  assert.deepEqual(run.fix,{resume:0});
+  assert.equal(simulate(8,{cut:3,...run.fix}).result.rows[2].delivered,10);
+});
+test('replication requires majority, catches up missing copies and rejects uncommitted work',()=>{
+  const run=preset(9);
+  assert.deepEqual(meter(run,1,'quorum'),[1,2,3]);
+  assert.equal(run.stats.Rejected,40);
+  assert.equal(run.stats.Delivered,60);
+  assert.deepEqual(run.fix,{down:1});
+  const healthy=simulate(9,run.fix);
+  assert.deepEqual(meter(healthy,4,'log'),[40,40,0]);
+  assert.deepEqual(meter(healthy,5,'log'),[50,50,50]);
+  assert.equal(simulate(9,{replicas:4,down:2}).stats.Rejected,40);
+});
+test('presence expires, recovers, and can be stale even with a closed socket',()=>{
+  const short=preset(10);
+  assert.deepEqual(meter(short,3,'presence'),[1,0,0]);
+  assert.deepEqual(short.fix,{ttl:4});
+  assert.equal(short.result.rows[4].delivered,30);
+  assert.equal(simulate(10,{pulse:4,...short.fix}).stats.Waiting,0);
+  const stale=simulate(10,{cut:2,resume:2});
+  assert.deepEqual(meter(stale,2,'presence'),[0,1,2]);
+  assert.equal(stale.result.rows[1].delivered,0);
+});
+test('receipt reordering changes read state without changing delivered counts',()=>{
+  const run=preset(11);
+  assert.deepEqual(event(run,2,'seen'),[0,0]);
+  assert.deepEqual(event(run,5,'seen'),[50,40]);
+  assert.deepEqual(run.fix,{monotonic:true});
+  assert.deepEqual(event(simulate(11,{late:5,...run.fix}),5,'seen'),[50,50]);
+  assert.equal(run.stats.Delivered,100);
+});
+test('device key rotation waits for the right key and preserves older envelopes',()=>{
+  const run=preset(12);
+  assert.deepEqual(meter(run,6,'unlock'),[1,30]);
+  assert.equal(run.result.rows[6].delivered,40);
+  assert.deepEqual(run.fix,{keydelay:0});
+  assert.equal(simulate(12,run.fix).result.rows[3].delivered,10);
+  const overlap=simulate(12,{cut:2,resume:3,keydelay:5});
+  assert.deepEqual(event(overlap,5,'unlock'),[40,20]);
+  assert.equal(overlap.stats.Delivered,100);
+  const chain=Array.from({length:8},(_,i)=>({id:'x'+(i+1),name:'Gate'+i,method:'allow',
+    limit:100,replicas:1,type:'gate',after:i?'x'+i:'browser'}));
+  assert.equal(simulate(12,{},chain).stats.Delivered,100);
+});
+test('Web Crypto endpoints round-trip a multilingual sample and keep sessions separate',async()=>{
+  if(!globalThis.crypto)Object.defineProperty(globalThis,'crypto',{value:webcrypto});
+  const pair=await devicePair(),second=await devicePair();
+  const text='Meet at six? 👋',packet=await pair.seal(text);
+  assert.equal(await pair.open(packet),text);
+  assert.notDeepEqual(await pair.seal(text),packet);
+  await assert.rejects(second.open(packet));
 });

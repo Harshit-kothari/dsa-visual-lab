@@ -1,13 +1,15 @@
 // Messages are counted once at ingress. Fan-out produces recipient deliveries,
 // which have their own conservation law and may wait across seconds.
+import {advancedFields,advancedLessons,advancedConfig,advancedNames,advancedStep} from './chatadvanced.js';
 const fields={
+  ...advancedFields,
   visitors:['Messages in 10 s',1,1000000,1],web:['Gateways',1,1000,1],
   offline:['Offline seconds',0,10,0],writes:['Writes / s per shard',1,1000000,250],
   workers:['Delivery workers',1,100000,1],members:['Recipients / message',1,100,8],
   nodes:['Log shards',1,1000,2],hot:['Hot room share (%)',0,100,60],
   stripes:['Hot room partitions',1,1000,1]
 };
-export const chatToggles={burst:'Send all at once',retry:'Replay each batch once',dedup:'Ignore repeated IDs'};
+export const chatToggles={burst:'Send all at once',retry:'Replay each batch once',dedup:'Ignore repeated IDs',monotonic:'Keep highest read position'};
 const lessons=[
   {
     title:'Send one message',goal:'Mira taps Send. How does “Meet at six?” reach Jo? Start with one message and an open connection, then disconnect Jo.',
@@ -61,7 +63,7 @@ const lessons=[
   }
 ];
 const names={browser:'Sender',api:'Socket gateway',log:'Message log',router:'Room router',receipt:'Retry check',room:'Room fan-out',outbox:'Delivery queue',push:'Delivery pool',sync:'Inbox sync',direct:'Live socket',inbox:'Recipient'};
-export const chapters=lessons.map((lesson,i)=>{
+export const chapters=[...lessons,...advancedLessons].map((lesson,i)=>{
   const n=i+1;
   const config={browser:['visitors','burst'],api:['web']};
   if(n>=7)config.router=['hot','stripes'];
@@ -71,8 +73,9 @@ export const chapters=lessons.map((lesson,i)=>{
   if(n>=4){config.outbox=[];config.push=['workers','offline'];}
   else config[n===1?'direct':'sync']=['offline'];
   config.inbox=[];
-  return {...lesson,n,id:'chat'+n,names,fields:config,limits:fields,defaults:{
-    ...Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f[3]])),burst:false,retry:false,dedup:n>=4,...lesson.defaults
+  return {...lesson,n,id:'chat'+n,names:{...names,...advancedNames},fields:n>=8?advancedConfig(n):config,limits:fields,defaults:{
+    ...Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f[3]])),burst:false,retry:false,dedup:n>=4,monotonic:true,
+    ...(n>=8?{visitors:100,members:1}:{}),...lesson.defaults
   }};
 });
 export const chatFor=id=>chapters.find(c=>c.id===id);
@@ -99,6 +102,10 @@ const descriptions={
   inbox:'Jo and the other recipients receive these deliveries.'
 };
 export function chatStep(project,result,index,row){
+  if(project.n>=8){
+    const step=advancedStep(result,index);
+    if(step)return step;
+  }
   const [t,key,input,ok]=result.events[index],s=result.settings;
   const gap=input-ok,loss=gap>0;
   let label='rejected',tip=descriptions[key]||'Follow the connected component.',patch;

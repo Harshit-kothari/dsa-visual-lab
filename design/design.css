@@ -757,6 +757,32 @@ body:has(#projects:not([hidden])){--blue:#126957}
 .chat-intro h1{margin-bottom:8px}
 .chat-path,.chat-load,.chat-next,.chat-scene{display:flex;align-items:center;gap:10px}
 .chat-path{gap:6px;margin:10px 0 14px}
+.chat-demo{margin:3px 0 12px;padding:10px 14px;border:1px solid #bdddd5;background:#eff9f6;border-radius:12px}
+.chat-demo summary{color:var(--blue);font-weight:600}
+.chat-demo input{margin-top:10px}
+.chat-packet{font-size:14px;margin:0;padding-left:21px;overflow-wrap:anywhere}
+.chat-packet li{margin-bottom:6px}
+.device-state{margin-bottom:8px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:white}
+.chat-board .bd-left{scroll-margin-top:92px}
+.device-tools,.device-cells{display:flex;align-items:center;gap:5px;font-size:13px}
+.device-tools strong{margin-right:auto}
+.device-tools button{padding:5px 9px;color:var(--blue);background:#f1f5f6;font-size:12px;min-height:32px}
+.device-cells{margin-top:6px;flex-wrap:wrap}
+.device-cells div{background:#f3f6fa;border-radius:6px;position:relative;overflow:hidden;flex:1 1 20%;padding:5px;text-align:center;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.device-cells small{display:block;font-size:11px}
+.device-cells .device-good{background:#def5ec;color:#145c51}
+.device-cells .device-bad{background:#ffe6d4;color:#943b12}
+.device-cells i{position:absolute;height:3px;left:0;bottom:0;background:var(--green)}
+@media(prefers-reduced-motion:no-preference){
+  .device-cells div,.chat-packet li{animation:chat-reveal .25s ease-out}
+  @keyframes chat-reveal{from{transform:translateY(3px);opacity:.65}to{transform:none;opacity:1}}
+}
+@media(max-width:700px){
+  .chat-intro .chat-path{display:grid;grid-template-columns:repeat(6,1fr)}
+  .chat-intro .chat-path a{width:auto}
+  .device-tools button{padding:4px 6px}
+  .device-cells div{font-size:12px}
+}
 .chat-path a{display:grid;place-items:center;background:#e6eeef;color:#435967;border-radius:9px;font-weight:650;min-height:36px;width:42px}
 .chat-path a:hover,.chat-path a[aria-current]{background:#126957;color:white;text-decoration:none}
 .chat-focus,.chat-lesson,.chat-guide{font-size:14px;padding:6px 0}

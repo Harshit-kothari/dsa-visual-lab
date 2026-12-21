@@ -278,7 +278,7 @@ function play(host,i){
 }
 export function project(host,part){
   host.replaceChildren();
-  const board=/^shop-build-(lld|hld)-([1-9]|1[0-2]|links|mail|chat[1-7])$/.exec(part);
+  const board=/^shop-build-(lld|hld)-([1-9]|1[0-2]|links|mail|chat(?:[1-9]|1[0-2]))$/.exec(part);
   if(board)return canvas(host,board[1],Number(board[2])||board[2],calculate(config),currentLoad());
   const match=/^shop-(lld|hld|flow|code)(?:-([1-9]|1[0-2]))?$/.exec(part);
   if(match)return studio(host,match[1],Number(match[2]||12),config);

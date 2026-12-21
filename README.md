@@ -2,7 +2,30 @@
 
 ## Projects
 
-Start the [chat application](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-build-hld-chat1) with one online recipient. Press **Run Python** and **Play**, then **Disconnect Jo**. The seven stages introduce direct delivery, reconnecting with an inbox cursor, retry deduplication, queue workers, room fan-out, log sharding and hot rooms. Each step has a practice question. Switch between **LLD** and **HLD** to see the classes and service path change.
+Start the [chat application](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-build-hld-chat1) with one online recipient. Press **Run Python** and **Play**, then **Disconnect Jo**. The first seven stages introduce direct delivery, reconnecting with an inbox cursor, retry deduplication, queue workers, room fan-out, log sharding and hot rooms. Each of the twelve stages has a practice question. Switch between **LLD** and **HLD** to see the classes and service path change.
+
+Stages 8–12 focus on one ordered conversation. Press **Try failure** and use the arrows beside **Inspect** to compare the same checkpoint across seconds. The highlighted lines and state panels follow the Python run.
+
+| Lesson | Experiment |
+| --- | --- |
+| [8 · WebSocket sessions](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-build-hld-chat8) | Drop Jo’s connection at second 3. Step to second 5, then advance one request step to see 30 frames drain. |
+| [9 · Replicated storage](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-build-hld-chat9) | Compare one and two unavailable copies out of three. Inspect replica positions when the offline copy returns. This is a majority-write model with instantaneous catch-up. |
+| [10 · Online presence](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-build-hld-chat10) | Shorten the lease below the heartbeat interval and compare the socket with the directory. |
+| [11 · Read receipts](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-build-hld-chat11) | Send an older read position after a newer one. Enable maximum-based merging to preserve progress. |
+| [12 · End-to-end encryption](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-build-hld-chat12) | Delay key synchronization and inspect the sealed backlog. In **Try real browser encryption**, send a sample through the in-page relay. |
+
+The Python exercise models key versions and counts. The separate browser example uses [Web Crypto key derivation](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey) and [AES-GCM](https://developer.mozilla.org/en-US/docs/Web/API/AesGcmParams) on actual bytes. Both endpoints run in one page, use fresh session keys and trust the supplied public keys directly. Use sample messages only. The demonstration omits identity verification, multi-device key management and production session protocols.
+
+#### Optional local WebSocket relay
+
+The published site and offline app need no server for these lessons. For a real [WebSocket](https://www.rfc-editor.org/rfc/rfc6455.html) exchange on the same computer, run `npm start` in the project root. In a second terminal, use a Python environment with the optional [websockets package](https://websockets.readthedocs.io/en/stable/reference/asyncio/server.html). The example was tested with version 15.0.1.
+
+```sh
+python -m pip install "websockets==15.0.1"
+python scripts/chat_relay.py
+```
+
+Open [local stage 12](http://127.0.0.1:4173/design.html#shop-build-hld-chat12), expand **Try real browser encryption** and press **Send via local WebSockets**. Stage 8 uses a fixed unencrypted sample. The relay binds to loopback port 4189 and accepts only the preview origin. If you change the preview port, use the same `DSA_PORT` in both terminals. Each sample opens two sockets, transfers one binary message and closes both connections. Stop both commands with Ctrl+C.
 
 The chat lab simulates up to one million sends in ten one-second batches. Select a load, toggle **Burst**, or edit an individual component. **First issue** shows the failing step. A suggested fix reruns the scenario from the beginning and compares that step. Tap a bar to jump to the end of a second. In stage 2, compare second 3 with second 4 to see the unread backlog drain.
 

@@ -3,7 +3,7 @@ import {stages} from './shop.js';
 import {starters} from './starters.js';
 import {buildBoard,freshBoard,boardPrograms} from './blueprint.js';
 import {executeDraft} from './shoprunner.js';
-import {chatFor,chatToggles,chatSummary} from './chat.js';
+import {chatFor,chatToggles,chatSummary,chapters} from './chat.js';
 import {chatTrace,checkMessages} from './chattrace.js';
 import {chatView} from './chatview.js';
 
@@ -110,7 +110,7 @@ export function canvas(host,view,id,shop,traffic){
   if(store){
     top.append(choice('Stage',stages.map((s,i)=>[i+1,(i+1)+' · '+s.title]),id,v=>{location.hash='shop-build-'+view+'-'+v;}),link('Store lab →','shop-'+view+'-'+id));
   }else if(chat){
-    const selectStage=choice('Chat stage',Array.from({length:7},(_,i)=>[i+1,(i+1)+' · '+chatFor('chat'+(i+1)).title]),chat.n,v=>{location.hash='shop-build-'+view+'-chat'+v;});
+    const selectStage=choice('Chat stage',chapters.map(c=>[c.n,c.n+' · '+c.title]),chat.n,v=>{location.hash='shop-build-'+view+'-chat'+v;});
     top.append(selectStage);
   }else top.append(link('Edit the store →','shop-build-hld-12'));
   tabs.append(hld,lld);
@@ -123,6 +123,7 @@ export function canvas(host,view,id,shop,traffic){
   if(chat){
     trace.append(workshop.guide,workshop.fix,workshop.history);
     left.append(workshop.scene);
+    if(workshop.devices)left.append(workshop.devices.box);
   }
   grid.append(layer);viewport.append(grid);left.append(viewport,trace);
   const caption=el('strong','bd-caption','Generated Python');
@@ -144,7 +145,7 @@ export function canvas(host,view,id,shop,traffic){
   const help=el('details','bd-full');
   help.append(el('summary','','How connections work'),el('p','','The solid route follows the lesson. A gate caps throughput and a filter forwards a percentage, rounded down per second. Excess is rejected. A dashed side copy receives a separate batch. Its losses do not block the original. Catalog gates see hits and fetched pages together. Checkout includes only buyers. Response includes browsers too. Workers also process earlier backlog.'),
     el('p','','The class view groups Python classes by request step. Arrows show the execution order. Select an added class, choose Connect, then tap its new input. Each output takes one inline component and any number of side copies. Disconnected classes remain in Python but receive no requests. Diagrams save locally by project and stage.'));
-  if(chat)help.children[1].textContent='Add a capacity gate or pass-rate filter to the sender or gateway. A side copy can observe any step without blocking delivery. Each second is a batch of messages. Offline seconds start at second 1. For a group, all recipients share the same online window. Fixes replay the ten seconds from scratch.';
+  if(chat)help.children[1].textContent='Add a capacity gate or pass-rate filter to the sender or gateway. A side copy can observe any step without blocking delivery. Each second is a batch of messages. Fixes replay the ten seconds from scratch. '+(chat.n>=8?'Session and presence steps measure connection state. Read receipts show cumulative positions.':'Offline seconds start at second 1. For a group, all recipients share the same online window.');
   shell.append(help);
   if(project){
     const quiz=el('details','bd-full');quiz.append(el('summary','','Practice · '+project.challenge),el('p','',project.answer));shell.append(quiz);
@@ -384,7 +385,8 @@ export function canvas(host,view,id,shop,traffic){
       }
       if(manual){index=0;selected=model.rows[0].id;render();}
       seek(target);
-      if(viewport.getBoundingClientRect().bottom>window.innerHeight-125||viewport.getBoundingClientRect().top<0)left.scrollIntoView({block:'center'});
+      if(viewport.getBoundingClientRect().bottom>window.innerHeight-125||viewport.getBoundingClientRect().top<0)
+        left.scrollIntoView({block:workshop?.devices?'start':'center'});
     },chat?'chat':'store');
   }
   const resize=new ResizeObserver(draw);
@@ -392,5 +394,5 @@ export function canvas(host,view,id,shop,traffic){
   const hide=()=>{if(document.hidden)pause();};
   document.addEventListener('visibilitychange',hide);
   render();
-  return ()=>{cancel();resize.disconnect();document.removeEventListener('visibilitychange',hide);};
+  return ()=>{cancel();workshop?.dispose();resize.disconnect();document.removeEventListener('visibilitychange',hide);};
 }

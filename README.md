@@ -2,6 +2,12 @@
 
 ## Projects
 
+Start the [chat application](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-build-hld-chat1) with one online recipient. Press **Run Python** and **Play**, then **Disconnect Jo**. The seven stages introduce direct delivery, reconnecting with an inbox cursor, retry deduplication, queue workers, room fan-out, log sharding and hot rooms. Each step has a practice question. Switch between **LLD** and **HLD** to see the classes and service path change.
+
+The chat lab simulates up to one million sends in ten one-second batches. Select a load, toggle **Burst**, or edit an individual component. **First issue** shows the failing step. A suggested fix reruns the scenario from the beginning and compares that step. Tap a bar to jump to the end of a second. In stage 2, compare second 3 with second 4 to see the unread backlog drain.
+
+**Edit Python** opens a separate local draft for the current stage. **Use diagram code** imports the latest diagram into that draft. Keep the ten rows, counters and the same ordered sequence of uniquely named checkpoints each second, using zero counts when idle. **Run draft** redraws the path from those checkpoints and classes observed in execution. Switch back with **Edit diagram**. Simulated logs and queues hold counts in memory for a run. There are no real network connections, guaranteed storage or live users.
+
 Open the [store diagram editor](https://harshit-kothari.github.io/dsa-visual-lab/design.html#shop-build-hld-12) from Projects or **Edit diagram** at any store stage. Run the original, select Inventory and press **+ Add component**. Rename the class to FraudCheck in LLD. At default load, its single 100/s instance rejects half the checkouts. Try two instances and press **First issue** to see where the backlog moves. Click **Connect** and tap another input to move the component. The LLD cards group classes by execution step and HLD shows service capacity.
 
 Each diagram has a fixed lesson route with up to eight custom components. A capacity gate or percentage filter can sit inline on supported steps. A side copy can listen at any step without blocking the main flow. Select Disconnected to keep a class without calling it. Generated Python is saved as a design locally on this device, separately by project and stage. Download it or follow **Python workshop** and choose **Load diagram Python** to edit a copy. Free-form Python runs have their own live diagrams and do not change the saved design.

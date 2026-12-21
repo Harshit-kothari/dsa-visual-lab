@@ -1,7 +1,9 @@
 // The user's draft is data for a new CPython guest. It is never JS or HTML.
 // Capture the executed line before a function call and its result on return
 // to the caller. Group actual statements at the existing emit checkpoints.
-export function runnerScript(source){
+const counters=['second','arrivals','paid','rejected','browsed','fulfilled','queued','declined'];
+const chatCounters=['second','arrivals','rejected','dropped','duplicates','delivered','queued'];
+export function runnerScript(source,kind='store'){
   if(!source.trim()||source.length>60000)throw Error('Enter a program between 1 and 60,000 characters.');
   return `import sys, json, io, types, ast
 source = `+JSON.stringify(source)+`
@@ -139,9 +141,9 @@ def main():
     if type(rows) is not list or len(rows) != 10:
         raise ValueError("simulate() must return the ten recorded seconds.")
     for i, row in enumerate(rows, 1):
-        keys = ("second","arrivals","paid","rejected","browsed","fulfilled","queued","declined","stock")
+        keys = `+JSON.stringify(kind==='chat'?chatCounters:[...counters,'stock'])+`
         values = {k: row[k] for k in keys if k in row}
-        if len(values) < 8 or values.get("second") != i or any(type(x) is not int or not 0 <= x <= 10**12 for x in values.values()):
+        if len(values) < `+(kind==='chat'?chatCounters.length:counters.length)+` or values.get("second") != i or any(type(x) is not int or not 0 <= x <= 10**12 for x in values.values()):
             raise ValueError("Check the trace counters for second " + str(i) + ". Use nonnegative integers.")
         result["rows"].append(values)
 
@@ -168,7 +170,7 @@ real_out.write(json.dumps(result, ensure_ascii=True))
 `;
 }
 
-export function decodeRun(raw,source){
+export function decodeRun(raw,source,kind='store'){
   if(raw.exit||!raw.stdout)throw Error(raw.stderr?.slice(-300)||'Python stopped before returning its trace. Check memory use or an early exit.');
   let data;
   try{data=JSON.parse(raw.stdout);}catch{throw Error('Keep the standard output stream intact so the replay can read its trace.');}
@@ -188,13 +190,13 @@ export function decodeRun(raw,source){
     (error&&(!Array.isArray(error)||!integer(error[0])||typeof error[1]!=='string'))||
     !events.every(e=>Array.isArray(e)&&e.length===6&&typeof e[1]==='string'&&[e[0],...e.slice(2)].every(integer)&&e[4]<=e[5]&&e[5]<=frames.length)||
     !frames.every(f=>Array.isArray(f)&&integer(f[0])&&integer(f[2])&&[f[1],f[3],f[4],f[5],f[6]].every(text))||
-    !rows.every(r=>r&&['second','arrivals','paid','rejected','browsed','fulfilled','queued','declined'].every(k=>integer(r[k]))))
+    !rows.every(r=>r&&(kind==='chat'?chatCounters:counters).every(k=>integer(r[k]))))
     throw Error('The trace format changed. Keep the original counters, emit calls and return value.');
   data.lines=source.split('\n');
   return data;
 }
 
-export function executeDraft(source,finish){
+export function executeDraft(source,finish,kind='store'){
   let worker,url,timer,closed=false;
   const stop=()=>{
     closed=true;clearTimeout(timer);worker?.terminate();
@@ -202,7 +204,7 @@ export function executeDraft(source,finish){
   };
   const done=(err,data)=>{if(!closed){stop();finish(err,data);}};
   async function start(){
-    const script=runnerScript(source);
+    const script=runnerScript(source,kind);
     const embedded=document.getElementById('store-runtime');
     let bundle;
     if(embedded){
@@ -218,7 +220,7 @@ export function executeDraft(source,finish){
     worker.onerror=()=>done(Error('Python could not start. Refresh the app in a browser with WebAssembly support.'));
     worker.onmessage=({data})=>{
       let result;
-      try{result=decodeRun(data,source);}catch(e){done(e);return;}
+      try{result=decodeRun(data,source,kind);}catch(e){done(e);return;}
       done(null,result);
     };
     clearTimeout(timer);

@@ -3,6 +3,9 @@ import {stages} from './shop.js';
 import {starters} from './starters.js';
 import {buildBoard,freshBoard,boardPrograms} from './blueprint.js';
 import {executeDraft} from './shoprunner.js';
+import {chatFor,chatToggles,chatSummary} from './chat.js';
+import {chatTrace,checkMessages} from './chattrace.js';
+import {chatView} from './chatview.js';
 
 const div=(cls,text)=>el('div',cls,text);
 function button(text,action,cls='light'){
@@ -19,7 +22,7 @@ function choice(label,options,value,change){
 const fmt=n=>n.toLocaleString('en-US');
 const losses={workers:'queued',inventory:'sold out',suggest:'fallbacks',history:'pending replay',images:'missing photos',race:'at risk'};
 const hints={api:'Add API instances or spread out the burst.',catalog:'Raise origin reads or improve the cache hit rate.',inventory:'Restock inventory or reduce checkout demand.',workers:'Increase workers. Each processes 40 jobs/s.',history:'Add shards or increase per-shard throughput.',images:'Increase origin bandwidth.',suggest:'Restore the suggestion service.',race:'Move to stage 7 to make reservations atomic.',store:'Increase write capacity.',commit:'Turn off the simulated crash.',provider:'Raise payment throughput.'};
-const toggles={burst:'All arrivals in second 1',crash:'Crash during commit',outage:'Suggestion outage'};
+const toggles={...chatToggles,burst:'All arrivals in second 1',crash:'Crash during commit',outage:'Suggestion outage'};
 const types=[['gate','Capacity gate'],['filter','Pass-rate filter'],['mirror','Side copy']];
 function summary(rows,id){
   const total=k=>rows.reduce((s,r)=>s+r[k],0);
@@ -60,7 +63,7 @@ function wires(layer,cards,rows,active){
   }
 }
 export function canvas(host,view,id,shop,traffic){
-  const store=typeof id==='number',project=starters[id],key='diagram-v1-'+id;
+  const store=typeof id==='number',chat=chatFor(id),project=chat||starters[id],key='diagram-v1-'+id;
   const initial=()=>freshBoard(id,traffic);
   let state=initial(),model,selected='api',connecting=false,undo=[],timer,stop,result,index=0,previous,latest,invalid=false;
   const build=x=>buildBoard(id,shop,x);
@@ -70,6 +73,7 @@ export function canvas(host,view,id,shop,traffic){
     if(data){const candidate=JSON.parse(data);build(candidate);state=candidate;}
   }catch{loadError='Could not load the saved diagram. Using the lesson defaults.';}
   model=build(state);
+  let manual=false,replay=false;
   const shell=div('board'),top=div('shop-top'),toolbar=div('bd-tools'),main=div('bd-grid'),left=div('bd-left'),right=div('bd-right');
   const tabs=div('bd-toggle'),nav=div('bd-tools'),viewport=div('bd-viewport'),grid=div('bd-map'),layer=svg('svg');
   const panel=div('bd-panel'),code=el('pre','bd-code'),full=el('pre','bd-code'),details=el('details','bd-full');
@@ -83,37 +87,72 @@ export function canvas(host,view,id,shop,traffic){
   prev.setAttribute('aria-label','Previous request step');next.setAttribute('aria-label','Next request step');
   warning.setAttribute('role','alert');notice.setAttribute('role','status');
   const cards={};
+  const workshop=chat&&chatView(chat,{
+    source:()=>build(state).source,
+    run:()=>launch(),seek:i=>seek(i),
+    edit:patch=>change(v=>Object.assign(v.d,patch),true),
+    experiment:(patch,first=false,compare=null)=>{
+      if(change(v=>Object.assign(v.d,patch)))launch(first,compare);
+    },
+    mode:value=>{
+      manual=value;workshop.mode(value);clearTrace();
+      add.hidden=back.hidden=reset.hidden=details.hidden=manual;
+      run.textContent=manual?'Run draft':'Run Python';
+    },
+    clear:clearTrace
+  });
+  function clearTrace(){
+    cancel();error('');invalid=false;run.disabled=false;notice.textContent='';
+    result=null;trace.hidden=true;connecting=false;stats.replaceChildren();
+    model=build(state);selected='api';render();
+  }
   top.append(link('← All projects','projects'));
   if(store){
     top.append(choice('Stage',stages.map((s,i)=>[i+1,(i+1)+' · '+s.title]),id,v=>{location.hash='shop-build-'+view+'-'+v;}),link('Store lab →','shop-'+view+'-'+id));
+  }else if(chat){
+    const selectStage=choice('Chat stage',Array.from({length:7},(_,i)=>[i+1,(i+1)+' · '+chatFor('chat'+(i+1)).title]),chat.n,v=>{location.hash='shop-build-'+view+'-chat'+v;});
+    top.append(selectStage);
   }else top.append(link('Edit the store →','shop-build-hld-12'));
   tabs.append(hld,lld);
-  toolbar.append(tabs,add,back,button('Reset',()=>apply(initial())),run);
+  const reset=button('Reset',()=>apply(initial()));
+  toolbar.append(tabs,add,back,reset);
+  if(chat)toolbar.append(workshop.edit);
+  toolbar.append(run);
   tools.append(prev,play,next,progress,fault,slider);
   trace.append(tools,status);trace.hidden=true;
+  if(chat){
+    trace.append(workshop.guide,workshop.fix,workshop.history);
+    left.append(workshop.scene);
+  }
   grid.append(layer);viewport.append(grid);left.append(viewport,trace);
-  right.append(panel,el('strong','bd-caption','Generated Python'),code);
+  const caption=el('strong','bd-caption','Generated Python');
+  right.append(panel,caption,code);
   main.append(left,right);
   const download=button('Download .py',()=>{
-    const url=URL.createObjectURL(new Blob([model.source],{type:'text/plain'}));
+    const url=URL.createObjectURL(new Blob([manual?workshop.text.value:model.source],{type:'text/plain'}));
     const a=el('a');a.href=url;a.download='design-'+id+'.py';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
   });
   details.append(el('summary','','Full Python program'),full);
   nav.append(download);
   if(store)nav.append(link('Python workshop →','shop-code-'+id),el('small','','Choose “Load diagram Python” there to replace a draft. Hand edits stay separate.'));
-  shell.append(top,el('h1','',store?'Edit the store':project.title),
+  if(chat){
+    shell.classList.add('chat-board');
+    shell.append(top,workshop.intro,workshop.load,toolbar,workshop.editor,warning,notice,stats,main,details,nav);
+  }else shell.append(top,el('h1','',store?'Edit the store':project.title),
     el('p','bd-intro',store?'Run the stage, then select a step and add a component. Edit the class or capacity and run again to compare. Both views share one design.':project.goal),
     toolbar,warning,notice,stats,main,details,nav);
   const help=el('details','bd-full');
   help.append(el('summary','','How connections work'),el('p','','The solid route follows the lesson. A gate caps throughput and a filter forwards a percentage, rounded down per second. Excess is rejected. A dashed side copy receives a separate batch. Its losses do not block the original. Catalog gates see hits and fetched pages together. Checkout includes only buyers. Response includes browsers too. Workers also process earlier backlog.'),
     el('p','','The class view groups Python classes by request step. Arrows show the execution order. Select an added class, choose Connect, then tap its new input. Each output takes one inline component and any number of side copies. Disconnected classes remain in Python but receive no requests. Diagrams save locally by project and stage.'));
+  if(chat)help.children[1].textContent='Add a capacity gate or pass-rate filter to the sender or gateway. A side copy can observe any step without blocking delivery. Each second is a batch of messages. Offline seconds start at second 1. For a group, all recipients share the same online window. Fixes replay the ten seconds from scratch.';
   shell.append(help);
   if(project){
     const quiz=el('details','bd-full');quiz.append(el('summary','','Practice · '+project.challenge),el('p','',project.answer));shell.append(quiz);
   }
+  if(chat)shell.append(workshop.next);
   host.append(shell);
   function pause(){clearInterval(timer);timer=null;play.textContent='Play';}
-  function cancel(){pause();stop?.();stop=null;run.textContent='Run Python';}
+  function cancel(){pause();stop?.();stop=null;run.textContent=manual?'Run draft':'Run Python';}
   function switchView(value){
     view=value;invalid=false;run.disabled=false;error('');
     try{history.replaceState(history.state,'','#shop-build-'+value+'-'+id);}catch{}
@@ -162,6 +201,7 @@ export function canvas(host,view,id,shop,traffic){
   }
   function render(typing=false){
     if(store)boardPrograms.set(id,model.source);
+    if(chat)workshop.update(view,state,!!result);
     hld.setAttribute('aria-pressed',view==='hld');lld.setAttribute('aria-pressed',view==='lld');
     back.disabled=!undo.length;add.disabled=state.extra.length>=8||connecting;
     full.textContent=model.source;
@@ -170,13 +210,13 @@ export function canvas(host,view,id,shop,traffic){
       const b=button('',()=>select(r.id),'bd-node');
       b.style.gridRow=1+Math.floor(i/2);b.style.gridColumn=[1,2,2,1][i%4];
       cards[r.id]=b;
-      const names=r.classKeys?.map(k=>state.names[k]||k);
+      const names=r.classKeys?.map(k=>manual?k:state.names[k]||k);
       const title=view==='lld'&&names?.length?names.join(' · '):r.label;
       const methods=[...r.snippet.matchAll(/def (\w+)\(/g)].map(m=>m[1]+'()');
       const attributes=[...r.snippet.matchAll(/^    (\w+): (\w+)/gm)].map(m=>m[1]+': '+m[2]);
       const x=r.extra;
       const label=x?x.type==='filter'?x.limit+'% pass':(x.type==='mirror'?'Copy · ':'')+x.replicas+' × '+fmt(x.limit)+'/s':
-        r.config.map(k=>toggles[k]?(state.d[k]?toggles[k]:''):model.limits[k][0].replace(' in 10 s','').replace(' (%)','')+' '+fmt(state.d[k])+(['purchase','hit'].includes(k)?'%':'')).filter(Boolean).join(' · ');
+        r.config.map(k=>toggles[k]?(state.d[k]?toggles[k]:''):model.limits[k][0].replace(' in 10 s','').replace(' (%)','')+' '+fmt(state.d[k])+(['purchase','hit','hot'].includes(k)?'%':'')).filter(Boolean).join(' · ');
       b.append(el('small','',x&&!r.root?'Disconnected':(r.branch?'↗ ':'')+(view==='lld'&&methods.length?'class':r.id===selected&&connecting?'Choose input':String(i+1).padStart(2,'0'))),
         el('strong','',title),el('span','',view==='lld'?methods.join(' · ')||'simulate()':label||'Request step'),el('output'));
       b.classList.toggle('bd-added',!!x);grid.append(b);
@@ -187,6 +227,15 @@ export function canvas(host,view,id,shop,traffic){
   function inspect(r){
     const x=r.extra,fields=div('bd-fields');
     panel.replaceChildren(el('h2','',r.label),fields);
+    if(manual){
+      panel.append(div('bd-note',result?'Tracing your Python draft. Switch to Edit diagram to change the generated model.':'Run the draft to replace the diagram preview with its actual execution.'));
+      if(result){
+        const [,,,,start,end]=result.events[index];
+        const frame=result.frames.slice(start,end).find(f=>f[5])||result.frames[start];
+        if(frame)panel.append(button('Edit line '+frame[2],()=>{pause();workshop.locate(frame[2]);}));
+      }
+      return;
+    }
     function field(name,value,edit,range){
       const label=el('label','',name),input=el('input');
       if(range){
@@ -245,6 +294,7 @@ export function canvas(host,view,id,shop,traffic){
       card.setAttribute('aria-pressed',selected===item.id);
       card.classList.remove('bd-loss');card.lastChild.textContent='';
     }
+    caption.textContent=result?'Executed Python · line & values':manual?'Diagram preview':'Generated Python';
     code.replaceChildren();
     if(result){
       const [t,key,incoming,ok,start,end]=result.events[index],lost=incoming-ok;
@@ -259,6 +309,7 @@ export function canvas(host,view,id,shop,traffic){
       const loss=losses[key]||(current.extra?.type==='mirror'?'copies dropped':'rejected');
       const hint=hints[key]||(current.extra?.type==='filter'?'Check the pass rate.':'Increase capacity or add instances.');
       status.textContent=current.label+' · '+fmt(incoming)+' in → '+fmt(ok)+' through'+(lost?' · '+fmt(lost)+' '+loss+'. '+hint:'');
+      if(chat)status.textContent=workshop.show(result,index,current);
       status.classList.toggle('bd-loss',lost>0);
       if(current===r){
         const steps=result.frames.slice(start,end);
@@ -280,6 +331,7 @@ export function canvas(host,view,id,shop,traffic){
   }
   function seek(i,auto=false){
     if(!auto)pause();
+    replay=false;
     if(!result||i<0||i>=result.events.length)return;
     invalid=false;run.disabled=false;error('');connecting=false;index=i;selected=model.rows.find(o=>o.event===result.events[i][1]).id;
     paint();
@@ -287,17 +339,33 @@ export function canvas(host,view,id,shop,traffic){
   }
   function toggle(){
     if(timer){pause();return;}
-    if(index===result.events.length-1)seek(0);
-    play.textContent='Pause';timer=setInterval(()=>seek(index+1,true),1050);
+    if(replay||index===result.events.length-1)seek(0);
+    play.textContent='Pause';timer=setInterval(()=>{
+      // Stop after the last active chat batch. Idle seconds are still seekable.
+      const next=result.events[index+1];
+      if(chat&&next?.[0]!==result.events[index][0]&&!result.events.slice(index+1).some(e=>e[2]||e[3])){
+        pause();replay=true;play.textContent='Replay';return;
+      }
+      seek(index+1,true);
+    },1050);
   }
-  function launch(){
+  function launch(first=false,compare=null){
     if(stop){cancel();notice.textContent='Run stopped.';return;}
     if(invalid)return;
     cancel();connecting=false;error('');notice.textContent='Running Python locally…';run.textContent='Stop';
-    stop=executeDraft(model.source,(err,data)=>{
+    const source=manual?workshop.text.value:model.source;
+    stop=executeDraft(source,(err,data)=>{
       cancel();notice.textContent='';
-      if(err||data.error){error(err?.message||data.error[1]);return;}
-      result=data;previous=latest;latest=summary(data.rows,id);
+      if(err||data.error){
+        error(err?.message||((data.error[0]?'Line '+data.error[0]+' · ':'')+data.error[1]));
+        if(manual&&data?.error?.[0])workshop.locate(data.error[0]);
+        return;
+      }
+      if(manual){
+        try{model=chatTrace(data,chat);}catch(e){error(e.message);return;}
+      }
+      if(chat)error(checkMessages(data));
+      result=data;previous=latest;latest=chat?chatSummary(data.rows):summary(data.rows,id);
       stats.replaceChildren();
       for(const [k,value] of Object.entries(latest)){
         const cell=div(''),delta=value-previous?.[k];
@@ -307,9 +375,17 @@ export function canvas(host,view,id,shop,traffic){
       }
       notice.textContent='10 seconds'+(previous?' · changes vs last run':'')+' · '+data.events.length+' steps';
       trace.hidden=false;slider.max=data.events.length-1;fault.disabled=!data.events.some(e=>e[2]>e[3]);
-      seek(0);
+      let target=0;
+      if(first===true&&!fault.disabled)target=data.events.findIndex(e=>e[2]>e[3]);
+      if(compare){
+        target=Math.max(0,data.events.findIndex(e=>e[0]===compare.t&&e[1]===compare.key));
+        const e=data.events[target];
+        notice.textContent='Sec '+compare.t+' · '+chat.names[compare.key]+' gap '+fmt(compare.loss)+' → '+fmt(Math.max(0,e[2]-e[3]))+(fault.disabled?' · No remaining issues':' · Select First issue to investigate.');
+      }
+      if(manual){index=0;selected=model.rows[0].id;render();}
+      seek(target);
       if(viewport.getBoundingClientRect().bottom>window.innerHeight-125||viewport.getBoundingClientRect().top<0)left.scrollIntoView({block:'center'});
-    });
+    },chat?'chat':'store');
   }
   const resize=new ResizeObserver(draw);
   resize.observe(grid);

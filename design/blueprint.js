@@ -2,6 +2,8 @@ import {limits,demand,simulate} from './shopflow.js';
 import {eventForClass,storeProgram} from './shopprogram.js';
 import {nodeNames} from './shopplans.js';
 import {starters,starterProgram} from './starters.js';
+import {chatFor,chatDemand} from './chat.js';
+import {chatProgram} from './chatprogram.js';
 
 const fields={browser:['visitors','burst'],api:['web'],catalog:['reads'],cache:['hit'],cart:['purchase'],inventory:['stock'],store:['writes'],commit:['crash'],provider:['pay'],workers:['workers'],history:['nodes','shardRate'],suggest:['outage'],images:['network']};
 const slots={browser:'visits',api:'admitted',catalog:'pages',cart:'buyers',quote:'buyers',inventory:'held',store:'written',commit:'committed'};
@@ -9,15 +11,17 @@ const side=new Set(['images','suggest','history','race']);
 export const boardPrograms=new Map();
 const reserved=new Set('False True None and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield self limit replicas'.split(' '));
 export function freshBoard(id,traffic){
-  return {d:demand(typeof id==='number'?traffic:starters[id].defaults),names:{},extra:[]};
+  const chat=chatFor(id);
+  return {d:chat?chatDemand(chat):demand(typeof id==='number'?traffic:starters[id].defaults),names:{},extra:[]};
 }
 export function canInsert(id){return Object.hasOwn(slots,id);}
 export function buildBoard(id,shop,board){
-  const d=demand(board.d),store=typeof id==='number';
-  const base=store?storeProgram(simulate(id,shop,d),shop):starterProgram(id,d);
+  const chat=chatFor(id),project=chat||starters[id];
+  const d=chat?chatDemand(chat,board.d):demand(board.d),store=typeof id==='number';
+  const base=store?storeProgram(simulate(id,shop,d),shop):chat?chatProgram(chat,d):starterProgram(id,d);
   const {lines,calls,settings,blocks,owners=eventForClass}=base;
-  const labels=store?nodeNames:starters[id].names;
-  const keys=store?fields:starters[id].fields;
+  const labels=store?nodeNames:project.names;
+  const keys=store?fields:project.fields;
   const names=board.names,extra=board.extra;
   if(!Array.isArray(extra)||extra.length>8)throw Error('Use up to eight added components per design.');
   const used=new Set(lines.join('\n').match(/\b[A-Za-z_]\w*/g));
@@ -125,5 +129,5 @@ export function buildBoard(id,shop,board){
       ...calls[row.id].map(i=>mods[i].trimStart()),mods[calls[row.id].at(-1)+1].split('\n')[0].trimStart()];
     row.snippet=snippet.join('\n');
   }
-  return {source:mods.join('\n'),rows,by,limits,classes:Object.keys(blocks)};
+  return {source:mods.join('\n'),rows,by,limits:chat?.limits||limits,classes:Object.keys(blocks)};
 }
